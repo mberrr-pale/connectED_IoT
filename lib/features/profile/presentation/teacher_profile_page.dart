@@ -5,6 +5,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../models/teacher_profile.dart';
 import '../../../services/profile_storage.dart';
 import '../../../widgets/app_page_header.dart';
+import '../../../core/localization/language_controller.dart';
+import '../../../l10n/app_localizations.dart';
 
 class ProfileTeacherPage extends StatefulWidget {
   const ProfileTeacherPage({super.key});
@@ -35,21 +37,76 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
     });
   }
 
+  Future<void> _showLanguageSettings() async {
+    final l10n = AppLocalizations.of(context)!;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) {
+        final currentLanguage = LanguageController.instance.locale.languageCode;
+
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: Text(
+                    l10n.selectLanguage,
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.language_rounded),
+                  title: Text(l10n.indonesian),
+                  trailing: currentLanguage == 'id'
+                      ? const Icon(
+                          Icons.check_rounded,
+                          color: AppColors.primary,
+                        )
+                      : null,
+                  onTap: () async {
+                    await LanguageController.instance.changeLanguage('id');
+                    if (sheetContext.mounted) Navigator.pop(sheetContext);
+                  },
+                ),
+                ListTile(
+                  leading: const Icon(Icons.language_rounded),
+                  title: Text(l10n.english),
+                  trailing: currentLanguage == 'en'
+                      ? const Icon(
+                          Icons.check_rounded,
+                          color: AppColors.primary,
+                        )
+                      : null,
+                  onTap: () async {
+                    await LanguageController.instance.changeLanguage('en');
+                    if (sheetContext.mounted) Navigator.pop(sheetContext);
+                  },
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _confirmDeleteAccount() async {
+    final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Hapus Akun?'),
-        content: const Text(
-          'Identitas dan seluruh rekap Anda akan '
-          'dihapus dari perangkat. Anda harus mendaftar '
-          'kembali untuk menggunakan aplikasi.\n\n'
-          'Tindakan ini tidak dapat dibatalkan.',
-        ),
+        title: Text(l10n.deleteAccountConfirmation),
+        content: Text(l10n.deleteTeacherWarning),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Batal'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -57,7 +114,7 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Hapus Akun'),
+            child: Text(l10n.deleteAccount),
           ),
         ],
       ),
@@ -88,19 +145,17 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
         _isDeleting = false;
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Gagal menghapus akun. Silakan coba lagi.'),
-        ),
-      );
+      final l10n = AppLocalizations.of(context)!;
 
-      debugPrint('Gagal menghapus akun: $error');
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.deleteAccountFailed)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     if (_isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
@@ -113,14 +168,12 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
         body: SafeArea(
           child: Column(
             children: [
-              const AppPageHeader(
-                title: 'Profil',
-                subtitle: 'Informasi akun guru',
+              AppPageHeader(
+                title: l10n.profile,
+                subtitle: l10n.teacherAccountInfo,
                 icon: Icons.person_outline_rounded,
               ),
-              const Expanded(
-                child: Center(child: Text('Data profil tidak ditemukan.')),
-              ),
+              Expanded(child: Center(child: Text(l10n.accountNotFound))),
             ],
           ),
         ),
@@ -131,9 +184,9 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(
-              title: 'Profil',
-              subtitle: 'Informasi akun guru',
+            AppPageHeader(
+              title: l10n.profile,
+              subtitle: l10n.teacherAccountInfo,
               icon: Icons.person_outline_rounded,
             ),
             Expanded(
@@ -173,7 +226,7 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'PROFIL GURU',
+                          l10n.teacherProfile,
                           style: theme.textTheme.labelMedium?.copyWith(
                             color: AppColors.textSecondary,
                             fontWeight: FontWeight.w600,
@@ -199,7 +252,7 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
@@ -209,7 +262,7 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
                               ),
                               SizedBox(width: 6),
                               Text(
-                                'Guru',
+                                l10n.teacher,
                                 style: TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w600,
@@ -224,9 +277,9 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
 
                   const SizedBox(height: 28),
 
-                  const _ProfileSectionTitle(
-                    title: 'IDENTITAS GURU',
-                    subtitle: 'Informasi identitas yang terdaftar',
+                  _ProfileSectionTitle(
+                    title: l10n.teacherIdentity,
+                    subtitle: l10n.registeredIdentityInfo,
                   ),
                   const SizedBox(height: 12),
 
@@ -242,19 +295,19 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
                       children: [
                         _ProfileInfoTile(
                           icon: Icons.badge_outlined,
-                          label: 'Nama Lengkap',
+                          label: l10n.fullName,
                           value: profile.name,
                         ),
                         const _ProfileDivider(),
                         _ProfileInfoTile(
                           icon: Icons.numbers_rounded,
-                          label: 'NIP',
+                          label: l10n.teacherNumber,
                           value: profile.nip,
                         ),
                         const _ProfileDivider(),
                         _ProfileInfoTile(
                           icon: Icons.apartment_rounded,
-                          label: 'Nama Sekolah',
+                          label: l10n.schoolName,
                           value: profile.school,
                         ),
                       ],
@@ -263,9 +316,9 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
 
                   const SizedBox(height: 28),
 
-                  const _ProfileSectionTitle(
-                    title: 'PERAN PENGGUNA',
-                    subtitle: 'Peran akun dalam aplikasi',
+                  _ProfileSectionTitle(
+                    title: l10n.userRole,
+                    subtitle: l10n.accountRoleDescription,
                   ),
                   const SizedBox(height: 12),
 
@@ -276,7 +329,7 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
                       borderRadius: BorderRadius.circular(18),
                       side: const BorderSide(color: AppColors.border),
                     ),
-                    child: const ListTile(
+                    child: ListTile(
                       contentPadding: EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 6,
@@ -286,18 +339,55 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
                         color: AppColors.primary,
                       ),
                       title: Text(
-                        'Guru',
+                        l10n.teacher,
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
-                      subtitle: Text('Mengakses materi dan Rekap Nilai'),
+                      subtitle: Text(l10n.teacherAccessDescription),
                     ),
                   ),
 
                   const SizedBox(height: 28),
 
-                  const _ProfileSectionTitle(
-                    title: 'PENGELOLAAN AKUN',
-                    subtitle: 'Kelola data akun pada perangkat ini',
+                  _ProfileSectionTitle(
+                    title: l10n.languageSettings.toUpperCase(),
+                    subtitle: l10n.selectLanguage,
+                  ),
+                  const SizedBox(height: 12),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    color: AppColors.surface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      side: const BorderSide(color: AppColors.border),
+                    ),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 6,
+                      ),
+                      leading: const _ProfileIconBox(
+                        icon: Icons.translate_rounded,
+                        color: AppColors.primary,
+                      ),
+                      title: Text(l10n.language),
+                      subtitle: Text(
+                        LanguageController.instance.locale.languageCode == 'id'
+                            ? l10n.indonesian
+                            : l10n.english,
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: AppColors.textSecondary,
+                      ),
+                      onTap: _showLanguageSettings,
+                    ),
+                  ),
+
+                  const SizedBox(height: 28),
+
+                  _ProfileSectionTitle(
+                    title: l10n.accountManagement,
+                    subtitle: l10n.manageAccountDescription,
                   ),
                   const SizedBox(height: 12),
 
@@ -319,14 +409,14 @@ class _ProfileTeacherPageState extends State<ProfileTeacherPage> {
                         icon: Icons.delete_outline_rounded,
                         color: AppColors.error,
                       ),
-                      title: const Text(
-                        'Hapus Akun',
+                      title: Text(
+                        l10n.deleteAccount,
                         style: TextStyle(
                           color: AppColors.error,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      subtitle: const Text('Hapus identitas dan rekap nilai'),
+                      subtitle: Text(l10n.deleteTeacherDescription),
                       trailing: _isDeleting
                           ? const SizedBox(
                               width: 22,

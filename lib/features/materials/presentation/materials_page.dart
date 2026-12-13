@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:connected_iot/models/learning_progress.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../widgets/app_page_header.dart';
 
@@ -16,29 +17,21 @@ class MaterialsPage extends StatelessWidget {
 
   static const List<_MeetingInfo> _meetings = [
     _MeetingInfo(
-      title: 'Mengenal Internet of Things',
-      description: 'Konsep, cara kerja, dan penerapan IoT.',
       icon: Icons.auto_awesome_rounded,
       color: Color(0xFF2563EB),
       background: Color(0xFFEAF2FF),
     ),
     _MeetingInfo(
-      title: 'Mikrokontroler & Sensor',
-      description: 'ESP32, aktuator, dan data lingkungan.',
       icon: Icons.memory_rounded,
       color: Color(0xFF0891B2),
       background: Color(0xFFE1FAFA),
     ),
     _MeetingInfo(
-      title: 'Protokol & Cloud IoT',
-      description: 'MQTT, komunikasi, dan layanan cloud.',
       icon: Icons.cloud_outlined,
       color: Color(0xFF7C5CFA),
       background: Color(0xFFF0EBFF),
     ),
     _MeetingInfo(
-      title: 'Integrasi dan Proyek IoT',
-      description: 'Mengintegrasikan komponen menjadi sistem IoT.',
       icon: Icons.build_circle_outlined,
       color: Color(0xFFC56B13),
       background: Color(0xFFFFF0E2),
@@ -47,13 +40,15 @@ class MaterialsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(
-              title: 'Materi',
-              subtitle: 'Jelajahi materi pembelajaran IoT',
+            AppPageHeader(
+              title: l10n.materialsTitle,
+              subtitle: l10n.materialsSubtitle,
               icon: Icons.menu_book_rounded,
             ),
             Expanded(
@@ -61,7 +56,7 @@ class MaterialsPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
                 children: [
                   Text(
-                    'KATALOG PEMBELAJARAN',
+                    l10n.learningCatalogLabel,
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: Theme.of(context).colorScheme.primary,
                       fontWeight: FontWeight.bold,
@@ -70,25 +65,24 @@ class MaterialsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Materi IoT',
+                    l10n.iotMaterialsTitle,
                     style: Theme.of(context).textTheme.headlineMedium
                         ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Pelajari empat pertemuan secara berurutan. '
-                    'Pertemuan berikutnya terbuka setelah kamu lulus post-test.',
+                    l10n.materialsDescription,
                     style: Theme.of(context).textTheme.bodyMedium
                         ?.copyWith(color: AppColors.textSecondary, height: 1.5),
                   ),
                   const SizedBox(height: 20),
-                  _buildSummary(context),
+                  _buildSummary(context, l10n),
                   const SizedBox(height: 20),
                   ...List.generate(
                     _meetings.length,
                     (index) => Padding(
                       padding: const EdgeInsets.only(bottom: 12),
-                      child: _buildMeetingCard(context, index),
+                      child: _buildMeetingCard(context, index, l10n),
                     ),
                   ),
                 ],
@@ -100,7 +94,7 @@ class MaterialsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSummary(BuildContext context) {
+  Widget _buildSummary(BuildContext context, AppLocalizations l10n) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -116,16 +110,16 @@ class MaterialsPage extends StatelessWidget {
             size: 28,
           ),
           const SizedBox(width: 12),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '4 pertemuan',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  l10n.meetingCount,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
-                SizedBox(height: 4),
-                Text('24 langkah belajar'),
+                const SizedBox(height: 4),
+                Text(l10n.learningStepCount),
               ],
             ),
           ),
@@ -134,7 +128,11 @@ class MaterialsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildMeetingCard(BuildContext context, int index) {
+  Widget _buildMeetingCard(
+    BuildContext context,
+    int index,
+    AppLocalizations l10n,
+  ) {
     final meetingNumber = index + 1;
     final info = _meetings[index];
     final meeting = progress.meetings[meetingNumber]!;
@@ -143,12 +141,12 @@ class MaterialsPage extends StatelessWidget {
     final isComplete = completedCount == LearningProgress.stagesPerMeeting;
 
     final status = isComplete
-        ? 'SELESAI'
+        ? l10n.meetingCompleted
         : !isUnlocked
-        ? 'TERKUNCI'
+        ? l10n.meetingLocked
         : completedCount > 0
-        ? 'SEDANG DIPELAJARI'
-        : 'TERBUKA';
+        ? l10n.meetingInProgress
+        : l10n.meetingUnlocked;
 
     return Opacity(
       opacity: isUnlocked ? 1 : 0.72,
@@ -164,11 +162,7 @@ class MaterialsPage extends StatelessWidget {
             }
 
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Lulus post-test pertemuan sebelumnya untuk membuka materi ini.',
-                ),
-              ),
+              SnackBar(content: Text(l10n.previousPostTestRequired)),
             );
           },
           child: Container(
@@ -224,13 +218,13 @@ class MaterialsPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 7),
                           Text(
-                            info.title,
+                            _meetingTitle(meetingNumber, l10n),
                             style: Theme.of(context).textTheme.titleSmall
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            info.description,
+                            _meetingDescription(meetingNumber, l10n),
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(
                                   color: AppColors.textSecondary,
@@ -239,7 +233,10 @@ class MaterialsPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '$completedCount/${LearningProgress.stagesPerMeeting} langkah',
+                            l10n.learningStepsProgress(
+                              completedCount,
+                              LearningProgress.stagesPerMeeting,
+                            ),
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(color: AppColors.textSecondary),
                           ),
@@ -267,19 +264,45 @@ class MaterialsPage extends StatelessWidget {
       ),
     );
   }
+
+  String _meetingTitle(int meetingNumber, AppLocalizations l10n) {
+    switch (meetingNumber) {
+      case 1:
+        return l10n.materialsMeeting1Title;
+      case 2:
+        return l10n.materialsMeeting2Title;
+      case 3:
+        return l10n.materialsMeeting3Title;
+      case 4:
+        return l10n.materialsMeeting4Title;
+      default:
+        return '';
+    }
+  }
+
+  String _meetingDescription(int meetingNumber, AppLocalizations l10n) {
+    switch (meetingNumber) {
+      case 1:
+        return l10n.materialsMeeting1Description;
+      case 2:
+        return l10n.materialsMeeting2Description;
+      case 3:
+        return l10n.materialsMeeting3Description;
+      case 4:
+        return l10n.materialsMeeting4Description;
+      default:
+        return '';
+    }
+  }
 }
 
 class _MeetingInfo {
   const _MeetingInfo({
-    required this.title,
-    required this.description,
     required this.icon,
     required this.color,
     required this.background,
   });
 
-  final String title;
-  final String description;
   final IconData icon;
   final Color color;
   final Color background;

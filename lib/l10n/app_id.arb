@@ -1,0 +1,855 @@
+{
+  "appTitle": "ConnectED IoT",
+  "languageSettings": "Pengaturan Bahasa",
+  "indonesian": "Bahasa Indonesia",
+  "english": "Bahasa Inggris",
+  "language": "Bahasa",
+  "selectLanguage": "Pilih bahasa aplikasi",
+  "currentLanguage": "Bahasa saat ini",
+
+  "home": "Beranda",
+  "materials": "Materi",
+  "simulation": "Simulasi",
+  "results": "Hasil",
+  "profile": "Profil",
+  "navHome": "Beranda",
+  "navMaterials": "Materi",
+  "navSimulation": "Simulasi",
+  "navResults": "Hasil",
+  "navProfile": "Profil",
+  "navRecap": "Rekap",
+
+  "onboardingTitle1": "Kenali Dunia IoT",
+  "onboardingDescription1": "Pelajari bagaimana perangkat dapat saling terhubung dan bertukar informasi.",
+  "onboardingTitle2": "Belajar Sambil Mencoba",
+  "onboardingDescription2": "Pahami sensor, komponen, dan cara kerja IoT melalui materi serta simulasi interaktif.",
+  "onboardingTitle3": "Ikuti Perjalanan Belajarmu",
+  "onboardingDescription3": "Pantau progres setiap pertemuan dan lanjutkan belajar sesuai tahapan yang tersedia.",
+  "onboardingSkip": "Lewati",
+  "onboardingStart": "Mulai",
+  "onboardingContinue": "Lanjutkan",
+
+  "student": "Siswa",
+  "teacher": "Guru",
+  "studentAccountInfo": "Informasi akun siswa",
+  "teacherAccountInfo": "Informasi akun guru",
+  "fullName": "Nama Lengkap",
+  "studentNumber": "NIS",
+  "teacherNumber": "NIP",
+  "studentClass": "Kelas",
+  "schoolName": "Nama Sekolah",
+  "userRole": "PERAN PENGGUNA",
+  "accountRoleDescription": "Peran akun dalam aplikasi",
+  "studentAccessDescription": "Mengakses materi dan aktivitas belajar",
+  "teacherAccessDescription": "Mengakses materi dan rekap nilai",
+  "accountManagement": "PENGELOLAAN AKUN",
+  "manageAccountDescription": "Kelola data akun pada perangkat ini",
+  "deleteAccount": "Hapus Akun",
+  "deleteAccountConfirmation": "Hapus Akun?",
+  "cancel": "Batal",
+  "accountNotFound": "Data profil tidak ditemukan.",
+  "deleteAccountFailed": "Gagal menghapus akun. Silakan coba lagi.",
+
+  "studentProfile": "PROFIL SISWA",
+  "studentIdentity": "IDENTITAS SISWA",
+  "registeredIdentityInfo": "Informasi identitas yang terdaftar",
+  "deleteStudentDescription": "Hapus identitas dan progres belajar",
+  "deleteStudentWarning": "Identitas dan seluruh progres belajar Anda akan dihapus dari perangkat. Anda harus mendaftar kembali untuk menggunakan aplikasi.\n\nTindakan ini tidak dapat dibatalkan.",
+
+  "teacherProfile": "PROFIL GURU",
+  "teacherIdentity": "IDENTITAS GURU",
+  "deleteTeacherDescription": "Hapus identitas dan rekap nilai",
+  "deleteTeacherWarning": "Identitas dan seluruh rekap Anda akan dihapus dari perangkat. Anda harus mendaftar kembali untuk menggunakan aplikasi.\n\nTindakan ini tidak dapat dibatalkan.",
+
+  "homeSubtitle": "Ringkasan aktivitas belajar",
+  "welcomeGreeting": "Selamat datang, {name}! 👋",
+  "@welcomeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studentIdentityUnavailable": "Identitas siswa belum tersedia.",
+  "welcomeMessage": "Semangat belajar IoT hari ini. Terus berkembang dan coba hal baru!",
+  "learningProgress": "Progres Belajar",
+  "keepLearning": "Terus lanjutkan perjalananmu!",
+  "completedLabel": "selesai",
+  "learningStagesProgress": "Tahap pembelajaran",
+  "startLearning": "Mulai Belajar",
+  "continueLearning": "Lanjutkan Belajar",
+  "viewLearningResults": "Lihat Hasil Belajar",
+  "allLearningCompleted": "Semua pembelajaran selesai!",
+  "allMeetingsCompletedMessage": "Hebat! Kamu telah menyelesaikan semua pertemuan.",
+  "nextStageLabel": "Tahap berikutnya: {stage}",
+  "@nextStageLabel": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "learningProgressNeedsReview": "Progres belajar perlu diperiksa",
+  "checkLearningProgress": "Periksa progres belajar sebelum melanjutkan.",
+  "checkProgressToContinue": "Periksa kembali progres belajar sebelum melanjutkan.",
+  "learningJourneyMap": "Peta Perjalanan Belajar",
+  "fourMeetingsDescription": "Empat pertemuan untuk menguasai Internet of Things.",
+  "meetingLabel": "Pertemuan {number}",
+  "@meetingLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingCompleted": "Selesai",
+  "meetingLocked": "Terkunci",
+  "meetingInProgress": "Sedang dipelajari",
+  "meetingAvailable": "Tersedia",
+  "stagesCompletedShort": "{completed} dari {total} tahap selesai",
+  "@stagesCompletedShort": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "passPreviousPostTest": "Lulus post-test pertemuan sebelumnya",
+  "recentLearningActivity": "Aktivitas Belajar Terakhir",
+  "viewLearningProgress": "Lihat perkembangan aktivitas belajarmu.",
+  "allMeetingsCompletedTitle": "Semua Pertemuan Selesai! 🎉",
+  "viewAllResults": "Lihat Semua Hasil",
+  "meetingProgressDescription": "Progres belajar: {completed} dari {total} tahap selesai.",
+  "@meetingProgressDescription": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "letsStartLearning": "Yuk, Mulai Belajar!",
+  "noLearningActivity": "Belum ada aktivitas belajar. Yuk, mulai perjalanan belajar pertamamu!",
+  "previousMeetingCompleted": "Pertemuan sebelumnya sudah selesai. Sekarang lanjutkan ke Pertemuan {number}!",
+  "@previousMeetingCompleted": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "preTestScore": "Nilai Pre-test",
+  "postTestScore": "Nilai Post-test",
+  "viewResults": "Lihat Hasil",
+  "learningProgressCheckTitle": "Periksa Progres Belajar",
+
+  "stagePreTest": "Pre-test",
+  "stageMaterial": "Materi",
+  "stageVideo": "Video",
+  "stagePostTest": "Post-test",
+  "stageReflection": "Refleksi",
+  "stagePreview": "Preview",
+  "learningObjectives": "Tujuan Pembelajaran",
+  "learningObjectivesUnavailable": "Tujuan pembelajaran untuk pertemuan ini belum tersedia.",
+  "stagesCompletedCount": "{completed} dari {total} langkah selesai",
+  "@stagesCompletedCount": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learningStages": "Langkah Pembelajaran",
+  "stagePassedBestScore": "Lulus • Nilai terbaik: {score}",
+  "@stagePassedBestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewMaterialAndVideo": "Ulangi Materi dan Video terlebih dahulu",
+  "attemptCount": "Percobaan {attempt} dari {total}",
+  "@attemptCount": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bestScore": "Nilai terbaik: {score}",
+  "@bestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completed": "Selesai",
+  "readyToLearn": "Siap dipelajari",
+  "completePreviousStage": "Selesaikan langkah sebelumnya",
+  "completePreviousStageFirst": "Selesaikan langkah sebelumnya terlebih dahulu.",
+  "completePreviousPostTest": "Lulus post-test pertemuan sebelumnya untuk membuka pertemuan ini.",
+  "completeMeetingOneForSimulation": "Selesaikan Pertemuan 1 untuk membuka Simulasi.",
+  "meetingNumber": "Pertemuan {number}",
+  "@meetingNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+
+  "postTestPassedTitle": "Post-test Lulus!",
+  "postTestResultTitle": "Hasil Post-test",
+  "yourScore": "Nilai kamu: {score}",
+  "@yourScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "congratulationsPassedPostTest": "Selamat! Kamu memenuhi nilai minimum {score} dan dapat melanjutkan ke Refleksi.",
+  "@congratulationsPassedPostTest": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "postTestFailedReviewRequired": "Kamu belum mencapai nilai minimum {score}. Silakan pelajari kembali Materi dan tonton Video sebelum mencoba Post-test lagi.",
+  "@postTestFailedReviewRequired": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "postTestFailedRetryAvailable": "Nilai minimum kelulusan adalah {score}. Kamu masih memiliki satu kesempatan lagi.",
+  "@postTestFailedRetryAvailable": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "attemptNumber": "Percobaan: {attempt} dari {total}",
+  "@attemptNumber": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "later": "Nanti",
+  "retryPostTest": "Ulangi Post-test",
+  "continueButton": "Lanjut",
+  "understood": "Mengerti",
+
+  "teacherHomeSubtitle": "Ringkasan aktivitas belajar",
+  "teacherIdentityUnavailable": "Identitas guru belum tersedia.",
+  "teacherWelcomeGreeting": "Selamat datang, {name}! 👋",
+  "@teacherWelcomeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherWelcomeMessage": "Dampingi proses belajar IoT siswa melalui materi terstruktur dan rekap hasil yang seragam.",
+  "learningCatalog": "KATALOG PEMBELAJARAN",
+  "viewStudentMaterials": "Lihat materi siswa",
+  "teacherMaterialsDescription": "Tinjau tujuan, video, dan simulasi pada empat pertemuan.",
+  "learningResults": "HASIL BELAJAR",
+  "openStudentRecap": "Buka rekap siswa",
+  "teacherRecapDescription": "Pindai QR Code hasil yang dibagikan siswa dan susun tabel rekap.",
+
+  "teacherMaterialsSubtitle": "Jelajahi materi pembelajaran IoT",
+  "teacherReference": "REFERENSI PENGAJAR",
+  "materialCatalog": "Katalog Materi",
+  "teacherMaterialsIntro": "Tinjau isi pembelajaran yang akan diakses siswa pada setiap pertemuan.",
+  "meetingTopic": "Mengenal Internet of Things",
+  "meetingDescription": "Konsep, cara kerja, dan penerapan IoT.",
+  "meetingTopic1": "Mengenal Internet of Things",
+  "meetingDescription1": "Konsep, cara kerja, dan penerapan IoT.",
+  "meetingTopic2": "Mikrokontroler & Sensor",
+  "meetingDescription2": "ESP32, aktuator, dan data lingkungan.",
+  "meetingTopic3": "Protokol & Cloud IoT",
+  "meetingDescription3": "MQTT, komunikasi, dan layanan cloud.",
+  "meetingTopic4": "Integrasi dan Proyek IoT",
+  "meetingDescription4": "Mengintegrasikan komponen menjadi sistem IoT.",
+
+  "simulationCaseStudy": "Studi Kasus Simulasi",
+  "simulationCaseDescription": "Pelajari skenario dan analisis penerapan IoT.",
+  "selectSimulationCase": "Pilih Studi Kasus",
+
+  "recapEyebrow": "REKAP HASIL SISWA",
+  "recapTitle": "Rekap Hasil Belajar Siswa",
+  "recapDescription": "Pindai QR Code siswa untuk menyimpan hasil belajar secara otomatis ke database lokal.",
+  "scannerTitle": "Pemindai QR Code",
+  "cameraNotActivated": "Kamera belum diaktifkan",
+  "cameraUnavailable": "Kamera tidak tersedia",
+  "cameraInstruction": "Arahkan kamera ke QR Code hasil siswa.",
+  "scanQr": "Mulai Scan QR",
+  "stopCamera": "Hentikan kamera",
+  "cameraFrameInstruction": "Pastikan seluruh QR terlihat di dalam bingkai.",
+  "cameraPermissionTitle": "Izin Kamera Diperlukan",
+  "cameraPermissionDescription": "Aplikasi memerlukan izin kamera untuk memindai QR Code siswa. Silakan aktifkan izin kamera melalui pengaturan aplikasi.",
+  "openSettings": "Buka Pengaturan",
+  "flashTooltip": "Lampu flash",
+  "totalSavedRecaps": "Total rekap tersimpan",
+  "loading": "Memuat...",
+  "dataCount": "{count} data",
+  "@dataCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportCsv": "Ekspor CSV",
+  "exportExcel": "Ekspor Excel",
+  "studentResultsHistory": "Riwayat hasil siswa",
+  "deleteAllRecaps": "Hapus semua rekap",
+  "deleteStudentRecapTitle": "Hapus rekap siswa?",
+  "deleteStudentRecapConfirmation": "Apakah kamu yakin ingin menghapus data {name} untuk pertemuan {meeting}?",
+  "@deleteStudentRecapConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meeting": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Hapus",
+  "deleteAll": "Hapus semua",
+  "noRecapData": "Belum ada data rekap",
+  "noRecapDataDescription": "Mulai scan QR Code siswa untuk menyimpan hasil belajar ke database.",
+  "studentName": "Nama",
+  "school": "Sekolah",
+  "meeting": "Pertemuan",
+  "preTest": "Pre-test",
+  "postTest": "Post-test",
+  "nGain": "N-Gain",
+  "category": "Kategori",
+  "action": "Aksi",
+  "deleteDataTooltip": "Hapus data",
+  "recapCsvShareTitle": "Ekspor Rekap Siswa CSV",
+  "recapExcelShareTitle": "Ekspor Rekap Siswa Excel",
+  "recapShareDescription": "Rekap hasil belajar siswa",
+  "recapExcelShareDescription": "Rekap hasil belajar siswa dalam format Excel",
+  "emptyRecapExport": "Belum ada data rekap untuk diekspor.",
+  "recapLoadFailed": "Gagal memuat rekap: {error}",
+  "@recapLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraPermissionDenied": "Izin kamera belum diberikan. Izinkan akses kamera untuk memindai QR Code.",
+  "cameraStartFailed": "Kamera belum berhasil dijalankan.",
+  "cameraOpenFailed": "Kamera gagal dibuka: {error}",
+  "@cameraOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraStopFailed": "Gagal menghentikan kamera: {error}",
+  "@cameraStopFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidQr": "QR tidak valid: {error}",
+  "@invalidQr": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSaveFailed": "Gagal menyimpan data: {error}",
+  "@recapSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scanResumeFailed": "Gagal melanjutkan pemindaian: {error}",
+  "@scanResumeFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAlreadyExists": "Data {name} untuk pertemuan {meeting} sudah ada.",
+  "@recapAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meeting": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSaved": "Data {name} berhasil disimpan.",
+  "@recapSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recapDeleted": "Data {name} berhasil dihapus.",
+  "@recapDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recapDeleteFailed": "Gagal menghapus data: {error}",
+  "@recapDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recapIdNotFound": "ID data tidak ditemukan.",
+  "allRecapsDeleted": "Semua rekap berhasil dihapus.",
+  "allRecapsDeleteFailed": "Gagal menghapus rekap: {error}",
+  "@allRecapsDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "csvExportFailed": "Ekspor CSV gagal: {error}",
+  "@csvExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "excelExportFailed": "Ekspor Excel gagal: {error}",
+  "@excelExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "excelCreationFailed": "Gagal membuat file Excel.",
+  "deleteAllRecapsTitle": "Hapus semua rekap?",
+  "deleteAllRecapsConfirmation": "Semua data rekap di database lokal akan dihapus permanen.",
+  "recapTableId": "ID",
+  "recapTableName": "Nama",
+  "recapTableNis": "NIS",
+  "recapTableClass": "Kelas",
+  "recapTableSchool": "Sekolah",
+  "recapTableMeeting": "Pertemuan",
+  "recapTablePreTest": "Pre-test",
+  "recapTablePostTest": "Post-test",
+  "recapTableBestPostTest": "Post-test Terbaik",
+  "recapTableNGain": "N-Gain",
+  "recapTableNGainCategory": "Kategori N-Gain",
+  "recapTableScannedAt": "Waktu Scan",
+  "flashToggleFailed": "Gagal mengaktifkan flash: {error}",
+  "@flashToggleFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshData": "Muat ulang data",
+  "roleSelectionTitle": "Pilih Peran",
+"roleSelectionSubtitle": "Masuk sebagai Guru atau Siswa",
+"welcomeTitle": "Selamat datang!",
+"roleSelectionDescription": "Pilih peranmu untuk melanjutkan ke ConnectED IoT.",
+"studentRole": "Siswa",
+"studentRoleDescription": "Pelajari materi, kerjakan tes, dan pantau progres belajarmu.",
+"teacherRole": "Guru",
+"teacherRoleDescription": "Akses materi pembelajaran dan informasi rekap hasil siswa.",
+"studentIdentityTitle": "Identitas Siswa",
+"teacherIdentityTitle": "Identitas Guru",
+"getToKnowYou": "Kenalan dulu, yuk!",
+"completeYourProfile": "Lengkapi profilmu",
+"studentIdentityDescription": "Isi identitasmu untuk menyimpan progres belajar di perangkat ini.",
+"teacherIdentityDescription": "Isi identitasmu untuk menyimpan progress di perangkat ini.",
+"fullName": "Nama lengkap",
+"enterFullName": "Masukkan nama lengkap",
+"nis": "NIS",
+"enterNis": "Masukkan NIS",
+"classLabel": "Kelas",
+"classExample": "Contoh: XI RPL 1",
+"schoolName": "Nama sekolah",
+"enterSchoolName": "Masukkan nama sekolah",
+"nipIdentity": "NIP / nomor identitas",
+"enterNip": "Masukkan NIP",
+"fieldRequired": "{field} wajib diisi",
+"@fieldRequired": {
+  "placeholders": {
+    "field": {
+      "type": "String"
+    }
+  }
+},
+"profileSaveContinue": "Simpan dan lanjutkan",
+"profileSaveFailed": "Profil belum berhasil disimpan. Silakan coba lagi.",
+"resultsTitle": "Hasil",
+"resultsSubtitle": "Rekap dan pencapaian belajar",
+"scoreComparison": "Perbandingan Nilai",
+"scoreComparisonDescription": "Perbandingan nilai Pre-test dan Post-test pertama pada setiap pertemuan.",
+"progressLabel": "Progres",
+"learningProgress": "Progres Pembelajaran",
+"completedStages": "{completed} dari {total} tahap selesai",
+"@completedStages": {
+  "placeholders": {
+    "completed": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"meetingNumber": "Pertemuan {number}",
+"@meetingNumber": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"shareResult": "Bagikan Hasil",
+"preTest": "Pre-test",
+"firstPostTest": "Post-test pertama",
+"bestPostTest": "Post-test terbaik",
+"notAvailable": "Belum ada",
+"passStatus": "Status kelulusan",
+"passed": "Lulus",
+"notPassed": "Belum lulus",
+"nGainUnavailableIncomplete": "N-Gain belum tersedia karena nilai tes belum lengkap",
+"invalidTestScore": "Nilai tes tidak valid.",
+"maximumScoreAchieved": "Skor Anda pada pertemuan ini mencapai maksimum.",
+"scoreDecreased": "Anda mengalami penurunan nilai dibandingkan Pre-test.",
+"preTestMaximum": "Pre-test Anda telah mencapai skor maksimum.",
+"scoreNotImproved": "Skor Anda belum mengalami peningkatan.",
+"nGainUnavailable": "N-Gain belum tersedia.",
+"nGainHigh": "Kategori peningkatan: Tinggi",
+"nGainMedium": "Kategori peningkatan: Sedang",
+"nGainLow": "Kategori peningkatan: Rendah",
+"completeStagesBeforeSharing": "Selesaikan semua tahap pembelajaran sebelum membagikan hasil.",
+"studentProfileUnavailable": "Data profil siswa belum tersedia. Silakan lengkapi profil.",
+"meetingQrTitle": "QR Code Pertemuan {number}",
+"@meetingQrTitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"showQrToTeacher": "Tunjukkan QR Code ke pengajar",
+"closeButton": "Tutup",
+"postTestPassedSubtitle": "Lulus • Nilai terbaik: {score}",
+"@postTestPassedSubtitle": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestRequiresReview": "Ulangi Materi dan Video terlebih dahulu",
+"postTestAttemptSubtitle": "Percobaan {attempt} dari {total} • Nilai terbaik: {score}",
+"@postTestAttemptSubtitle": {
+  "placeholders": {
+    "attempt": {"type": "int"},
+    "total": {"type": "int"},
+    "score": {"type": "int"}
+  }
+},
+"stageCompleted": "Selesai",
+"stageReady": "Siap dipelajari",
+"completePreviousStage": "Selesaikan langkah sebelumnya",
+"completePreviousStageFirst": "Selesaikan langkah sebelumnya terlebih dahulu.",
+"postTestPassedTitle": "Post-test Lulus!",
+"postTestResultTitle": "Hasil Post-test",
+"yourScore": "Nilai kamu: {score}",
+"@yourScore": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestPassedMessage": "Selamat! Kamu memenuhi nilai minimum {score} dan dapat melanjutkan ke Refleksi.",
+"@postTestPassedMessage": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestReviewMessage": "Kamu belum mencapai nilai minimum {score}. Silakan pelajari kembali Materi dan tonton Video sebelum mencoba Post-test lagi.",
+"@postTestReviewMessage": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestRetryMessage": "Nilai minimum kelulusan adalah {score}. Kamu masih memiliki satu kesempatan lagi.",
+"@postTestRetryMessage": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestAttemptNumber": "Percobaan: {attempt} dari {total}",
+"@postTestAttemptNumber": {
+  "placeholders": {
+    "attempt": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"laterButton": "Nanti",
+"retryPostTest": "Ulangi Post-test",
+"understoodButton": "Mengerti",
+
+"meetingTitle1": "Pengenalan IoT",
+"meetingTitle2": "Komponen dan Sensor",
+"meetingTitle3": "Koneksi dan Komunikasi",
+"meetingTitle4": "Proyek Akhir IoT",
+"simulationTitle": "Simulasi",
+"simulationSubtitle": "Praktik dan eksplorasi IoT",
+"simulationLockedTitle": "Simulasi Belum Terbuka",
+"simulationLockedDescription": "Selesaikan seluruh 6 tahap pembelajaran Pertemuan 1 untuk membuka katalog simulasi IoT.",
+"stagesCompleted": "{completed} dari {total} tahap selesai",
+"@stagesCompleted": {
+  "placeholders": {
+    "completed": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"stagesToComplete": "Tahap yang perlu diselesaikan:",
+"simulationPracticeLabel": "PRAKTIK IoT",
+"simulationCatalogTitle": "Katalog Studi Kasus",
+"simulationCatalogDescription": "Pilih studi kasus dari pertemuan mana pun yang tersedia, pelajari petunjuknya, lalu praktikkan di Wokwi.",
+"simulationEmpty": "Belum ada studi kasus yang tersedia.",
+"meetingLabel": "PERTEMUAN {number} · {title}",
+"@meetingLabel": {
+  "placeholders": {
+    "number": {"type": "int"},
+    "title": {"type": "String"}
+  }
+},
+"simulationPracticePlatform": "Praktik ESP32 · Wokwi",
+"openCaseButton": "Buka Studi Kasus",
+"caseDetailTitle": "Studi Kasus • Pertemuan {number}",
+"@caseDetailTitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"caseAndTarget": "Studi kasus dan target",
+"caseSituation": "Situasi",
+"yourTask": "Tugas kamu",
+"targetResult": "Target hasil",
+"solutionGuide": "Petunjuk penyelesaian",
+"guideUnavailable": "Petunjuk belum tersedia.",
+"codeReference": "Referensi kode program",
+"codeReferenceDescription": "Coba tulis program sendiri terlebih dahulu, kemudian gunakan kode berikut sebagai referensi.",
+"wokwiPractice": "Praktik di Wokwi",
+"wokwiDescription": "Buka proyek ESP32 di Wokwi, terapkan petunjuk, dan jalankan simulasi untuk menguji hasilnya.",
+"openWokwiButton": "Buka Wokwi ESP32",
+"simulationTargetReminder": "Pastikan hasil simulasi sesuai dengan target studi kasus.",
+"invalidWokwiLink": "Tautan Wokwi tidak valid.",
+"wokwiUnavailable": "Wokwi tidak dapat dibuka.",
+"wokwiOpenError": "Terjadi kesalahan saat membuka Wokwi.",
+"materialsTitle": "Materi",
+"materialsSubtitle": "Jelajahi materi pembelajaran IoT",
+"learningCatalogLabel": "KATALOG PEMBELAJARAN",
+"iotMaterialsTitle": "Materi IoT",
+"materialsDescription": "Pelajari empat pertemuan secara berurutan. Pertemuan berikutnya terbuka setelah kamu lulus post-test.",
+"meetingCount": "4 pertemuan",
+"learningStepCount": "24 langkah belajar",
+"meetingCompleted": "SELESAI",
+"meetingLocked": "TERKUNCI",
+"meetingInProgress": "SEDANG DIPELAJARI",
+"meetingUnlocked": "TERBUKA",
+"learningStepsProgress": "{completed}/{total} langkah",
+"@learningStepsProgress": {
+  "placeholders": {
+    "completed": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"previousPostTestRequired": "Lulus post-test pertemuan sebelumnya untuk membuka materi ini.",
+"materialsMeeting1Title": "Mengenal Internet of Things",
+"materialsMeeting1Description": "Konsep, cara kerja, dan penerapan IoT.",
+"materialsMeeting2Title": "Mikrokontroler & Sensor",
+"materialsMeeting2Description": "ESP32, aktuator, dan data lingkungan.",
+"materialsMeeting3Title": "Protokol & Cloud IoT",
+"materialsMeeting3Description": "MQTT, komunikasi, dan layanan cloud.",
+"materialsMeeting4Title": "Integrasi dan Proyek IoT",
+"materialsMeeting4Description": "Mengintegrasikan komponen menjadi sistem IoT.",
+
+"learningVideoMeetingTitle": "Video Pertemuan {number}",
+"@learningVideoMeetingTitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"learningVideoSubtitle": "Video Pembelajaran Pertemuan {number}",
+"@learningVideoSubtitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"learningVideoUnavailable": "Video belum tersedia",
+"learningVideoFinished": "Video selesai diputar.",
+"learningVideoWatchReminder": "Tonton video hingga selesai untuk membuka tahap berikutnya.",
+"continueToPostTest": "Lanjut ke Post-test",
+
+"postTestTitle": "Post-test",
+"postTestMeetingTitle": "Post-test Pertemuan {number}",
+"@postTestMeetingTitle": {
+  "placeholders": {
+    "number": {
+      "type": "int"
+    }
+  }
+},
+"postTestUnavailable": "Soal Post-test belum tersedia.",
+"selectAnswerFirst": "Pilih jawaban terlebih dahulu.",
+"questionProgress": "Soal {current} dari {total}",
+"@questionProgress": {
+  "placeholders": {
+    "current": {
+      "type": "int"
+    },
+    "total": {
+      "type": "int"
+    }
+  }
+},
+"finishButton": "Selesai",
+"nextQuestionButton": "Soal Berikutnya",
+
+"preTestTitle": "Pre-test",
+"preTestMeetingTitle": "Pre-test - Pertemuan {number}",
+"@preTestMeetingTitle": {
+  "placeholders": {
+    "number": {
+      "type": "int"
+    }
+  }
+},
+"preTestUnavailable": "Soal Pre-test belum tersedia.",
+"preTestProgress": "Pre-test",
+"preTestFinishButton": "Selesai  →",
+"preTestNextButton": "Soal berikutnya  →",
+"previewPageTitle": "Preview Pembelajaran",
+"previewUnavailable": "Preview pembelajaran belum tersedia.",
+"previewNextMaterial": "Materi Selanjutnya",
+"previewCaseStudy": "Studi Kasus",
+"previewLearningObjectives": "Tujuan Pembelajaran",
+"previewExpectedResult": "Hasil yang Diharapkan",
+"previewReadyToPractice": "Siap untuk praktik?",
+"previewOpenSimulation": "Buka Simulasi Pertemuan {number}",
+"@previewOpenSimulation": {
+  "placeholders": {
+    "number": {
+      "type": "int"
+    }
+  }
+},
+"finalProjectTitle": "Tugas Akhir",
+"finalProjectDescription": "Deskripsi Tugas",
+"finalProjectDescriptionBody": "Buat simulasi sistem monitoring suhu dan kelembapan menggunakan ESP32 dan sensor DHT22 di Wokwi. Kirim data ke ThingSpeak, lalu periksa hasilnya melalui dashboard dan grafik.",
+"finalProjectInstructions": "Petunjuk",
+"finalProjectInstructionsBody": "Centang kriteria setelah kamu memeriksa bahwa kriteria tersebut sudah terpenuhi. Checklist ini merupakan pemeriksaan mandiri, bukan penilaian otomatis.",
+"finalProjectChecklist": "Checklist Tugas Akhir",
+"finalProjectProgress": "Progres pengerjaan",
+"finalProjectProgressCount": "{completed} dari {total}",
+"@finalProjectProgressCount": {
+  "placeholders": {
+    "completed": {
+      "type": "int"
+    },
+    "total": {
+      "type": "int"
+    }
+  }
+},
+"finalProjectLoadError": "Checklist tugas akhir gagal dimuat.",
+"finalProjectSaveError": "Checklist gagal disimpan. Coba lagi.",
+"finalProjectReadyToTest": "Siap menguji proyek?",
+"finalProjectSimulationDescription": "Buka simulasi Pertemuan 4 untuk mengerjakan proyek akhir dan menguji sistem monitoring.",
+
+
+  "reflectionTitle": "Refleksi Pembelajaran",
+  "postTestDiscussion": "Pembahasan Post-test",
+  "reflectionInstruction": "Pelajari jawaban dan penjelasan berikut untuk memperkuat pemahamanmu.",
+  "yourAnswerResult": "Hasil jawabanmu",
+  "correctAnswerCount": "{correct} dari {total} soal benar",
+  "@correctAnswerCount": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "unanswered": "Jawabanmu: Belum dijawab",
+  "yourAnswer": "Jawabanmu: {answer}",
+  "correct": "Benar",
+  "incorrect": "Salah",
+  "answerExplanation": "Pembahasan jawaban",
+  "explanationUnavailable": "Pembahasan untuk soal ini belum tersedia.",
+  "reflectionSummary": "Rangkuman Pembelajaran",
+  "understoodButton": "Saya Sudah Memahami",
+  "materialMeetingTitle": "Materi Pertemuan {number}",
+  "@materialMeetingTitle": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "materialStepProgress": "Langkah {current} dari {total}",
+  "@materialStepProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "exitButton": "Keluar",
+  "previousButton": "Sebelumnya",
+  "nextButton": "Berikutnya",
+  "completeMaterialButton": "Selesaikan Materi",
+  "checkAnswerButton": "Periksa Jawaban",
+  "answerCorrect": "Jawaban benar.",
+  "answerNotQuite": "Belum tepat.",
+  "reviewExplanationReminder": "Pelajari kembali penjelasannya sebelum melanjutkan.",
+  "materialUnavailableTitle": "Materi belum tersedia",
+  "materialUnavailableDescription": "Materi Pertemuan {number} sedang disiapkan. Materi Pertemuan 1 sudah dapat dipelajari melalui halaman ini.",
+  "@materialUnavailableDescription": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "imageUnavailable": "Gambar belum ditemukan. Periksa assets dan pubspec.yaml.",
+  "reflectionUnavailable": "Rangkuman untuk pertemuan ini belum tersedia."
+}

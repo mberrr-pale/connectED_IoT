@@ -1,0 +1,11 @@
+ConnectED IoT - Localization Scan
+=================================
+Dart files scanned: 74
+Candidate strings: 3428
+Likely UI: 880
+Needs context review: 2440
+Dynamic/interpolated: 108
+
+READ-ONLY: no Dart or ARB source files were modified.
+This report contains candidates, not guaranteed UI strings.
+Review results before creating translations or changing code.

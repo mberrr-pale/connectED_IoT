@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../widgets/app_page_header.dart';
 import '../../simulation/data/simulation_cases.dart';
 import '../../simulation/presentation/simulation_detail_page.dart';
@@ -10,48 +11,18 @@ class TeacherMaterialsPage extends StatelessWidget {
 
   const TeacherMaterialsPage({super.key, required this.onOpenMeeting});
 
-  static const List<_MeetingInfo> _meetings = [
-    _MeetingInfo(
-      title: 'Mengenal Internet of Things',
-      description: 'Konsep, cara kerja, dan penerapan IoT.',
-      icon: Icons.auto_awesome_rounded,
-      color: Color(0xFF2563EB),
-      background: Color(0xFFEAF2FF),
-    ),
-    _MeetingInfo(
-      title: 'Mikrokontroler & Sensor',
-      description: 'ESP32, aktuator, dan data lingkungan.',
-      icon: Icons.memory_rounded,
-      color: Color(0xFF0891B2),
-      background: Color(0xFFE1FAFA),
-    ),
-    _MeetingInfo(
-      title: 'Protokol & Cloud IoT',
-      description: 'MQTT, komunikasi, dan layanan cloud.',
-      icon: Icons.cloud_outlined,
-      color: Color(0xFF7C5CFA),
-      background: Color(0xFFF0EBFF),
-    ),
-    _MeetingInfo(
-      title: 'Integrasi dan Proyek IoT',
-      description: 'Mengintegrasikan komponen menjadi sistem IoT.',
-      icon: Icons.build_circle_outlined,
-      color: Color(0xFFC56B13),
-      background: Color(0xFFFFF0E2),
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(
-              title: 'Materi',
-              subtitle: 'Jelajahi materi pembelajaran IoT',
+            AppPageHeader(
+              title: l10n.navMaterials,
+              subtitle: l10n.teacherMaterialsSubtitle,
               icon: Icons.menu_book_rounded,
             ),
             Expanded(
@@ -59,7 +30,7 @@ class TeacherMaterialsPage extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
                 children: [
                   Text(
-                    'REFERENSI PENGAJAR',
+                    l10n.teacherReference,
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: theme.colorScheme.primary,
                       fontWeight: FontWeight.bold,
@@ -68,7 +39,7 @@ class TeacherMaterialsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Katalog Materi',
+                    l10n.materialCatalog,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -76,7 +47,7 @@ class TeacherMaterialsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Tinjau isi pembelajaran yang akan diakses siswa pada setiap pertemuan.',
+                    l10n.teacherMaterialsIntro,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: AppColors.textSecondary,
                       height: 1.5,
@@ -84,7 +55,7 @@ class TeacherMaterialsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   ...List.generate(
-                    _meetings.length,
+                    4,
                     (index) => Padding(
                       padding: const EdgeInsets.only(bottom: 12),
                       child: _buildMeetingCard(context, index),
@@ -102,8 +73,41 @@ class TeacherMaterialsPage extends StatelessWidget {
 
   Widget _buildMeetingCard(BuildContext context, int index) {
     final theme = Theme.of(context);
-    final info = _meetings[index];
+    final l10n = AppLocalizations.of(context)!;
     final meetingNumber = index + 1;
+
+    final meetingInfo = [
+      (
+        title: l10n.meetingTopic1,
+        description: l10n.meetingDescription1,
+        icon: Icons.auto_awesome_rounded,
+        color: const Color(0xFF2563EB),
+        background: const Color(0xFFEAF2FF),
+      ),
+      (
+        title: l10n.meetingTopic2,
+        description: l10n.meetingDescription2,
+        icon: Icons.memory_rounded,
+        color: const Color(0xFF0891B2),
+        background: const Color(0xFFE1FAFA),
+      ),
+      (
+        title: l10n.meetingTopic3,
+        description: l10n.meetingDescription3,
+        icon: Icons.cloud_outlined,
+        color: const Color(0xFF7C5CFA),
+        background: const Color(0xFFF0EBFF),
+      ),
+      (
+        title: l10n.meetingTopic4,
+        description: l10n.meetingDescription4,
+        icon: Icons.build_circle_outlined,
+        color: const Color(0xFFC56B13),
+        background: const Color(0xFFFFF0E2),
+      ),
+    ];
+
+    final info = meetingInfo[index];
 
     return Material(
       color: theme.colorScheme.surface,
@@ -181,6 +185,7 @@ class TeacherMaterialsPage extends StatelessWidget {
 
   Widget _buildSimulationCaseCard(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Material(
       color: theme.colorScheme.surface,
@@ -213,14 +218,14 @@ class TeacherMaterialsPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Studi Kasus Simulasi',
+                        l10n.simulationCaseStudy,
                         style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Pelajari skenario dan analisis penerapan IoT.',
+                        l10n.simulationCaseDescription,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: AppColors.textSecondary,
                           height: 1.4,
@@ -246,6 +251,9 @@ class TeacherMaterialsPage extends StatelessWidget {
   }
 
   void _showSimulationCases(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -257,7 +265,7 @@ class TeacherMaterialsPage extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               children: [
                 Text(
-                  'Pilih Studi Kasus',
+                  l10n.selectSimulationCase,
                   style: Theme.of(sheetContext).textTheme.titleLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
@@ -265,8 +273,12 @@ class TeacherMaterialsPage extends StatelessWidget {
                 ...simulationCases.map(
                   (simulationCase) => ListTile(
                     leading: const Icon(Icons.science_rounded),
-                    title: Text(simulationCase.title),
-                    subtitle: Text('Pertemuan ${simulationCase.meetingNumber}'),
+                    title: Text(
+                      isEnglish ? simulationCase.titleEn : simulationCase.title,
+                    ),
+                    subtitle: Text(
+                      l10n.meetingNumber(simulationCase.meetingNumber),
+                    ),
                     trailing: const Icon(Icons.chevron_right_rounded),
                     onTap: () {
                       Navigator.pop(sheetContext);
@@ -290,20 +302,4 @@ class TeacherMaterialsPage extends StatelessWidget {
       },
     );
   }
-}
-
-class _MeetingInfo {
-  const _MeetingInfo({
-    required this.title,
-    required this.description,
-    required this.icon,
-    required this.color,
-    required this.background,
-  });
-
-  final String title;
-  final String description;
-  final IconData icon;
-  final Color color;
-  final Color background;
 }

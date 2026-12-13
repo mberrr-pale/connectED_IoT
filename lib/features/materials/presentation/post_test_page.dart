@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../data/assessments/meeting_1_post_test.dart';
 import '../data/assessments/meeting_2_post_test.dart';
 import '../data/assessments/meeting_3_post_test.dart';
@@ -48,10 +49,11 @@ class _PostTestPageState extends State<PostTestPage> {
   }
 
   void _nextQuestion() {
+    final l10n = AppLocalizations.of(context)!;
+
     if (_answers[_currentQuestion] == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pilih jawaban terlebih dahulu.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.selectAnswerFirst)));
       return;
     }
 
@@ -73,20 +75,34 @@ class _PostTestPageState extends State<PostTestPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
     if (_questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Post-test')),
-        body: const Center(child: Text('Soal Post-test belum tersedia.')),
+        appBar: AppBar(title: Text(l10n.postTestTitle)),
+        body: Center(child: Text(l10n.postTestUnavailable)),
       );
     }
 
     final question = _questions[_currentQuestion];
-    final options = List<String>.from(question['options'] as List);
+
+    final questionText = isEnglish
+        ? question['questionEn'] ?? question['question']
+        : question['question'];
+
+    final options = List<String>.from(
+      (isEnglish
+              ? question['optionsEn'] ?? question['options']
+              : question['options'])
+          as List,
+    );
+
     final isLastQuestion = _currentQuestion == _questions.length - 1;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Post-test Pertemuan ${widget.meetingNumber}'),
+        title: Text(l10n.postTestMeetingTitle(widget.meetingNumber)),
       ),
       body: SafeArea(
         child: Padding(
@@ -99,12 +115,12 @@ class _PostTestPageState extends State<PostTestPage> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Soal ${_currentQuestion + 1} dari ${_questions.length}',
+                l10n.questionProgress(_currentQuestion + 1, _questions.length),
                 style: const TextStyle(color: Colors.grey),
               ),
               const SizedBox(height: 24),
               Text(
-                question['question'] as String,
+                questionText as String,
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -151,7 +167,11 @@ class _PostTestPageState extends State<PostTestPage> {
                 width: double.infinity,
                 child: FilledButton(
                   onPressed: _nextQuestion,
-                  child: Text(isLastQuestion ? 'Selesai' : 'Soal Berikutnya'),
+                  child: Text(
+                    isLastQuestion
+                        ? l10n.finishButton
+                        : l10n.nextQuestionButton,
+                  ),
                 ),
               ),
             ],

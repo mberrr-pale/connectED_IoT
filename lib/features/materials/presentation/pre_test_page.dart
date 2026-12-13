@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../data/assessments/meeting_1_pre_test.dart';
 import '../data/assessments/meeting_2_pre_test.dart';
 import '../data/assessments/meeting_3_pre_test.dart';
@@ -48,10 +49,11 @@ class _PreTestPageState extends State<PreTestPage> {
   }
 
   void _nextQuestion() {
+    final l10n = AppLocalizations.of(context)!;
+
     if (_answers[_currentQuestion] == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pilih jawaban terlebih dahulu.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.selectAnswerFirst)));
       return;
     }
 
@@ -73,15 +75,29 @@ class _PreTestPageState extends State<PreTestPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
     if (_questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Pre-test')),
-        body: const Center(child: Text('Soal Pre-test belum tersedia.')),
+        appBar: AppBar(title: Text(l10n.preTestTitle)),
+        body: Center(child: Text(l10n.preTestUnavailable)),
       );
     }
 
     final question = _questions[_currentQuestion];
-    final options = List<String>.from(question['options'] as List);
+
+    final questionText = isEnglish
+        ? question['questionEn'] ?? question['question']
+        : question['question'];
+
+    final options = List<String>.from(
+      (isEnglish
+              ? question['optionsEn'] ?? question['options']
+              : question['options'])
+          as List,
+    );
+
     final progress = (_currentQuestion + 1) / _questions.length;
     final isLastQuestion = _currentQuestion == _questions.length - 1;
 
@@ -92,7 +108,7 @@ class _PreTestPageState extends State<PreTestPage> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          'Pre-test - Pertemuan ${widget.meetingNumber}',
+          l10n.preTestMeetingTitle(widget.meetingNumber),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -111,7 +127,10 @@ class _PreTestPageState extends State<PreTestPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Pre-test', style: TextStyle(fontSize: 12)),
+                  Text(
+                    l10n.preTestProgress,
+                    style: const TextStyle(fontSize: 12),
+                  ),
                   Text(
                     '${_currentQuestion + 1}/${_questions.length}',
                     style: const TextStyle(
@@ -123,7 +142,7 @@ class _PreTestPageState extends State<PreTestPage> {
               ),
               const SizedBox(height: 28),
               Text(
-                question['question'] as String,
+                questionText as String,
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
@@ -195,7 +214,9 @@ class _PreTestPageState extends State<PreTestPage> {
                 child: FilledButton(
                   onPressed: _nextQuestion,
                   child: Text(
-                    isLastQuestion ? 'Selesai  →' : 'Soal berikutnya  →',
+                    isLastQuestion
+                        ? l10n.preTestFinishButton
+                        : l10n.preTestNextButton,
                   ),
                 ),
               ),

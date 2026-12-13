@@ -3,6 +3,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:connected_iot/models/learning_progress.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../widgets/app_page_header.dart';
 import '../../../services/profile_storage.dart';
 
@@ -13,6 +14,7 @@ class ResultsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final completed = progress.completedStageCount;
     final total = LearningProgress.totalStages;
     final rate = progress.completionRate.clamp(0.0, 1.0);
@@ -27,29 +29,28 @@ class ResultsPage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(
-              title: 'Hasil',
-              subtitle: 'Rekap dan pencapaian belajar',
+            AppPageHeader(
+              title: l10n.resultsTitle,
+              subtitle: l10n.resultsSubtitle,
               icon: Icons.bar_chart_rounded,
             ),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
                 children: [
-                  _buildProgressCard(completed, total, rate),
+                  _buildProgressCard(completed, total, rate, l10n),
                   const SizedBox(height: 24),
                   Text(
-                    'Perbandingan Nilai',
+                    l10n.scoreComparison,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Perbandingan nilai Pre-test dan Post-test pertama '
-                    'pada setiap pertemuan.',
-                    style: TextStyle(
+                  Text(
+                    l10n.scoreComparisonDescription,
+                    style: const TextStyle(
                       color: AppColors.textSecondary,
                       height: 1.5,
                     ),
@@ -63,6 +64,7 @@ class ResultsPage extends StatelessWidget {
                       context: context,
                       number: number,
                       meeting: meeting,
+                      l10n: l10n,
                     );
                   }),
                 ],
@@ -74,21 +76,17 @@ class ResultsPage extends StatelessWidget {
     );
   }
 
-  // QR CODE DARI PROFILE STORAGE
-
   Future<void> _showMeetingQrCode(
     BuildContext context,
     int number,
     MeetingProgress meeting,
   ) async {
+    final l10n = AppLocalizations.of(context)!;
+
     if (!meeting.isMeetingCompleted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Selesaikan semua tahap pembelajaran sebelum membagikan hasil.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.completeStagesBeforeSharing)));
       return;
     }
 
@@ -98,21 +96,18 @@ class ResultsPage extends StatelessWidget {
     final bestPostTest = meeting.bestPostTestScore;
 
     final nGain = _calculateNGain(preTest, postTest);
-    final nGainCategory = _getNGainCategory(preTest, postTest, nGain);
+    final nGainCategory = _getNGainCategory(preTest, postTest, nGain, l10n);
 
     if (!context.mounted) return;
 
     if (student == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Data profil siswa belum tersedia. Silakan lengkapi profil.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.studentProfileUnavailable)));
       return;
     }
 
+    // Format QR dipertahankan agar kompatibel dengan pemindai QR guru.
     final qrData =
         '''${student.name}//${student.nis}//${student.studentClass}//${student.school}//Pertemuan $number//$preTest//$postTest//$bestPostTest//$nGain//$nGainCategory'''
             .trim();
@@ -124,7 +119,7 @@ class ResultsPage extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
-          title: Text('QR Code Pertemuan $number', textAlign: TextAlign.center),
+          title: Text(l10n.meetingQrTitle(number), textAlign: TextAlign.center),
           content: SizedBox(
             width: 280,
             child: Column(
@@ -142,10 +137,7 @@ class ResultsPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text(
-                  'Tunjukkan QR Code ke pengajar',
-                  textAlign: TextAlign.center,
-                ),
+                Text(l10n.showQrToTeacher, textAlign: TextAlign.center),
                 const SizedBox(height: 8),
               ],
             ),
@@ -154,7 +146,7 @@ class ResultsPage extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: const Text('Tutup'),
+              child: Text(l10n.closeButton),
             ),
           ],
         );
@@ -162,7 +154,12 @@ class ResultsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildProgressCard(int completed, int total, double rate) {
+  Widget _buildProgressCard(
+    int completed,
+    int total,
+    double rate,
+    AppLocalizations l10n,
+  ) {
     final percentage = (rate * 100).round();
 
     return Card(
@@ -200,9 +197,9 @@ class ResultsPage extends StatelessWidget {
                           color: AppColors.primary,
                         ),
                       ),
-                      const Text(
-                        'Progres',
-                        style: TextStyle(
+                      Text(
+                        l10n.progressLabel,
+                        style: const TextStyle(
                           fontSize: 11,
                           color: AppColors.textSecondary,
                         ),
@@ -217,9 +214,9 @@ class ResultsPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Progres Pembelajaran',
-                    style: TextStyle(
+                  Text(
+                    l10n.learningProgress,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppColors.textPrimary,
@@ -239,7 +236,7 @@ class ResultsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '$completed dari $total tahap selesai',
+                    l10n.completedStages(completed, total),
                     style: const TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
@@ -258,11 +255,12 @@ class ResultsPage extends StatelessWidget {
     required BuildContext context,
     required int number,
     required MeetingProgress meeting,
+    required AppLocalizations l10n,
   }) {
     final preTest = meeting.preTestScore;
     final postTest = meeting.firstPostTestScore;
     final nGain = _calculateNGain(preTest, postTest);
-    final nGainMassage = _getNGainCategory(preTest, postTest, nGain);
+    final nGainMessage = _getNGainCategory(preTest, postTest, nGain, l10n);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
@@ -275,7 +273,7 @@ class ResultsPage extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Pertemuan $number',
+                    l10n.meetingNumber(number),
                     style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -288,7 +286,7 @@ class ResultsPage extends StatelessWidget {
                       ? () => _showMeetingQrCode(context, number, meeting)
                       : null,
                   icon: const Icon(Icons.qr_code_rounded, size: 20),
-                  label: const Text('Bagikan Hasil'),
+                  label: Text(l10n.shareResult),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
@@ -305,36 +303,34 @@ class ResultsPage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-
             _buildScoreBar(
-              label: 'Pre-test',
+              label: l10n.preTest,
               score: preTest,
               color: AppColors.primary,
+              l10n: l10n,
             ),
             const SizedBox(height: 16),
             _buildScoreBar(
-              label: 'Post-test pertama',
+              label: l10n.firstPostTest,
               score: postTest,
               color: Colors.teal,
+              l10n: l10n,
             ),
-
             const Divider(height: 32),
-
             _buildInfoRow(
-              'Post-test terbaik',
+              l10n.bestPostTest,
               meeting.bestPostTestScore == null
-                  ? 'Belum ada'
+                  ? l10n.notAvailable
                   : '${meeting.bestPostTestScore}/100',
             ),
             const SizedBox(height: 8),
             _buildInfoRow(
-              'Status kelulusan',
-              meeting.passedPostTest ? 'Lulus' : 'Belum lulus',
+              l10n.passStatus,
+              meeting.passedPostTest ? l10n.passed : l10n.notPassed,
               valueColor: meeting.passedPostTest
                   ? Colors.green.shade700
                   : AppColors.textSecondary,
             ),
-
             const SizedBox(height: 16),
             Container(
               width: double.infinity,
@@ -364,7 +360,7 @@ class ResultsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    nGainMassage,
+                    nGainMessage,
                     style: const TextStyle(
                       color: AppColors.textSecondary,
                       height: 1.5,
@@ -383,6 +379,7 @@ class ResultsPage extends StatelessWidget {
     required String label,
     required int? score,
     required Color color,
+    required AppLocalizations l10n,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -392,7 +389,7 @@ class ResultsPage extends StatelessWidget {
           children: [
             Expanded(child: Text(label)),
             Text(
-              score == null ? 'Belum ada' : '$score/100',
+              score == null ? l10n.notAvailable : '$score/100',
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
           ],
@@ -440,43 +437,48 @@ class ResultsPage extends StatelessWidget {
     return (postTest - preTest) / (100 - preTest);
   }
 
-  String _getNGainCategory(int? preTest, int? postTest, double? nGain) {
+  String _getNGainCategory(
+    int? preTest,
+    int? postTest,
+    double? nGain,
+    AppLocalizations l10n,
+  ) {
     if (preTest == null || postTest == null) {
-      return 'N-Gain belum tersedia karena nilai tes belum lengkap';
+      return l10n.nGainUnavailableIncomplete;
     }
 
     if (preTest < 0 || preTest > 100 || postTest < 0 || postTest > 100) {
-      return 'Nilai tes tidak valid.';
+      return l10n.invalidTestScore;
     }
 
     if (preTest == 100 && postTest == 100) {
-      return 'Skor Anda pada pertemuan ini mencapai maksimum.';
+      return l10n.maximumScoreAchieved;
     }
 
     if (postTest < preTest) {
-      return 'Anda mengalami penurunan nilai dibandingkan Pre-test.';
+      return l10n.scoreDecreased;
     }
 
     if (preTest == 100) {
-      return 'Pre-test Anda telah mencapai skor maksimum.';
+      return l10n.preTestMaximum;
     }
 
     if (postTest == preTest) {
-      return 'Skor Anda belum mengalami peningkatan.';
+      return l10n.scoreNotImproved;
     }
 
     if (nGain == null) {
-      return 'N-Gain belum tersedia.';
+      return l10n.nGainUnavailable;
     }
 
     if (nGain >= 0.7) {
-      return 'Kategori peningkatan: Tinggi';
+      return l10n.nGainHigh;
     }
 
     if (nGain >= 0.3) {
-      return 'Kategori peningkatan: Sedang';
+      return l10n.nGainMedium;
     }
 
-    return 'Kategori peningkatan: Rendah';
+    return l10n.nGainLow;
   }
 }

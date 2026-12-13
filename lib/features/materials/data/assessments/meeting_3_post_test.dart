@@ -1,352 +1,502 @@
 const List<Map<String, dynamic>> meeting3PostTestQuestions = [
   {
     'id': 1,
-    'question':
-        'ESP32 berhasil membaca suhu 29 °C dan kelembapan 70% pada Serial Monitor, tetapi data tidak ditemukan pada cloud. Kesimpulan awal yang paling tepat adalah ...',
+    'question': 'ESP32 berhasil membaca suhu 29 °C dan kelembapan 70% pada Serial Monitor, tetapi data tidak ditemukan pada cloud. Kesimpulan awal yang paling tepat adalah ...',
+    'questionEn': 'The ESP32 successfully reads a temperature of 29 °C and humidity of 70% in the Serial Monitor, but the data cannot be found in the cloud. What is the most appropriate initial conclusion?',
     'options': [
       'Sensor pasti rusak karena cloud tidak menerima data',
       'Pembacaan lokal berhasil, sehingga pemeriksaan dilanjutkan ke proses koneksi dan pengiriman data',
       'Dashboard harus dibuat ulang sebelum memeriksa koneksi',
       'Nilai suhu terlalu tinggi untuk dikirim ke cloud',
     ],
+    'optionsEn': [
+      'The sensor must be damaged because the cloud does not receive the data',
+      'Local reading is successful, so the next step is to check the connection and data transmission process',
+      'The dashboard must be recreated before checking the connection',
+      'The temperature value is too high to be sent to the cloud',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pembacaan sensor secara lokal telah berhasil, sehingga pemeriksaan selanjutnya perlu difokuskan pada koneksi dan proses pengiriman data. Nilai yang tampil pada Serial Monitor menunjukkan bahwa ESP32 sudah memperoleh data dari sensor, tetapi belum membuktikan bahwa data tersebut berhasil dikirim dan diterima oleh layanan cloud.',
+    'explanation': 'Pembacaan sensor secara lokal telah berhasil, sehingga pemeriksaan selanjutnya perlu difokuskan pada koneksi dan proses pengiriman data. Nilai yang tampil pada Serial Monitor menunjukkan bahwa ESP32 sudah memperoleh data dari sensor, tetapi belum membuktikan bahwa data tersebut berhasil dikirim dan diterima oleh layanan cloud.',
+    'explanationEn': 'Local sensor reading has been successful, so the next checks should focus on the connection and data transmission process. The value displayed in the Serial Monitor shows that the ESP32 has obtained data from the sensor, but it does not prove that the data has been successfully sent to and received by the cloud service.',
   },
   {
     'id': 2,
-    'question':
-        'Dalam alur integrasi cloud, mengapa koneksi jaringan harus diperiksa sebelum menyimpulkan bahwa layanan cloud bermasalah?',
+    'question': 'Dalam alur integrasi cloud, mengapa koneksi jaringan harus diperiksa sebelum menyimpulkan bahwa layanan cloud bermasalah?',
+    'questionEn': 'In a cloud integration workflow, why should the network connection be checked before concluding that the cloud service has a problem?',
     'options': [
       'Karena sensor hanya bekerja ketika dashboard dibuka',
       'Karena cloud selalu memerlukan koneksi USB',
       'Karena gangguan jaringan dapat menghalangi data mencapai layanan tujuan',
       'Karena koneksi jaringan menentukan nilai suhu yang dibaca sensor',
     ],
+    'optionsEn': [
+      'Because the sensor only works when the dashboard is opened',
+      'Because the cloud always requires a USB connection',
+      'Because network disruptions can prevent data from reaching the destination service',
+      'Because the network connection determines the temperature value read by the sensor',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Koneksi jaringan perlu diperiksa karena gangguan pada jaringan dapat menghalangi ESP32 mengirimkan data ke layanan tujuan. Meskipun konfigurasi cloud sudah benar, data tetap tidak akan sampai apabila perangkat tidak terhubung ke jaringan dengan baik.',
+    'explanation': 'Koneksi jaringan perlu diperiksa karena gangguan pada jaringan dapat menghalangi ESP32 mengirimkan data ke layanan tujuan. Meskipun konfigurasi cloud sudah benar, data tetap tidak akan sampai apabila perangkat tidak terhubung ke jaringan dengan baik.',
+    'explanationEn': 'The network connection must be checked because network disruptions can prevent the ESP32 from sending data to the destination service. Even if the cloud configuration is correct, the data will not arrive if the device is not properly connected to the network.',
   },
   {
     'id': 3,
-    'question':
-        'ESP32 terhubung ke broker MQTT, tetapi data tidak diterima oleh aplikasi yang berlangganan. Pemeriksaan yang paling relevan adalah ...',
+    'question': 'ESP32 terhubung ke broker MQTT, tetapi data tidak diterima oleh aplikasi yang berlangganan. Pemeriksaan yang paling relevan adalah ...',
+    'questionEn': 'The ESP32 is connected to an MQTT broker, but the subscribed application does not receive the data. What is the most relevant aspect to check?',
     'options': [
       'Kesesuaian topik publish dan subscribe serta konfigurasi broker',
       'Warna kabel USB',
       'Nama file gambar dashboard',
       'Ukuran huruf pada Serial Monitor',
     ],
+    'optionsEn': [
+      'The compatibility of the publish and subscribe topics, as well as the broker configuration',
+      'The color of the USB cable',
+      'The dashboard image file name',
+      'The font size in the Serial Monitor',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Pemeriksaan perlu difokuskan pada kesesuaian topik publish dan subscribe serta konfigurasi broker MQTT. Koneksi ke broker saja belum menjamin pesan diterima oleh aplikasi karena pesan harus dikirim melalui topik yang sesuai dan diteruskan kepada subscriber yang tepat.',
+    'explanation': 'Pemeriksaan perlu difokuskan pada kesesuaian topik publish dan subscribe serta konfigurasi broker MQTT. Koneksi ke broker saja belum menjamin pesan diterima oleh aplikasi karena pesan harus dikirim melalui topik yang sesuai dan diteruskan kepada subscriber yang tepat.',
+    'explanationEn': 'The checks should focus on whether the publish and subscribe topics match and whether the MQTT broker is configured correctly. Connecting to the broker alone does not guarantee that the application receives the message because it must be sent through the appropriate topic and forwarded to the correct subscriber.',
   },
   {
     'id': 4,
-    'question':
-        'Sebuah layanan cloud menolak koneksi dari ESP32. Informasi yang paling relevan untuk diperiksa adalah ...',
+    'question': 'Sebuah layanan cloud menolak koneksi dari ESP32. Informasi yang paling relevan untuk diperiksa adalah ...',
+    'questionEn': 'A cloud service rejects a connection from the ESP32. Which information is most relevant to check?',
     'options': [
       'Jenis grafik yang akan digunakan',
       'Warna LED pada simulasi',
       'Nama variabel yang hanya digunakan untuk komentar',
       'Alamat dan port layanan, status koneksi, serta autentikasi yang disyaratkan',
     ],
+    'optionsEn': [
+      'The type of graph that will be used',
+      'The LED color in the simulation',
+      'The name of a variable used only in comments',
+      'The service address and port, connection status, and required authentication',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Informasi yang perlu diperiksa meliputi alamat dan port layanan, status koneksi, serta autentikasi yang disyaratkan. Layanan cloud memiliki pengaturan koneksi tertentu yang harus dipenuhi agar ESP32 dapat terhubung dan mengirimkan data.',
+    'explanation': 'Informasi yang perlu diperiksa meliputi alamat dan port layanan, status koneksi, serta autentikasi yang disyaratkan. Layanan cloud memiliki pengaturan koneksi tertentu yang harus dipenuhi agar ESP32 dapat terhubung dan mengirimkan data.',
+    'explanationEn': 'The information to check includes the service address and port, connection status, and required authentication. Cloud services have specific connection settings that must be met so the ESP32 can connect and send data.',
   },
   {
     'id': 5,
-    'question':
-        'Mengapa pengujian integrasi sebaiknya dilakukan dari sensor hingga layanan cloud secara bertahap?',
+    'question': 'Mengapa pengujian integrasi sebaiknya dilakukan dari sensor hingga layanan cloud secara bertahap?',
+    'questionEn': 'Why should integration testing be performed step by step, from the sensor to the cloud service?',
     'options': [
       'Agar semua bagian dapat dilewati jika satu bagian berhasil',
       'Agar lokasi kegagalan dapat diidentifikasi dengan lebih tepat',
       'Agar data sensor tidak perlu divalidasi',
       'Agar dashboard dapat bekerja tanpa sumber data',
     ],
+    'optionsEn': [
+      'So that all other parts can be skipped if one part works',
+      'So that the location of a failure can be identified more accurately',
+      'So that sensor data does not need to be validated',
+      'So that the dashboard can work without a data source',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pengujian bertahap membantu menemukan lokasi kegagalan dengan lebih tepat karena setiap bagian memiliki fungsi yang berbeda. Pemeriksaan dapat dimulai dari pembacaan sensor, dilanjutkan ke koneksi jaringan dan pengiriman data, kemudian memastikan data benar-benar diterima oleh layanan cloud.',
+    'explanation': 'Pengujian bertahap membantu menemukan lokasi kegagalan dengan lebih tepat karena setiap bagian memiliki fungsi yang berbeda. Pemeriksaan dapat dimulai dari pembacaan sensor, dilanjutkan ke koneksi jaringan dan pengiriman data, kemudian memastikan data benar-benar diterima oleh layanan cloud.',
+    'explanationEn': 'Step-by-step testing helps identify the location of a failure more accurately because each component has a different function. The checks can begin with sensor readings, continue with the network connection and data transmission, and then verify that the cloud service actually receives the data.',
   },
   {
     'id': 6,
-    'question':
-        'Data telah dipublikasikan oleh ESP32, tetapi dashboard tetap kosong. Langkah analisis berikutnya yang paling tepat adalah ...',
+    'question': 'Data telah dipublikasikan oleh ESP32, tetapi dashboard tetap kosong. Langkah analisis berikutnya yang paling tepat adalah ...',
+    'questionEn': 'The data has been published by the ESP32, but the dashboard remains empty. What is the most appropriate next analysis step?',
     'options': [
       'Mengubah nilai sensor berulang kali tanpa memeriksa layanan penerima',
       'Menghapus program ESP32 yang sudah bekerja',
       'Memastikan cloud atau layanan penerima benar-benar menerima dan menyediakan data yang dibutuhkan dashboard',
       'Mengganti semua pin sensor',
     ],
+    'optionsEn': [
+      'Changing the sensor values repeatedly without checking the receiving service',
+      'Deleting the ESP32 program that is already working',
+      'Ensuring that the cloud or receiving service actually receives and provides the data required by the dashboard',
+      'Replacing all sensor pins',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Pemeriksaan perlu dilanjutkan dengan memastikan bahwa layanan penerima benar-benar menerima dan menyediakan data yang dibutuhkan dashboard. Status pengiriman dari ESP32 belum menjamin data sudah tersedia untuk ditampilkan, sehingga alur penerimaan data dan penghubung antara layanan cloud dengan dashboard juga perlu diperiksa.',
+    'explanation': 'Pemeriksaan perlu dilanjutkan dengan memastikan bahwa layanan penerima benar-benar menerima dan menyediakan data yang dibutuhkan dashboard. Status pengiriman dari ESP32 belum menjamin data sudah tersedia untuk ditampilkan, sehingga alur penerimaan data dan penghubung antara layanan cloud dengan dashboard juga perlu diperiksa.',
+    'explanationEn': 'The next check should ensure that the receiving service actually receives and provides the data required by the dashboard. The transmission status from the ESP32 does not guarantee that the data is available for display, so the data reception process and the connection between the cloud service and the dashboard must also be checked.',
   },
   {
     'id': 7,
-    'question':
-        'Dalam pengujian pengiriman data, mengapa format dan struktur data perlu diperiksa?',
+    'question': 'Dalam pengujian pengiriman data, mengapa format dan struktur data perlu diperiksa?',
+    'questionEn': 'Why should the data format and structure be checked when testing data transmission?',
     'options': [
       'Karena layanan penerima mungkin mengharapkan format atau nama field tertentu',
       'Karena format data menentukan apakah ESP32 memiliki pin Wi-Fi',
       'Karena data yang benar selalu ditolak jika berbentuk angka',
       'Karena struktur data menggantikan koneksi jaringan',
     ],
+    'optionsEn': [
+      'Because the receiving service may expect a specific format or field name',
+      'Because the data format determines whether the ESP32 has Wi-Fi pins',
+      'Because valid data is always rejected if it is in numeric form',
+      'Because the data structure replaces the network connection',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Layanan penerima mungkin mengharapkan format atau nama field tertentu, karena data yang dikirim harus sesuai dengan struktur yang dapat dibaca oleh layanan tujuan. Format yang tidak sesuai dapat menyebabkan data gagal diproses atau ditampilkan.',
+    'explanation': 'Layanan penerima mungkin mengharapkan format atau nama field tertentu, karena data yang dikirim harus sesuai dengan struktur yang dapat dibaca oleh layanan tujuan. Format yang tidak sesuai dapat menyebabkan data gagal diproses atau ditampilkan.',
+    'explanationEn': 'The receiving service may expect a specific format or field name because the transmitted data must match a structure that the destination service can read. An incompatible format can cause the data to fail during processing or display.',
   },
   {
     'id': 8,
-    'question':
-        'Jika layanan cloud memerlukan kunci API atau kredensial, tindakan yang paling tepat adalah ...',
+    'question': 'Jika layanan cloud memerlukan kunci API atau kredensial, tindakan yang paling tepat adalah ...',
+    'questionEn': 'If a cloud service requires an API key or credentials, what is the most appropriate action?',
     'options': [
       'Menampilkan kredensial di dashboard publik agar mudah diperiksa',
       'Mengirim kredensial melalui nama topik tanpa pengamanan',
       'Menghapus autentikasi meskipun diwajibkan layanan',
       'Menggunakan konfigurasi yang benar dan menjaga kredensial agar tidak dibagikan secara terbuka',
     ],
+    'optionsEn': [
+      'Displaying credentials on a public dashboard so they are easy to check',
+      'Sending credentials through a topic name without protection',
+      'Removing authentication even though the service requires it',
+      'Using the correct configuration and keeping credentials from being shared publicly',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Kunci API atau kredensial perlu dikonfigurasi sesuai ketentuan layanan dan dijaga agar tidak dibagikan secara terbuka. Informasi tersebut digunakan untuk autentikasi, sehingga pengelolaannya perlu diperhatikan agar akses ke layanan tidak disalahgunakan oleh pihak lain.',
+    'explanation': 'Kunci API atau kredensial perlu dikonfigurasi sesuai ketentuan layanan dan dijaga agar tidak dibagikan secara terbuka. Informasi tersebut digunakan untuk autentikasi, sehingga pengelolaannya perlu diperhatikan agar akses ke layanan tidak disalahgunakan oleh pihak lain.',
+    'explanationEn': 'API keys or credentials must be configured according to the service requirements and kept from being shared publicly. This information is used for authentication, so it must be managed carefully to prevent others from misusing access to the service.',
   },
   {
     'id': 9,
-    'question':
-        'Integrasi cloud langsung belum tersedia pada simulasi Wokwi yang digunakan. Cara pembelajaran yang tetap mengukur pemahaman secara tepat adalah ...',
+    'question': 'Integrasi cloud langsung belum tersedia pada simulasi Wokwi yang digunakan. Cara pembelajaran yang tetap mengukur pemahaman secara tepat adalah ...',
+    'questionEn': 'Direct cloud integration is not yet available in the Wokwi simulation being used. Which learning approach can still assess understanding accurately?',
     'options': [
       'Menganggap data telah terkirim tanpa bukti',
       'Meminta peserta didik menganalisis skenario kegagalan dan menyusun alur pengiriman data atau menggunakan data contoh yang ditandai dengan jelas',
       'Menilai peserta didik hanya dari warna rangkaian',
       'Melewati pembahasan jaringan dan cloud',
     ],
+    'optionsEn': [
+      'Assuming the data has been sent without any evidence',
+      'Asking students to analyze failure scenarios and design a data transmission flow, or use clearly labeled sample data',
+      'Assessing students only based on the circuit colors',
+      'Skipping the discussion of networks and cloud services',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pemahaman integrasi cloud tetap dapat dinilai melalui analisis skenario kegagalan, penyusunan alur pengiriman data, atau penggunaan data contoh yang diberi label dengan jelas. Pendekatan ini membantu peserta didik memahami proses komunikasi dan pemecahan masalah tanpa menganggap bahwa pengiriman data sungguhan telah berhasil dilakukan.',
+    'explanation': 'Pemahaman integrasi cloud tetap dapat dinilai melalui analisis skenario kegagalan, penyusunan alur pengiriman data, atau penggunaan data contoh yang diberi label dengan jelas. Pendekatan ini membantu peserta didik memahami proses komunikasi dan pemecahan masalah tanpa menganggap bahwa pengiriman data sungguhan telah berhasil dilakukan.',
+    'explanationEn': 'Understanding of cloud integration can still be assessed through failure scenario analysis, designing a data transmission flow, or using clearly labeled sample data. This approach helps students understand communication and troubleshooting without assuming that actual data transmission has been successful.',
   },
   {
     'id': 10,
-    'question':
-        'Urutan diagnosis yang paling sistematis ketika data tidak sampai ke cloud adalah ...',
+    'question': 'Urutan diagnosis yang paling sistematis ketika data tidak sampai ke cloud adalah ...',
+    'questionEn': 'What is the most systematic diagnostic sequence when data does not reach the cloud?',
     'options': [
       'Mendesain dashboard, mengganti sensor, lalu menghapus program',
       'Mengganti ESP32, mengubah tampilan, lalu memeriksa Serial Monitor',
       'Memastikan pembacaan sensor, memeriksa koneksi dan konfigurasi pengiriman, lalu memverifikasi data pada layanan penerima',
       'Mengubah grafik, mengganti topik, lalu mengabaikan status jaringan',
     ],
+    'optionsEn': [
+      'Designing the dashboard, replacing the sensor, and then deleting the program',
+      'Replacing the ESP32, changing the display, and then checking the Serial Monitor',
+      'Verifying sensor readings, checking the connection and transmission configuration, and then verifying the data on the receiving service',
+      'Changing the graph, replacing the topic, and then ignoring the network status',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Diagnosis sebaiknya dimulai dengan memastikan pembacaan sensor berhasil, kemudian memeriksa koneksi jaringan dan konfigurasi pengiriman, lalu memverifikasi penerimaan data pada layanan cloud. Urutan ini membantu menemukan sumber masalah secara bertahap dari perangkat hingga layanan tujuan tanpa melewatkan bagian penting dalam proses integrasi.',
+    'explanation': 'Diagnosis sebaiknya dimulai dengan memastikan pembacaan sensor berhasil, kemudian memeriksa koneksi jaringan dan konfigurasi pengiriman, lalu memverifikasi penerimaan data pada layanan cloud. Urutan ini membantu menemukan sumber masalah secara bertahap dari perangkat hingga layanan tujuan tanpa melewatkan bagian penting dalam proses integrasi.',
+    'explanationEn': 'Diagnosis should begin by ensuring that sensor readings are successful, followed by checking the network connection and transmission configuration, and then verifying data reception by the cloud service. This sequence helps identify the source of the problem step by step, from the device to the destination service, without skipping important parts of the integration process.',
   },
   {
     'id': 11,
-    'question':
-        'Selain menerima dan menyediakan data bagi aplikasi lain, manfaat utama layanan cloud dalam sistem monitoring suhu ruangan adalah ...',
+    'question': 'Selain menerima dan menyediakan data bagi aplikasi lain, manfaat utama layanan cloud dalam sistem monitoring suhu ruangan adalah ...',
+    'questionEn': 'Besides receiving and providing data for other applications, what is the main benefit of cloud services in a room temperature monitoring system?',
     'options': [
       'Menyimpan riwayat pembacaan sehingga pengguna dapat melihat perubahan suhu dari waktu ke waktu',
       'Menggantikan sensor DHT22 dalam mengukur suhu udara',
       'Mengubah pin input/output pada mikrokontroler secara fisik',
       'Menyalakan LED pada papan ESP32 tanpa program',
     ],
+    'optionsEn': [
+      'Storing reading history so users can observe temperature changes over time',
+      'Replacing the DHT22 sensor for measuring air temperature',
+      'Physically changing the input/output pins on the microcontroller',
+      'Turning on the LED on the ESP32 board without a program',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Layanan cloud dapat menyimpan riwayat pembacaan data yang dikirim secara berkala oleh ESP32, sehingga pengguna dapat mengamati perubahan suhu ruangan dari waktu ke waktu.',
+    'explanation': 'Layanan cloud dapat menyimpan riwayat pembacaan data yang dikirim secara berkala oleh ESP32, sehingga pengguna dapat mengamati perubahan suhu ruangan dari waktu ke waktu.',
+    'explanationEn': 'Cloud services can store the history of data readings sent periodically by the ESP32, allowing users to observe changes in room temperature over time.',
   },
   {
     'id': 12,
-    'question':
-        'Manakah urutan alur data dari perangkat ke layanan cloud yang paling tepat pada proyek monitoring?',
+    'question': 'Manakah urutan alur data dari perangkat ke layanan cloud yang paling tepat pada proyek monitoring?',
+    'questionEn': 'Which is the most appropriate data flow sequence from the device to the cloud service in a monitoring project?',
     'options': [
       'Cloud → Wi-Fi → ESP32 → DHT22',
       'ESP32 → Protokol Komunikasi → DHT22 → Cloud',
       'DHT22 → ESP32 → Wi-Fi → Protokol Komunikasi → Cloud',
       'DHT22 → Cloud → Wi-Fi → ESP32',
     ],
+    'optionsEn': [
+      'Cloud → Wi-Fi → ESP32 → DHT22',
+      'ESP32 → Communication Protocol → DHT22 → Cloud',
+      'DHT22 → ESP32 → Wi-Fi → Communication Protocol → Cloud',
+      'DHT22 → Cloud → Wi-Fi → ESP32',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Alur pengiriman data ke cloud berlangsung bertahap: DHT22 membaca suhu dan kelembapan, ESP32 mengambil dan mengolah data, perangkat terhubung melalui Wi-Fi, data dikirim memakai protokol komunikasi yang sesuai, lalu diterima oleh layanan cloud.',
+    'explanation': 'Alur pengiriman data ke cloud berlangsung bertahap: DHT22 membaca suhu dan kelembapan, ESP32 mengambil dan mengolah data, perangkat terhubung melalui Wi-Fi, data dikirim memakai protokol komunikasi yang sesuai, lalu diterima oleh layanan cloud.',
+    'explanationEn': 'The data transmission flow to the cloud takes place in stages: the DHT22 reads temperature and humidity, the ESP32 collects and processes the data, the device connects through Wi-Fi, the data is sent using an appropriate communication protocol, and then it is received by the cloud service.',
   },
   {
     'id': 13,
-    'question':
-        'Agar ESP32 dapat mengirimkan data sensor ke layanan cloud melalui Wi-Fi, hal yang harus diatur di dalam program adalah ...',
+    'question': 'Agar ESP32 dapat mengirimkan data sensor ke layanan cloud melalui Wi-Fi, hal yang harus diatur di dalam program adalah ...',
+    'questionEn': 'To allow the ESP32 to send sensor data to a cloud service through Wi-Fi, what must be configured in the program?',
     'options': [
       'Warna tampilan grafik pada dashboard',
       'Koneksi ke jaringan Wi-Fi yang sesuai, alamat layanan tujuan, dan pengaturan komunikasi',
       'Ukuran layar komputer yang membuka aplikasi',
       'Jumlah LED cadangan yang tidak terpasang',
     ],
+    'optionsEn': [
+      'The graph display color on the dashboard',
+      'The connection to the appropriate Wi-Fi network, the destination service address, and communication settings',
+      'The screen size of the computer running the application',
+      'The number of spare LEDs that are not installed',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Program pada ESP32 harus mengatur koneksi ke jaringan Wi-Fi yang sesuai serta mengonfigurasi alamat layanan tujuan dan pengaturan komunikasi agar data dapat dikirimkan ke cloud.',
+    'explanation': 'Program pada ESP32 harus mengatur koneksi ke jaringan Wi-Fi yang sesuai serta mengonfigurasi alamat layanan tujuan dan pengaturan komunikasi agar data dapat dikirimkan ke cloud.',
+    'explanationEn': 'The ESP32 program must configure the connection to the appropriate Wi-Fi network, as well as the destination service address and communication settings, so that data can be sent to the cloud.',
   },
   {
     'id': 14,
-    'question':
-        'Bagaimana cara kerja protokol HTTP (Hypertext Transfer Protocol) saat digunakan untuk mengirim data IoT ke layanan cloud?',
+    'question': 'Bagaimana cara kerja protokol HTTP (Hypertext Transfer Protocol) saat digunakan untuk mengirim data IoT ke layanan cloud?',
+    'questionEn': 'How does the HTTP (Hypertext Transfer Protocol) work when used to send IoT data to a cloud service?',
     'options': [
       'Menggunakan pola publish-subscribe melalui broker tanpa alamat layanan web',
       'Mengirimkan sinyal analog langsung dari sensor ke browser',
       'Menyimpan data hanya di memori internal sensor tanpa jaringan',
       'Menggunakan pola permintaan dan respons antara klien dan layanan web ke endpoint tertentu',
     ],
+    'optionsEn': [
+      'Using a publish-subscribe pattern through a broker without a web service address',
+      'Sending analog signals directly from the sensor to the browser',
+      'Storing data only in the sensor internal memory without a network',
+      'Using a request-and-response pattern between a client and a web service through a specific endpoint',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'HTTP digunakan untuk komunikasi antara klien dan layanan web dengan pola permintaan (request) dan respons, di mana ESP32 mengirimkan data ke endpoint layanan web sesuai aturan layanan.',
+    'explanation': 'HTTP digunakan untuk komunikasi antara klien dan layanan web dengan pola permintaan (request) dan respons, di mana ESP32 mengirimkan data ke endpoint layanan web sesuai aturan layanan.',
+    'explanationEn': 'HTTP is used for communication between a client and a web service through a request-and-response pattern, in which the ESP32 sends data to a web service endpoint according to the service requirements.',
   },
   {
     'id': 15,
-    'question':
-        'Pernyataan yang paling tepat menggambarkan perbedaan antara HTTP dan MQTT dalam integrasi cloud adalah ...',
+    'question': 'Pernyataan yang paling tepat menggambarkan perbedaan antara HTTP dan MQTT dalam integrasi cloud adalah ...',
+    'questionEn': 'Which statement most accurately describes the difference between HTTP and MQTT in cloud integration?',
     'options': [
       'HTTP menggunakan pola permintaan-respons ke endpoint layanan web, sedangkan MQTT menggunakan mekanisme publish-subscribe melalui broker dan topic',
       'HTTP hanya dapat digunakan untuk teks, sedangkan MQTT tidak membutuhkan jaringan',
       'MQTT mengirim data ke endpoint web tanpa broker, sedangkan HTTP menggunakan topic',
       'HTTP dan MQTT tidak memerlukan konfigurasi layanan penerima sama sekali',
     ],
+    'optionsEn': [
+      'HTTP uses a request-response pattern with a web service endpoint, while MQTT uses a publish-subscribe mechanism through a broker and topic',
+      'HTTP can only be used for text, while MQTT does not require a network',
+      'MQTT sends data to a web endpoint without a broker, while HTTP uses topics',
+      'HTTP and MQTT do not require any receiving service configuration',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'HTTP bekerja dengan pola permintaan dan respons ke endpoint layanan web, sedangkan MQTT bekerja dengan mekanisme publish-subscribe di mana pesan diterbitkan ke topic melalui broker dan diterima oleh subscriber yang sesuai.',
+    'explanation': 'HTTP bekerja dengan pola permintaan dan respons ke endpoint layanan web, sedangkan MQTT bekerja dengan mekanisme publish-subscribe di mana pesan diterbitkan ke topic melalui broker dan diterima oleh subscriber yang sesuai.',
+    'explanationEn': 'HTTP works through a request-and-response pattern with a web service endpoint, while MQTT uses a publish-subscribe mechanism in which messages are published to a topic through a broker and received by the appropriate subscriber.',
   },
   {
     'id': 16,
-    'question':
-        'Seorang pengembang ingin memilih protokol komunikasi antara HTTP dan MQTT untuk mengirimkan data sensor ke layanan cloud tertentu. Dasar pemilihan yang paling tepat adalah ...',
+    'question': 'Seorang pengembang ingin memilih protokol komunikasi antara HTTP dan MQTT untuk mengirimkan data sensor ke layanan cloud tertentu. Dasar pemilihan yang paling tepat adalah ...',
+    'questionEn': 'A developer wants to choose between HTTP and MQTT to send sensor data to a specific cloud service. What is the most appropriate basis for this choice?',
     'options': [
       'Memilih protokol berdasarkan warna kabel USB yang dipakai',
       'Menyesuaikan protokol dengan dukungan dan konfigurasi layanan cloud yang digunakan',
       'Selalu menggunakan HTTP meskipun layanan cloud hanya mendukung MQTT',
       'Menghapus protokol agar data terkirim lebih cepat',
     ],
+    'optionsEn': [
+      'Choosing the protocol based on the color of the USB cable being used',
+      'Matching the protocol with the support and configuration of the cloud service being used',
+      'Always using HTTP even if the cloud service only supports MQTT',
+      'Removing the protocol so that data is transmitted faster',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pemilihan protokol komunikasi dalam integrasi IoT harus disesuaikan dengan dukungan dan konfigurasi layanan cloud penerima agar data dapat diterima dan diproses dengan benar.',
+    'explanation': 'Pemilihan protokol komunikasi dalam integrasi IoT harus disesuaikan dengan dukungan dan konfigurasi layanan cloud penerima agar data dapat diterima dan diproses dengan benar.',
+    'explanationEn': 'The communication protocol selected for IoT integration must match the capabilities and configuration of the receiving cloud service so that the data can be received and processed correctly.',
   },
   {
     'id': 17,
-    'question':
-        'Dalam langkah pemeriksaan pengiriman data ke cloud, mengapa aspek autentikasi dan izin akses perlu dipastikan?',
+    'question': 'Dalam langkah pemeriksaan pengiriman data ke cloud, mengapa aspek autentikasi dan izin akses perlu dipastikan?',
+    'questionEn': 'When checking data transmission to the cloud, why must authentication and access permissions be verified?',
     'options': [
       'Agar sensor DHT22 dapat mengukur cahaya',
       'Agar ESP32 tidak membutuhkan koneksi Wi-Fi',
       'Agar layanan cloud mengizinkan perangkat mengirim dan menyimpan data ke akun atau endpoint yang dituju',
       'Agar data otomatis berubah menjadi grafik garis di Serial Monitor',
     ],
+    'optionsEn': [
+      'So that the DHT22 sensor can measure light',
+      'So that the ESP32 does not need a Wi-Fi connection',
+      'So that the cloud service allows the device to send and store data in the intended account or endpoint',
+      'So that the data automatically becomes a line graph in the Serial Monitor',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Autentikasi dan izin akses memastikan bahwa perangkat memiliki hak yang sah untuk terhubung dan mengirimkan data ke layanan cloud sehingga pengiriman tidak ditolak oleh server.',
+    'explanation': 'Autentikasi dan izin akses memastikan bahwa perangkat memiliki hak yang sah untuk terhubung dan mengirimkan data ke layanan cloud sehingga pengiriman tidak ditolak oleh server.',
+    'explanationEn': 'Authentication and access permissions ensure that the device has the necessary authorization to connect and send data to the cloud service, preventing the server from rejecting the transmission.',
   },
   {
     'id': 18,
-    'question':
-        'Data suhu sudah dikirim secara berkala oleh ESP32, tetapi layanan cloud tidak menyimpan riwayat pembacaan dari waktu ke waktu. Kemungkinan penyebab yang paling sesuai adalah ...',
+    'question': 'Data suhu sudah dikirim secara berkala oleh ESP32, tetapi layanan cloud tidak menyimpan riwayat pembacaan dari waktu ke waktu. Kemungkinan penyebab yang paling sesuai adalah ...',
+    'questionEn': 'The ESP32 has been sending temperature data periodically, but the cloud service does not store the reading history over time. What is the most likely cause?',
     'options': [
       'Sensor DHT22 tidak mendukung pembacaan angka desimal',
       'Layanan cloud yang digunakan belum mendukung atau belum dikonfigurasi untuk fitur penyimpanan riwayat',
       'ESP32 hanya bisa mengirim data satu kali seumur hidup',
       'Kabel USB dilepas setelah Wi-Fi terhubung',
     ],
+    'optionsEn': [
+      'The DHT22 sensor does not support decimal readings',
+      'The cloud service being used does not yet support or has not been configured for history storage',
+      'The ESP32 can only send data once in its lifetime',
+      'The USB cable is disconnected after Wi-Fi is connected',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Fitur penyimpanan riwayat pada cloud bergantung pada kemampuan dan konfigurasi layanan yang digunakan. Jika layanan belum mendukung atau fitur penyimpanannya belum diaktifkan, riwayat pembacaan tidak akan tersimpan.',
+    'explanation': 'Fitur penyimpanan riwayat pada cloud bergantung pada kemampuan dan konfigurasi layanan yang digunakan. Jika layanan belum mendukung atau fitur penyimpanannya belum diaktifkan, riwayat pembacaan tidak akan tersimpan.',
+    'explanationEn': 'The cloud history storage feature depends on the capabilities and configuration of the service being used. If the service does not support this feature or its storage function has not been enabled, the reading history will not be saved.',
   },
   {
     'id': 19,
-    'question':
-        'Sensor DHT22 terbaca dengan baik oleh ESP32 dan Wi-Fi sudah berstatus terhubung, namun data tetap gagal masuk ke layanan cloud. Langkah pemeriksaan berikutnya yang paling tepat adalah ...',
+    'question': 'Sensor DHT22 terbaca dengan baik oleh ESP32 dan Wi-Fi sudah berstatus terhubung, namun data tetap gagal masuk ke layanan cloud. Langkah pemeriksaan berikutnya yang paling tepat adalah ...',
+    'questionEn': 'The DHT22 sensor is read correctly by the ESP32 and Wi-Fi is connected, but the data still fails to reach the cloud service. What is the most appropriate next check?',
     'options': [
       'Mengganti sensor DHT22 dengan LED',
       'Memeriksa alamat layanan atau endpoint, protokol dan format data, serta autentikasi/izin akses',
       'Memutuskan koneksi Wi-Fi agar pengiriman berjalan lokal',
       'Mengubah nama variabel lokal pada kode tanpa memeriksa pengiriman',
     ],
+    'optionsEn': [
+      'Replacing the DHT22 sensor with an LED',
+      'Checking the service address or endpoint, protocol and data format, as well as authentication and access permissions',
+      'Disconnecting Wi-Fi so that transmission takes place locally',
+      'Changing a local variable name in the code without checking transmission',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Jika tahap sensor, ESP32, dan koneksi jaringan sudah aman, langkah pemeriksaan bertahap berikutnya adalah memastikan alamat layanan/endpoint, kesesuaian protokol dan format data, serta kebenaran autentikasi dan izin akses.',
+    'explanation': 'Jika tahap sensor, ESP32, dan koneksi jaringan sudah aman, langkah pemeriksaan bertahap berikutnya adalah memastikan alamat layanan/endpoint, kesesuaian protokol dan format data, serta kebenaran autentikasi dan izin akses.',
+    'explanationEn': 'If the sensor, ESP32, and network connection are already working properly, the next step is to verify the service address or endpoint, protocol and data format compatibility, and the correctness of authentication and access permissions.',
   },
   {
     'id': 20,
-    'question':
-        'Mengapa data yang tidak muncul di cloud tidak boleh langsung disimpulkan sebagai kerusakan pada sensor?',
+    'question': 'Mengapa data yang tidak muncul di cloud tidak boleh langsung disimpulkan sebagai kerusakan pada sensor?',
+    'questionEn': 'Why should data that does not appear in the cloud not immediately be considered evidence of a faulty sensor?',
     'options': [
       'Karena sensor tidak berperan dalam menghasilkan data',
       'Karena cloud selalu menyimpan data meskipun sensor tidak terpasang',
       'Karena gangguan bisa terjadi pada tahap koneksi jaringan, pengiriman protokol, maupun penerimaan oleh layanan cloud',
       'Karena Serial Monitor selalu menampilkan data yang salah',
     ],
+    'optionsEn': [
+      'Because sensors do not play a role in generating data',
+      'Because the cloud always stores data even when no sensor is installed',
+      'Because disruptions can occur during the network connection, protocol transmission, or reception by the cloud service',
+      'Because the Serial Monitor always displays incorrect data',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Data yang tidak muncul di cloud belum tentu disebabkan oleh sensor yang rusak. Masalah dapat terjadi pada pembacaan ESP32, koneksi jaringan, pengiriman protokol/format data, atau penerimaan oleh layanan cloud, sehingga pemeriksaan harus dilakukan secara bertahap.',
+    'explanation': 'Data yang tidak muncul di cloud belum tentu disebabkan oleh sensor yang rusak. Masalah dapat terjadi pada pembacaan ESP32, koneksi jaringan, pengiriman protokol/format data, atau penerimaan oleh layanan cloud, sehingga pemeriksaan harus dilakukan secara bertahap.',
+    'explanationEn': 'Data that does not appear in the cloud is not necessarily caused by a faulty sensor. Problems may occur during ESP32 reading, network connection, protocol or data format transmission, or reception by the cloud service, so the system must be checked step by step.',
   },
   {
     'id': 21,
-    'question':
-        'Dalam proses pengiriman data dari ESP32 ke cloud melalui Wi-Fi, koneksi jaringan sudah berhasil tersambung, tetapi layanan cloud menolak data yang dikirim. Aspek yang paling tepat diperiksa pada tahap ini adalah ...',
+    'question': 'Dalam proses pengiriman data dari ESP32 ke cloud melalui Wi-Fi, koneksi jaringan sudah berhasil tersambung, tetapi layanan cloud menolak data yang dikirim. Aspek yang paling tepat diperiksa pada tahap ini adalah ...',
+    'questionEn': 'During data transmission from the ESP32 to the cloud through Wi-Fi, the network connection is successful, but the cloud service rejects the transmitted data. Which aspect should be checked at this stage?',
     'options': [
       'Format data, alamat endpoint, serta autentikasi akses',
       'Jenis kabel USB yang digunakan saat mengunggah kode',
       'Posisi fisik sensor DHT22 terhadap arah angin ruangan',
       'Pengaturan pin LED berkedip pada fungsi setup()',
     ],
+    'optionsEn': [
+      'The data format, endpoint address, and access authentication',
+      'The type of USB cable used when uploading the code',
+      'The physical position of the DHT22 sensor relative to the room airflow',
+      'The blinking LED pin configuration in the setup() function',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Jika pembacaan sensor dan koneksi Wi-Fi sudah berhasil namun cloud menolak data, pemeriksaan perlu difokuskan pada kesesuaian alamat layanan/endpoint, format data yang dikirim, serta kredensial autentikasi dan izin akses.',
+    'explanation': 'Jika pembacaan sensor dan koneksi Wi-Fi sudah berhasil namun cloud menolak data, pemeriksaan perlu difokuskan pada kesesuaian alamat layanan/endpoint, format data yang dikirim, serta kredensial autentikasi dan izin akses.',
+    'explanationEn': 'If sensor readings and the Wi-Fi connection are successful but the cloud rejects the data, the checks should focus on the compatibility of the service address or endpoint, the transmitted data format, authentication credentials, and access permissions.',
   },
   {
     'id': 22,
-    'question':
-        'Seorang peserta didik membandingkan pengiriman data menggunakan HTTP dan MQTT ke layanan cloud. Pernyataan yang tepat mengenai perbedaan keduanya adalah ...',
+    'question': 'Seorang peserta didik membandingkan pengiriman data menggunakan HTTP dan MQTT ke layanan cloud. Pernyataan yang tepat mengenai perbedaan keduanya adalah ...',
+    'questionEn': 'A student compares data transmission using HTTP and MQTT to a cloud service. Which statement correctly describes the difference between them?',
     'options': [
       'HTTP tidak membutuhkan jaringan internet, sedangkan MQTT wajib memakai Wi-Fi',
       'HTTP memakai pola permintaan-respons ke endpoint, sedangkan MQTT memakai broker dan topic',
       'HTTP hanya dapat mengirim angka bulat, sedangkan MQTT hanya mengirim teks panjang',
       'HTTP bekerja dengan mekanisme publish-subscribe, sedangkan MQTT memakai endpoint web',
     ],
+    'optionsEn': [
+      'HTTP does not require an internet connection, while MQTT must use Wi-Fi',
+      'HTTP uses a request-response pattern with an endpoint, while MQTT uses a broker and topic',
+      'HTTP can only send whole numbers, while MQTT can only send long text',
+      'HTTP uses a publish-subscribe mechanism, while MQTT uses a web endpoint',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'HTTP menggunakan pola permintaan dan respons antara klien dan endpoint layanan web, sedangkan MQTT menggunakan mekanisme publish-subscribe melalui broker dengan pengelompokan topic.',
+    'explanation': 'HTTP menggunakan pola permintaan dan respons antara klien dan endpoint layanan web, sedangkan MQTT menggunakan mekanisme publish-subscribe melalui broker dengan pengelompokan topic.',
+    'explanationEn': 'HTTP uses a request-response pattern between a client and a web service endpoint, while MQTT uses a publish-subscribe mechanism through a broker with messages organized by topics.',
   },
   {
     'id': 23,
-    'question':
-        'Pada sistem monitoring suhu ruangan, mengapa pengiriman data secara berkala ke cloud bermanfaat untuk analisis kondisi ruangan?',
+    'question': 'Pada sistem monitoring suhu ruangan, mengapa pengiriman data secara berkala ke cloud bermanfaat untuk analisis kondisi ruangan?',
+    'questionEn': 'In a room temperature monitoring system, why is periodically sending data to the cloud useful for analyzing room conditions?',
     'options': [
       'Karena sensor tidak perlu lagi membaca suhu setelah pengiriman pertama',
       'Karena cloud otomatis mengubah suhu ruangan menjadi lebih sejuk',
       'Karena riwayat data yang tersimpan memungkinkan pengamatan perubahan sepanjang waktu',
       'Karena ESP32 menjadi tidak memerlukan program loop() saat berjalan',
     ],
+    'optionsEn': [
+      'Because the sensor no longer needs to read the temperature after the first transmission',
+      'Because the cloud automatically makes the room temperature cooler',
+      'Because stored data history allows changes to be observed over time',
+      'Because the ESP32 no longer needs a loop() program while running',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Dengan pengiriman data secara berkala dan penyimpanan riwayat pada layanan cloud (jika didukung), pengguna dapat mengamati tren dan perubahan suhu ruangan dari waktu ke waktu, bukan hanya nilai sesaat.',
+    'explanation': 'Dengan pengiriman data secara berkala dan penyimpanan riwayat pada layanan cloud (jika didukung), pengguna dapat mengamati tren dan perubahan suhu ruangan dari waktu ke waktu, bukan hanya nilai sesaat.',
+    'explanationEn': 'With periodic data transmission and history storage in the cloud service, if supported, users can observe room temperature trends and changes over time rather than just a single reading.',
   },
   {
     'id': 24,
-    'question':
-        'Saat menguji integrasi cloud, ESP32 gagal terhubung ke jaringan Wi-Fi sehingga data tidak terkirim. Pemeriksaan awal yang paling sesuai dengan materi koneksi jaringan adalah ...',
+    'question': 'Saat menguji integrasi cloud, ESP32 gagal terhubung ke jaringan Wi-Fi sehingga data tidak terkirim. Pemeriksaan awal yang paling sesuai dengan materi koneksi jaringan adalah ...',
+    'questionEn': 'When testing cloud integration, the ESP32 fails to connect to the Wi-Fi network, so the data is not transmitted. What is the most appropriate initial check based on the network connection material?',
     'options': [
       'Mengganti sensor DHT22 dengan sensor jarak HC-SR04',
       'Menghapus seluruh kode pembacaan sensor pada program',
       'Membuat tampilan grafik baru pada dashboard sebelum diuji',
       'Memeriksa konfigurasi jaringan dan status koneksi Wi-Fi',
     ],
+    'optionsEn': [
+      'Replacing the DHT22 sensor with an HC-SR04 distance sensor',
+      'Deleting all sensor-reading code from the program',
+      'Creating a new graph display on the dashboard before testing',
+      'Checking the network configuration and Wi-Fi connection status',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Ketika koneksi ke jaringan bermasalah, hal yang perlu diperiksa meliputi konfigurasi jaringan (seperti SSID dan kata sandi) serta status koneksi sebelum memeriksa alamat layanan tujuan dan pengaturan komunikasi.',
+    'explanation': 'Ketika koneksi ke jaringan bermasalah, hal yang perlu diperiksa meliputi konfigurasi jaringan (seperti SSID dan kata sandi) serta status koneksi sebelum memeriksa alamat layanan tujuan dan pengaturan komunikasi.',
+    'explanationEn': 'When there is a network connection problem, the aspects to check include the network configuration, such as the SSID and password, as well as the connection status before checking the destination service address and communication settings.',
   },
   {
     'id': 25,
-    'question':
-        'Dalam urutan langkah pemeriksaan pengiriman data ke cloud, apa tujuan memeriksa apakah layanan cloud menerima data setelah format dan autentikasi dipastikan benar?',
+    'question': 'Dalam urutan langkah pemeriksaan pengiriman data ke cloud, apa tujuan memeriksa apakah layanan cloud menerima data setelah format dan autentikasi dipastikan benar?',
+    'questionEn': 'In the sequence of checks for data transmission to the cloud, what is the purpose of verifying whether the cloud service receives the data after the format and authentication have been confirmed as correct?',
     'options': [
       'Memverifikasi bahwa sisi penerima benar-benar mencatat data yang masuk',
       'Menguji apakah sensor DHT22 masih terhubung ke pin daya ESP32',
       'Mengubah protokol komunikasi dari MQTT menjadi komunikasi serial',
       'Menghapus data lama agar memori internal ESP32 tidak penuh',
     ],
+    'optionsEn': [
+      'Verifying that the receiving side actually records the incoming data',
+      'Testing whether the DHT22 sensor is still connected to the ESP32 power pin',
+      'Changing the communication protocol from MQTT to serial communication',
+      'Deleting old data so that the ESP32 internal memory does not become full',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Langkah terakhir dalam pemeriksaan bertahap adalah memastikan layanan cloud benar-benar menerima data yang dikirim, sehingga dapat dipastikan seluruh alur dari sensor hingga cloud berjalan utuh.',
+    'explanation': 'Langkah terakhir dalam pemeriksaan bertahap adalah memastikan layanan cloud benar-benar menerima data yang dikirim, sehingga dapat dipastikan seluruh alur dari sensor hingga cloud berjalan utuh.',
+    'explanationEn': 'The final step in the step-by-step checking process is to ensure that the cloud service actually receives the transmitted data, confirming that the entire flow from the sensor to the cloud is working properly.',
   },
 ];

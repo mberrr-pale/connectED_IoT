@@ -5,6 +5,7 @@ import '../features/teacher/presentation/teacher_materials_page.dart';
 import '../features/teacher/teacher_recap_page.dart';
 import '../features/profile/presentation/teacher_profile_page.dart';
 import '../features/teacher/presentation/meeting_detail_page.dart';
+import '../l10n/app_localizations.dart';
 
 class TeacherNavigation extends StatefulWidget {
   const TeacherNavigation({super.key});
@@ -46,6 +47,7 @@ class _TeacherNavigationState extends State<TeacherNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final pages = <Widget>[
       TeacherHomePage(
         onOpenMaterials: _openMaterials,
@@ -57,7 +59,7 @@ class _TeacherNavigationState extends State<TeacherNavigation> {
           : MeetingDetailPage(
               key: ValueKey(_selectedMeetingNumber),
               meetingNumber: _selectedMeetingNumber!,
-              meetingTitle: _meetingTitle(_selectedMeetingNumber!),
+              meetingTitle: _meetingTitle(_selectedMeetingNumber!, l10n),
               onBack: _backToMaterials,
               onOpenSimulation: () {
                 // Aksi simulasi bisa dihubungkan ke tab simulasi.
@@ -95,26 +97,26 @@ class _TeacherNavigationState extends State<TeacherNavigation> {
               _selectedMeetingNumber = null;
             });
           },
-          destinations: const [
+          destinations: [
             NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Home',
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home_rounded),
+              label: l10n.navHome,
             ),
             NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              selectedIcon: Icon(Icons.menu_book_rounded),
-              label: 'Materi',
+              icon: const Icon(Icons.menu_book_outlined),
+              selectedIcon: const Icon(Icons.menu_book_rounded),
+              label: l10n.navMaterials,
             ),
             NavigationDestination(
-              icon: Icon(Icons.assessment_outlined),
-              selectedIcon: Icon(Icons.assessment_rounded),
-              label: 'Rekap',
+              icon: const Icon(Icons.assessment_outlined),
+              selectedIcon: const Icon(Icons.assessment_rounded),
+              label: l10n.navRecap,
             ),
             NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(Icons.person_rounded),
-              label: 'Profile',
+              icon: const Icon(Icons.person_outline_rounded),
+              selectedIcon: const Icon(Icons.person_rounded),
+              label: l10n.navProfile,
             ),
           ],
         ),
@@ -122,18 +124,18 @@ class _TeacherNavigationState extends State<TeacherNavigation> {
     );
   }
 
-  String _meetingTitle(int meetingNumber) {
+  String _meetingTitle(int meetingNumber, AppLocalizations l10n) {
     switch (meetingNumber) {
       case 1:
-        return 'Mengenal Internet of Things';
+        return l10n.meetingTopic1;
       case 2:
-        return 'Mikrokontroler & Sensor';
+        return l10n.meetingTopic2;
       case 3:
-        return 'Protokol & Cloud IoT';
+        return l10n.meetingTopic3;
       case 4:
-        return 'Integrasi dan Proyek IoT';
+        return l10n.meetingTopic4;
       default:
-        return 'Pertemuan $meetingNumber';
+        return l10n.meetingNumber(meetingNumber);
     }
   }
 }

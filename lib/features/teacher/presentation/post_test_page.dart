@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../materials/data/assessments/meeting_1_post_test.dart';
 import '../../materials/data/assessments/meeting_2_post_test.dart';
 import '../../materials/data/assessments/meeting_3_post_test.dart';
@@ -35,16 +36,19 @@ class _PostTestPageState extends State<PostTestPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
     if (_questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Post-test')),
-        body: const Center(child: Text('Soal Post-test belum tersedia.')),
+        appBar: AppBar(title: Text(l10n.postTestTitle)),
+        body: Center(child: Text(l10n.postTestUnavailable)),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Post-test Pertemuan ${widget.meetingNumber}'),
+        title: Text(l10n.postTestMeetingTitle(widget.meetingNumber)),
       ),
       body: SafeArea(
         child: Column(
@@ -57,16 +61,28 @@ class _PostTestPageState extends State<PostTestPage> {
                 itemBuilder: (context, questionIndex) {
                   final question = _questions[questionIndex];
 
+                  final questionText = isEnglish
+                      ? question['questionEn'] ?? question['question']
+                      : question['question'];
+
                   final options = List<String>.from(
-                    question['options'] as List,
+                    (isEnglish
+                            ? question['optionsEn'] ?? question['options']
+                            : question['options'])
+                        as List,
                   );
 
                   final correctAnswer = question['correctAnswer'] as int;
-
                   final selectedAnswer = _answers[questionIndex];
 
                   final explanation =
-                      question['explanation']?.toString().trim() ?? '';
+                      (isEnglish
+                              ? question['explanationEn'] ??
+                                    question['explanation']
+                              : question['explanation'])
+                          ?.toString()
+                          .trim() ??
+                      '';
 
                   return Card(
                     elevation: 1,
@@ -81,8 +97,7 @@ class _PostTestPageState extends State<PostTestPage> {
                         children: [
                           // Pertanyaan
                           Text(
-                            '${questionIndex + 1}. '
-                            '${question['question']}',
+                            '${questionIndex + 1}. $questionText',
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -103,8 +118,7 @@ class _PostTestPageState extends State<PostTestPage> {
                               children: List.generate(options.length, (
                                 optionIndex,
                               ) {
-                                final isCorrect =
-                                    optionIndex == correctAnswer;
+                                final isCorrect = optionIndex == correctAnswer;
                                 final isSelected =
                                     optionIndex == selectedAnswer;
 
@@ -130,16 +144,16 @@ class _PostTestPageState extends State<PostTestPage> {
                                     ),
                                   ),
                                   child: Material(
-                                    color: backgroundColor ??
-                                        Colors.transparent,
+                                    color:
+                                        backgroundColor ?? Colors.transparent,
                                     borderRadius: BorderRadius.circular(12),
                                     clipBehavior: Clip.antiAlias,
                                     child: ListTile(
                                       contentPadding:
                                           const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 4,
-                                      ),
+                                            horizontal: 12,
+                                            vertical: 4,
+                                          ),
                                       leading: isCorrect
                                           ? const Icon(
                                               Icons.check_circle,
@@ -160,8 +174,7 @@ class _PostTestPageState extends State<PostTestPage> {
                                           : null,
                                       onTap: () {
                                         setState(() {
-                                          _answers[questionIndex] =
-                                              optionIndex;
+                                          _answers[questionIndex] = optionIndex;
                                         });
                                       },
                                     ),
@@ -172,6 +185,7 @@ class _PostTestPageState extends State<PostTestPage> {
                           ),
 
                           const SizedBox(height: 12),
+
                           // Penjelasan jika tersedia
                           if (explanation.isNotEmpty) ...[
                             const SizedBox(height: 10),
@@ -187,13 +201,16 @@ class _PostTestPageState extends State<PostTestPage> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Row(
+                                  Row(
                                     children: [
-                                      Icon(Icons.lightbulb_outline, size: 20),
-                                      SizedBox(width: 8),
+                                      const Icon(
+                                        Icons.lightbulb_outline,
+                                        size: 20,
+                                      ),
+                                      const SizedBox(width: 8),
                                       Text(
-                                        'Penjelasan',
-                                        style: TextStyle(
+                                        l10n.answerExplanation,
+                                        style: const TextStyle(
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),

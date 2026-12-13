@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-// import 'meeting_detail_page.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/teacher_profile.dart';
 import '../../services/profile_storage.dart';
 import '../../widgets/app_page_header.dart';
+import '../../../l10n/app_localizations.dart';
 
 class TeacherHomePage extends StatefulWidget {
   final VoidCallback onOpenMaterials;
@@ -23,6 +23,8 @@ class TeacherHomePage extends StatefulWidget {
 class _TeacherHomePageState extends State<TeacherHomePage> {
   TeacherProfile? _profile;
   bool _isLoadingProfile = true;
+
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
   @override
   void initState() {
@@ -53,9 +55,9 @@ class _TeacherHomePageState extends State<TeacherHomePage> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(
-              title: 'Beranda',
-              subtitle: 'Ringkasan aktivitas belajar',
+            AppPageHeader(
+              title: _l10n.navHome,
+              subtitle: _l10n.teacherHomeSubtitle,
               icon: Icons.dashboard_rounded,
             ),
             Expanded(
@@ -68,8 +70,6 @@ class _TeacherHomePageState extends State<TeacherHomePage> {
                   const SizedBox(height: 16),
                   _buildCardRekap(),
                   const SizedBox(height: 28),
-                  // const SizedBox(height: 12),
-                  // _buildRecentActivityCard(),
                 ],
               ),
             ),
@@ -87,9 +87,9 @@ class _TeacherHomePageState extends State<TeacherHomePage> {
     final profile = _profile;
 
     if (profile == null) {
-      return const Text(
-        'Identitas guru belum tersedia.',
-        style: TextStyle(color: AppColors.textSecondary),
+      return Text(
+        _l10n.teacherIdentityUnavailable,
+        style: const TextStyle(color: AppColors.textSecondary),
       );
     }
 
@@ -99,16 +99,16 @@ class _TeacherHomePageState extends State<TeacherHomePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Selamat datang, $firstName! 👋',
+          _l10n.teacherWelcomeGreeting(firstName),
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
             color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: 7),
-        const Text(
-          'Dampingi proses belajar IoT siswa melalui materi terstruktur dan rekap hasil yang seragam.',
-          style: TextStyle(
+        Text(
+          _l10n.teacherWelcomeMessage,
+          style: const TextStyle(
             color: AppColors.textSecondary,
             fontSize: 14,
             height: 1.5,
@@ -144,34 +144,33 @@ class _TeacherHomePageState extends State<TeacherHomePage> {
                 ),
               ),
               const SizedBox(width: 16),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'KATALOG PEMBELAJARAN',
-                      style: TextStyle(
+                      _l10n.learningCatalog,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: Colors.blueAccent,
                         letterSpacing: 0.5,
                       ),
                     ),
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
                     Text(
-                      'Lihat materi siswa',
-                      style: TextStyle(
+                      _l10n.viewStudentMaterials,
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Colors.black87,
                       ),
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Text(
-                      'Tinjau tujuan, video, dan simulasi '
-                      'pada empat pertemuan.',
-                      style: TextStyle(
+                      _l10n.teacherMaterialsDescription,
+                      style: const TextStyle(
                         fontSize: 13,
                         height: 1.5,
                         color: Colors.black54,
@@ -219,33 +218,33 @@ class _TeacherHomePageState extends State<TeacherHomePage> {
                 ),
               ),
               const SizedBox(width: 16),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'HASIL BELAJAR',
-                      style: TextStyle(
+                      _l10n.learningResults,
+                      style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: Colors.blueAccent,
                         letterSpacing: 0.5,
                       ),
                     ),
-                    SizedBox(height: 6),
+                    const SizedBox(height: 6),
                     Text(
-                      'Buka rekap siswa',
-                      style: TextStyle(
+                      _l10n.openStudentRecap,
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                         color: Colors.black87,
                       ),
                     ),
-                    SizedBox(height: 4),
+                    const SizedBox(height: 4),
                     Text(
-                      'Scan QR Code hasil yang dibagikan siswa dan susun tabel rekap.',
-                      style: TextStyle(
+                      _l10n.teacherRecapDescription,
+                      style: const TextStyle(
                         fontSize: 13,
                         height: 1.5,
                         color: Colors.black54,

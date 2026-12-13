@@ -196,7 +196,7 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
                 const SizedBox(height: 14),
                 const Text(
-                  'Menghubungkan pengetahuan...',
+                  'Connecting Knowledge...',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12,

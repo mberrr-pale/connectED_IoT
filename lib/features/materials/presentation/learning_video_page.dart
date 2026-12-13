@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 class LearningVideoPage extends StatefulWidget {
   final int meetingNumber;
 
@@ -50,7 +52,10 @@ class _LearningVideoPageState extends State<LearningVideoPage> {
         title: 'IoT Sederhana: Dari Sensor ke Dashboard',
         videoId: '_Yfehz8Yh6s',
       ),
-      _ => (title: 'Video belum tersedia', videoId: 'n-f8B76Hozk'),
+      _ => (
+        title: AppLocalizations.of(context)!.learningVideoUnavailable,
+        videoId: 'n-f8B76Hozk',
+      ),
     };
   }
 
@@ -62,8 +67,12 @@ class _LearningVideoPageState extends State<LearningVideoPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
-      appBar: AppBar(title: Text('Video Pertemuan ${widget.meetingNumber}')),
+      appBar: AppBar(
+        title: Text(l10n.learningVideoMeetingTitle(widget.meetingNumber)),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -74,7 +83,7 @@ class _LearningVideoPageState extends State<LearningVideoPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Video Pembelajaran Pertemuan ${widget.meetingNumber}',
+            l10n.learningVideoSubtitle(widget.meetingNumber),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 16),
@@ -93,9 +102,8 @@ class _LearningVideoPageState extends State<LearningVideoPage> {
                 children: [
                   Text(
                     isFinished
-                        ? 'Video selesai diputar.'
-                        : 'Tonton video hingga selesai untuk membuka '
-                              'tahap berikutnya.',
+                        ? l10n.learningVideoFinished
+                        : l10n.learningVideoWatchReminder,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: isFinished ? Colors.green : Colors.grey.shade700,
@@ -107,7 +115,7 @@ class _LearningVideoPageState extends State<LearningVideoPage> {
                         ? () => Navigator.pop(context, true)
                         : null,
                     icon: const Icon(Icons.arrow_forward_rounded),
-                    label: const Text('Lanjut ke Post-test'),
+                    label: Text(l10n.continueToPostTest),
                   ),
                 ],
               );

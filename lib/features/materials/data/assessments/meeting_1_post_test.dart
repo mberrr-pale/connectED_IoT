@@ -1,352 +1,498 @@
 const List<Map<String, dynamic>> meeting1PostTestQuestions = [
   {
     'id': 1,
-    'question':
-        'Sebuah sekolah ingin mengetahui suhu laboratorium tanpa harus selalu datang ke ruangan. Rancangan yang paling sesuai dengan konsep IoT adalah ...',
+    'question': 'Sebuah sekolah ingin mengetahui suhu laboratorium tanpa harus selalu datang ke ruangan. Rancangan yang paling sesuai dengan konsep IoT adalah ...',
+    'questionEn': 'A school wants to monitor the laboratory temperature without having to visit the room every time. Which design best represents the concept of IoT?',
     'options': [
       'Menggunakan termometer biasa dan mencatat hasilnya setiap hari',
       'Memasang sensor suhu yang terhubung ke mikrokontroler dan mengirimkan data melalui jaringan',
       'Menggunakan komputer untuk mengetik suhu yang diperkirakan',
       'Menyimpan foto termometer di komputer tanpa mengolah datanya',
     ],
+    'optionsEn': [
+      'Using a regular thermometer and recording the results every day',
+      'Installing a temperature sensor connected to a microcontroller that sends data through a network',
+      'Using a computer to type in an estimated temperature',
+      'Saving a photo of the thermometer on a computer without processing its data',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Rancangan yang sesuai yaitu memasang sensor suhu yang terhubung ke mikrokontroler dan mengirimkan data melalui jaringan, karena sistem IoT memungkinkan kondisi ruangan dipantau dari jarak jauh tanpa harus melakukan pemeriksaan secara langsung.',
+    'explanation': 'Rancangan yang sesuai yaitu memasang sensor suhu yang terhubung ke mikrokontroler dan mengirimkan data melalui jaringan, karena sistem IoT memungkinkan kondisi ruangan dipantau dari jarak jauh tanpa harus melakukan pemeriksaan secara langsung.',
+    'explanationEn': 'The appropriate design is to install a temperature sensor connected to a microcontroller that sends data through a network. An IoT system allows room conditions to be monitored remotely without requiring someone to check the room directly.',
   },
   {
     'id': 2,
-    'question':
-        'Pada sistem monitoring ruangan, sensor DHT22 membaca suhu, ESP32 mengolah data, dan data ditampilkan pada aplikasi. Peran ESP32 dalam alur tersebut adalah ...',
+    'question': 'Pada sistem monitoring ruangan, sensor DHT22 membaca suhu, ESP32 mengolah data, dan data ditampilkan pada aplikasi. Peran ESP32 dalam alur tersebut adalah ...',
+    'questionEn': 'In a room monitoring system, the DHT22 sensor reads the temperature, the ESP32 processes the data, and the data is displayed in an application. What is the role of the ESP32 in this process?',
     'options': [
       'Membaca kondisi fisik tanpa bantuan sensor',
       'Menyimpan tampilan dashboard sebagai gambar',
       'Menggantikan fungsi jaringan internet',
       'Memproses data sensor dan menjalankan instruksi pengiriman data',
     ],
+    'optionsEn': [
+      'Reading physical conditions without the help of sensors',
+      'Saving the dashboard display as an image',
+      'Replacing the function of the internet network',
+      'Processing sensor data and executing data transmission instructions',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Peran ESP32 yaitu memproses data sensor dan menjalankan instruksi pengiriman data. DHT22 bertugas membaca suhu, sedangkan ESP32 mengolah hasil bacaan dan menjalankan program untuk meneruskannya ke layanan lain.',
+    'explanation': 'Peran ESP32 yaitu memproses data sensor dan menjalankan instruksi pengiriman data. DHT22 bertugas membaca suhu, sedangkan ESP32 mengolah hasil bacaan dan menjalankan program untuk meneruskannya ke layanan lain.',
+    'explanationEn': 'The ESP32 processes sensor data and executes data transmission instructions. The DHT22 is responsible for reading the temperature, while the ESP32 processes the readings and runs the program to forward them to other services.',
   },
   {
     'id': 3,
-    'question':
-        'Sebuah perangkat dapat membaca suhu melalui sensor, tetapi hasilnya tidak dapat dilihat dari perangkat lain. Komponen yang perlu diperiksa agar data dapat dikirim melalui jaringan adalah ...',
+    'question': 'Sebuah perangkat dapat membaca suhu melalui sensor, tetapi hasilnya tidak dapat dilihat dari perangkat lain. Komponen yang perlu diperiksa agar data dapat dikirim melalui jaringan adalah ...',
+    'questionEn': 'A device can read the temperature through a sensor, but the results cannot be viewed from another device. Which components should be checked to ensure that data can be transmitted over a network?',
     'options': [
       'Konektivitas jaringan dan konfigurasi komunikasi perangkat',
       'Warna dan bentuk sensor suhu',
       'Ukuran tampilan LED',
       'Nama variabel yang tidak digunakan program',
     ],
+    'optionsEn': [
+      'Network connectivity and device communication configuration',
+      'The color and shape of the temperature sensor',
+      'The size of the LED display',
+      'The name of a variable that is not used in the program',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Komponen yang perlu diperiksa yaitu konektivitas jaringan dan konfigurasi komunikasi perangkat. Data yang berhasil dibaca sensor belum tentu dapat diterima perangkat lain jika koneksi atau pengaturan komunikasinya belum sesuai.',
+    'explanation': 'Komponen yang perlu diperiksa yaitu konektivitas jaringan dan konfigurasi komunikasi perangkat. Data yang berhasil dibaca sensor belum tentu dapat diterima perangkat lain jika koneksi atau pengaturan komunikasinya belum sesuai.',
+    'explanationEn': 'The components that should be checked are network connectivity and device communication configuration. Data successfully read by a sensor cannot necessarily be received by another device if the connection or communication settings are not configured correctly.',
   },
   {
     'id': 4,
-    'question':
-        'Apa urutan alur kerja yang paling tepat pada sistem monitoring IoT sederhana?',
+    'question': 'Apa urutan alur kerja yang paling tepat pada sistem monitoring IoT sederhana?',
+    'questionEn': 'What is the most appropriate workflow sequence in a simple IoT monitoring system?',
     'options': [
       'Dashboard → sensor → ESP32 → jaringan',
       'ESP32 → dashboard → sensor → cloud',
       'Sensor → ESP32 → jaringan/cloud → dashboard',
       'Cloud → sensor → dashboard → ESP32',
     ],
+    'optionsEn': [
+      'Dashboard → sensor → ESP32 → network',
+      'ESP32 → dashboard → sensor → cloud',
+      'Sensor → ESP32 → network/cloud → dashboard',
+      'Cloud → sensor → dashboard → ESP32',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Urutan yang paling tepat yaitu sensor → ESP32 → jaringan/cloud → dashboard. Sensor membaca kondisi lingkungan, ESP32 memproses data, jaringan meneruskannya ke layanan tujuan, dan dashboard menampilkan informasi kepada pengguna.',
+    'explanation': 'Urutan yang paling tepat yaitu sensor → ESP32 → jaringan/cloud → dashboard. Sensor membaca kondisi lingkungan, ESP32 memproses data, jaringan meneruskannya ke layanan tujuan, dan dashboard menampilkan informasi kepada pengguna.',
+    'explanationEn': 'The most appropriate sequence is sensor → ESP32 → network/cloud → dashboard. The sensor reads environmental conditions, the ESP32 processes the data, the network forwards it to the destination service, and the dashboard displays the information to the user.',
   },
   {
     'id': 5,
-    'question':
-        'Dalam simulasi Wokwi, LED harus menyala selama satu detik lalu mati selama satu detik secara berulang. Pendekatan program yang paling sesuai adalah ...',
+    'question': 'Dalam simulasi Wokwi, LED harus menyala selama satu detik lalu mati selama satu detik secara berulang. Pendekatan program yang paling sesuai adalah ...',
+    'questionEn': 'In a Wokwi simulation, an LED must turn on for one second and then turn off for one second repeatedly. Which programming approach is the most appropriate?',
     'options': [
       'Menyalakan LED sekali di setup() tanpa instruksi lanjutan',
       'Mengatur keluaran LED dan mengulang instruksi nyala, jeda, mati, dan jeda dalam loop()',
       'Mengatur LED sebagai masukan dan menghapus seluruh jeda',
       'Menjalankan instruksi mati saja di dalam loop()',
     ],
+    'optionsEn': [
+      'Turning on the LED once in setup() without any further instructions',
+      'Configuring the LED as an output and repeating the on, delay, off, and delay instructions in loop()',
+      'Configuring the LED as an input and removing all delays',
+      'Executing only the off instruction inside loop()',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pendekatan yang sesuai yaitu mengatur keluaran LED, lalu mengulang instruksi nyala, jeda, mati, dan jeda di dalam loop(). Fungsi loop() menjalankan instruksi secara berulang selama program berjalan, sedangkan pengaturan pin LED sebagai keluaran cukup dilakukan sekali di setup().',
+    'explanation': 'Pendekatan yang sesuai yaitu mengatur keluaran LED, lalu mengulang instruksi nyala, jeda, mati, dan jeda di dalam loop(). Fungsi loop() menjalankan instruksi secara berulang selama program berjalan, sedangkan pengaturan pin LED sebagai keluaran cukup dilakukan sekali di setup().',
+    'explanationEn': 'The appropriate approach is to configure the LED as an output, then repeat the on, delay, off, and delay instructions inside loop(). The loop() function repeatedly executes instructions while the program is running, whereas configuring the LED pin as an output only needs to be done once in setup().',
   },
   {
     'id': 6,
-    'question':
-        'Program LED hanya menjalankan rangkaian instruksi berkedip satu kali setelah ESP32 dinyalakan, lalu tidak mengulangnya. Bagian program yang paling mungkin perlu diperiksa adalah ...',
+    'question': 'Program LED hanya menjalankan rangkaian instruksi berkedip satu kali setelah ESP32 dinyalakan, lalu tidak mengulangnya. Bagian program yang paling mungkin perlu diperiksa adalah ...',
+    'questionEn': 'The LED program executes its blinking sequence only once after the ESP32 is turned on and does not repeat it. Which part of the program should most likely be checked?',
     'options': [
       'Nama proyek Wokwi',
       'Jenis browser yang digunakan',
       'Warna LED pada diagram rangkaian',
       'Penempatan instruksi berkedip antara setup() dan loop()',
     ],
+    'optionsEn': [
+      'The Wokwi project name',
+      'The type of browser being used',
+      'The LED color in the circuit diagram',
+      'The placement of blinking instructions between setup() and loop()',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Bagian yang perlu diperiksa yaitu penempatan instruksi berkedip, apakah berada di setup() atau loop(). Fungsi setup() hanya dijalankan sekali saat program dimulai, sedangkan loop() digunakan untuk menjalankan instruksi berulang kali.',
+    'explanation': 'Bagian yang perlu diperiksa yaitu penempatan instruksi berkedip, apakah berada di setup() atau loop(). Fungsi setup() hanya dijalankan sekali saat program dimulai, sedangkan loop() digunakan untuk menjalankan instruksi berulang kali.',
+    'explanationEn': 'The part that should be checked is the placement of the blinking instructions, whether they are inside setup() or loop(). The setup() function runs only once when the program starts, while loop() is used to execute instructions repeatedly.',
   },
   {
     'id': 7,
-    'question':
-        'Ketika LED tidak menyala meskipun simulasi sudah dijalankan, langkah pemeriksaan awal yang paling tepat adalah ...',
+    'question': 'Ketika LED tidak menyala meskipun simulasi sudah dijalankan, langkah pemeriksaan awal yang paling tepat adalah ...',
+    'questionEn': 'When the LED does not turn on even though the simulation is running, what is the most appropriate initial troubleshooting step?',
     'options': [
       'Memeriksa sambungan pin, konfigurasi pin program, dan instruksi pengendalian LED',
       'Langsung mengganti ESP32 dengan sensor suhu',
       'Membuat dashboard sebelum memeriksa rangkaian',
       'Menghapus semua kode tanpa memeriksa penyebabnya',
     ],
+    'optionsEn': [
+      'Checking the pin connections, program pin configuration, and LED control instructions',
+      'Immediately replacing the ESP32 with a temperature sensor',
+      'Creating a dashboard before checking the circuit',
+      'Deleting all code without investigating the cause',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Langkah awal yang tepat yaitu memeriksa sambungan pin, konfigurasi pin pada program, dan instruksi pengendalian LED. LED yang tidak menyala dapat disebabkan oleh kesalahan rangkaian maupun program, sehingga pemeriksaan perlu dilakukan secara berurutan.',
+    'explanation': 'Langkah awal yang tepat yaitu memeriksa sambungan pin, konfigurasi pin pada program, dan instruksi pengendalian LED. LED yang tidak menyala dapat disebabkan oleh kesalahan rangkaian maupun program, sehingga pemeriksaan perlu dilakukan secara berurutan.',
+    'explanationEn': 'The appropriate initial step is to check the pin connections, the pin configuration in the program, and the LED control instructions. An LED that does not turn on may be caused by a circuit or programming error, so the checks should be performed systematically.',
   },
   {
     'id': 8,
-    'question':
-        'Mengapa pengujian LED sederhana dilakukan sebelum menambahkan sensor ke proyek monitoring?',
+    'question': 'Mengapa pengujian LED sederhana dilakukan sebelum menambahkan sensor ke proyek monitoring?',
+    'questionEn': 'Why is a simple LED test performed before adding sensors to a monitoring project?',
     'options': [
       'Agar perangkat tidak membutuhkan program lagi',
       'Agar cloud dapat menyimpan data tanpa jaringan',
       'Untuk memastikan peserta didik memahami dasar pengendalian output oleh ESP32',
       'Untuk membuktikan bahwa LED dapat mengukur suhu',
     ],
+    'optionsEn': [
+      'So that the device no longer needs a program',
+      'So that the cloud can store data without a network',
+      'To ensure that students understand the basics of output control using the ESP32',
+      'To prove that an LED can measure temperature',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Pengujian LED dilakukan lebih dulu untuk memastikan pemahaman dasar pengendalian output oleh ESP32. Pengujian ini membantu peserta didik memahami hubungan antara instruksi program dan respons perangkat sebelum menambahkan komponen lain.',
+    'explanation': 'Pengujian LED dilakukan lebih dulu untuk memastikan pemahaman dasar pengendalian output oleh ESP32. Pengujian ini membantu peserta didik memahami hubungan antara instruksi program dan respons perangkat sebelum menambahkan komponen lain.',
+    'explanationEn': 'The LED test is performed first to ensure an understanding of the basic output control functions of the ESP32. This test helps students understand the relationship between program instructions and device responses before adding other components.',
   },
   {
     'id': 9,
-    'question':
-        'Sebuah perangkat memiliki sensor dan mikrokontroler, tetapi belum mempunyai koneksi jaringan. Pernyataan yang paling tepat adalah ...',
+    'question': 'Sebuah perangkat memiliki sensor dan mikrokontroler, tetapi belum mempunyai koneksi jaringan. Pernyataan yang paling tepat adalah ...',
+    'questionEn': 'A device has a sensor and a microcontroller but does not yet have a network connection. Which statement is the most accurate?',
     'options': [
       'Perangkat tersebut pasti sudah dapat dipantau dari mana saja',
       'Perangkat dapat membaca dan memproses data lokal, tetapi pemantauan melalui jaringan memerlukan konektivitas yang sesuai',
       'Sensor akan otomatis mengirimkan data ke semua dashboard',
       'Mikrokontroler tidak dapat menjalankan program tanpa cloud',
     ],
+    'optionsEn': [
+      'The device can definitely be monitored from anywhere',
+      'The device can read and process local data, but network-based monitoring requires appropriate connectivity',
+      'The sensor will automatically send data to all dashboards',
+      'The microcontroller cannot run a program without the cloud',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Perangkat dapat membaca dan memproses data secara lokal tanpa internet. Namun, pengiriman data ke perangkat lain untuk pemantauan jarak jauh membutuhkan konektivitas jaringan yang sesuai.',
+    'explanation': 'Perangkat dapat membaca dan memproses data secara lokal tanpa internet. Namun, pengiriman data ke perangkat lain untuk pemantauan jarak jauh membutuhkan konektivitas jaringan yang sesuai.',
+    'explanationEn': 'The device can read and process data locally without an internet connection. However, sending data to other devices for remote monitoring requires appropriate network connectivity.',
   },
   {
     'id': 10,
-    'question':
-        'Pada proyek akhir, peserta didik ingin mengembangkan simulasi LED menjadi sistem monitoring suhu dan kelembapan. Langkah pengembangan yang paling logis adalah ...',
+    'question': 'Pada proyek akhir, peserta didik ingin mengembangkan simulasi LED menjadi sistem monitoring suhu dan kelembapan. Langkah pengembangan yang paling logis adalah ...',
+    'questionEn': 'In the final project, students want to develop an LED simulation into a temperature and humidity monitoring system. Which development step is the most logical?',
     'options': [
       'Mengganti LED dengan dashboard dan menghapus ESP32',
       'Membuat grafik terlebih dahulu tanpa sumber data',
       'Menghubungkan sensor langsung ke dashboard tanpa pengendali',
       'Mempertahankan dasar proyek ESP32, menambahkan sensor, lalu mengembangkan komunikasi data dan dashboard',
     ],
+    'optionsEn': [
+      'Replacing the LED with a dashboard and removing the ESP32',
+      'Creating a graph first without a data source',
+      'Connecting the sensor directly to the dashboard without a controller',
+      'Keeping the ESP32 project as the foundation, adding sensors, and then developing data communication and the dashboard',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Langkah yang paling logis yaitu mempertahankan dasar proyek ESP32, menambahkan sensor, lalu mengembangkan komunikasi data dan dashboard. Sistem IoT dibangun secara bertahap, mulai dari pengendalian perangkat, pembacaan sensor, pengiriman data, hingga penyajian informasi.',
+    'explanation': 'Langkah yang paling logis yaitu mempertahankan dasar proyek ESP32, menambahkan sensor, lalu mengembangkan komunikasi data dan dashboard. Sistem IoT dibangun secara bertahap, mulai dari pengendalian perangkat, pembacaan sensor, pengiriman data, hingga penyajian informasi.',
+    'explanationEn': 'The most logical step is to keep the ESP32 project as the foundation, add sensors, and then develop data communication and the dashboard. An IoT system is built gradually, starting with device control, sensor readings, data transmission, and finally information presentation.',
   },
   {
     'id': 11,
-    'question':
-        'Sebuah sistem penyiraman tanaman otomatis membaca kondisi kelembapan tanah melalui sensor lalu menyalakan pompa air sesuai data yang diperoleh dan melaporkannya ke aplikasi. Penerapan ini mencerminkan karakteristik IoT berupa ...',
+    'question': 'Sebuah sistem penyiraman tanaman otomatis membaca kondisi kelembapan tanah melalui sensor lalu menyalakan pompa air sesuai data yang diperoleh dan melaporkannya ke aplikasi. Penerapan ini mencerminkan karakteristik IoT berupa ...',
+    'questionEn': 'An automatic plant watering system reads soil moisture conditions through a sensor, activates a water pump based on the collected data, and reports the results to an application. This implementation reflects which IoT characteristics?',
     'options': [
       'Perangkat fisik, pengumpulan data, konektivitas, dan pemanfaatan data',
       'Penyimpanan foto tanaman secara manual di komputer',
       'Penggunaan kabel listrik tanpa mikrokontroler atau program',
       'Pengolahan dokumen teks untuk mencatat jadwal siram',
     ],
+    'optionsEn': [
+      'Physical devices, data collection, connectivity, and data utilization',
+      'Manually storing plant photos on a computer',
+      'Using electrical cables without a microcontroller or program',
+      'Processing text documents to record watering schedules',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Sistem tersebut mencerminkan keempat karakteristik utama IoT: memiliki perangkat fisik (sensor dan pompa), mengumpulkan data kondisi tanah, terhubung melalui konektivitas jaringan, serta memanfaatkan data untuk pengendalian dan pemantauan.',
+    'explanation': 'Sistem tersebut mencerminkan keempat karakteristik utama IoT: memiliki perangkat fisik (sensor dan pompa), mengumpulkan data kondisi tanah, terhubung melalui konektivitas jaringan, serta memanfaatkan data untuk pengendalian dan pemantauan.',
+    'explanationEn': 'The system reflects four main IoT characteristics: it has physical devices (a sensor and a pump), collects soil condition data, connects through a network, and uses the data for control and monitoring.',
   },
   {
     'id': 12,
     'question':
         'Apa perbedaan utama antara mikrokontroler dan komputer pribadi (PC)?',
+    'questionEn': 'What is the main difference between a microcontroller and a personal computer (PC)?',
     'options': [
       'Mikrokontroler selalu berukuran lebih besar daripada komputer pribadi',
       'Komputer pribadi tidak memiliki unit pemroses atau memori',
       'Mikrokontroler dirancang untuk menjalankan fungsi pengendalian tertentu pada sistem elektronik, sedangkan komputer pribadi untuk beragam kebutuhan',
       'Mikrokontroler hanya digunakan untuk mengetik dan memutar video',
     ],
+    'optionsEn': [
+      'A microcontroller is always larger than a personal computer',
+      'A personal computer does not have a processing unit or memory',
+      'A microcontroller is designed to perform specific control functions in electronic systems, while a personal computer serves a wide range of purposes',
+      'A microcontroller is only used for typing and playing videos',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Berbeda dengan komputer pribadi yang dirancang untuk beragam kebutuhan umum, mikrokontroler merupakan sirkuit terpadu berukuran kecil yang umumnya diprogram untuk menjalankan tugas pengendalian tertentu pada sistem elektronik.',
+    'explanation': 'Berbeda dengan komputer pribadi yang dirancang untuk beragam kebutuhan umum, mikrokontroler merupakan sirkuit terpadu berukuran kecil yang umumnya diprogram untuk menjalankan tugas pengendalian tertentu pada sistem elektronik.',
+    'explanationEn': 'Unlike personal computers, which are designed for a wide range of general-purpose tasks, a microcontroller is a small integrated circuit that is generally programmed to perform specific control tasks in electronic systems.',
   },
   {
     'id': 13,
-    'question':
-        'Di dalam satu chip mikrokontroler terdapat tiga bagian utama yang saling bekerja sama, yaitu CPU, memori, dan port input/output. Fungsi memori pada struktur internal mikrokontroler adalah ...',
+    'question': 'Di dalam satu chip mikrokontroler terdapat tiga bagian utama yang saling bekerja sama, yaitu CPU, memori, dan port input/output. Fungsi memori pada struktur internal mikrokontroler adalah ...',
+    'questionEn': 'A microcontroller chip contains three main components that work together: the CPU, memory, and input/output ports. What is the function of memory in the internal structure of a microcontroller?',
     'options': [
       'Mengubah suhu ruangan menjadi sinyal listrik',
       'Menyimpan program dan data yang dibutuhkan sistem',
       'Menyediakan koneksi Wi-Fi secara otomatis tanpa antena',
       'Menampilkan grafik monitoring pada layar pengguna',
     ],
+    'optionsEn': [
+      'Converting room temperature into electrical signals',
+      'Storing the programs and data required by the system',
+      'Automatically providing a Wi-Fi connection without an antenna',
+      'Displaying monitoring graphs on the user screen',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Dalam struktur internal mikrokontroler, CPU bertugas menjalankan instruksi, memori digunakan untuk menyimpan program dan data, sedangkan port input/output digunakan untuk berkomunikasi dengan komponen luar.',
+    'explanation': 'Dalam struktur internal mikrokontroler, CPU bertugas menjalankan instruksi, memori digunakan untuk menyimpan program dan data, sedangkan port input/output digunakan untuk berkomunikasi dengan komponen luar.',
+    'explanationEn': 'In the internal structure of a microcontroller, the CPU executes instructions, memory stores programs and data, while input/output ports are used to communicate with external components.',
   },
   {
     'id': 14,
-    'question':
-        'Pada fungsi pendukung mikrokontroler, komponen yang bertugas mengubah sinyal analog menjadi nilai digital agar dapat diproses oleh sistem adalah ...',
+    'question': 'Pada fungsi pendukung mikrokontroler, komponen yang bertugas mengubah sinyal analog menjadi nilai digital agar dapat diproses oleh sistem adalah ...',
+    'questionEn': 'Among the supporting functions of a microcontroller, which component converts analog signals into digital values so they can be processed by the system?',
     'options': [
       'Flip-flop',
       'Counter',
       'Timer',
       'ADC (Analog-to-Digital Converter)',
     ],
+    'optionsEn': [
+      'Flip-flop',
+      'Counter',
+      'Timer',
+      'ADC (Analog-to-Digital Converter)',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'ADC (Analog-to-Digital Converter) berfungsi mengubah sinyal analog menjadi nilai digital. Fitur ini penting ketika mikrokontroler membaca masukan dari komponen atau sensor yang menghasilkan sinyal analog.',
+    'explanation': 'ADC (Analog-to-Digital Converter) berfungsi mengubah sinyal analog menjadi nilai digital. Fitur ini penting ketika mikrokontroler membaca masukan dari komponen atau sensor yang menghasilkan sinyal analog.',
+    'explanationEn': 'An ADC (Analog-to-Digital Converter) converts analog signals into digital values. This feature is important when a microcontroller reads input from components or sensors that produce analog signals.',
   },
   {
     'id': 15,
-    'question':
-        'Fungsi pendukung mikrokontroler yang digunakan untuk mengatur interval waktu atau durasi suatu proses serta sumber clock kerja sistem secara berurutan adalah ...',
+    'question': 'Fungsi pendukung mikrokontroler yang digunakan untuk mengatur interval waktu atau durasi suatu proses serta sumber clock kerja sistem secara berurutan adalah ...',
+    'questionEn': 'Which supporting microcontroller functions are used, respectively, to regulate time intervals or process durations and to provide the system operating clock source?',
     'options': [
       'Timer dan pembangkit osilasi',
       'Encoder dan dashboard',
       'Cloud dan sensor DHT22',
       'Port output dan kabel USB',
     ],
+    'optionsEn': [
+      'Timer and oscillator',
+      'Encoder and dashboard',
+      'Cloud and DHT22 sensor',
+      'Output port and USB cable',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Timer berfungsi mengatur interval waktu atau durasi suatu proses, sedangkan pembangkit osilasi menyediakan sumber clock untuk pengaturan waktu kerja sistem mikrokontroler.',
+    'explanation': 'Timer berfungsi mengatur interval waktu atau durasi suatu proses, sedangkan pembangkit osilasi menyediakan sumber clock untuk pengaturan waktu kerja sistem mikrokontroler.',
+    'explanationEn': 'A timer regulates time intervals or the duration of a process, while an oscillator provides the clock source used to regulate the operating timing of a microcontroller system.',
   },
   {
     'id': 16,
-    'question':
-        'Dalam rangkaian digital pada mikrokontroler, fungsi pendukung yang berperan menghitung kejadian atau pulsa yang diterima adalah ..., sedangkan yang menyimpan satu bit informasi adalah ...',
+    'question': 'Dalam rangkaian digital pada mikrokontroler, fungsi pendukung yang berperan menghitung kejadian atau pulsa yang diterima adalah ..., sedangkan yang menyimpan satu bit informasi adalah ...',
+    'questionEn': 'In a microcontroller digital circuit, which supporting function counts received events or pulses, while which one stores a single bit of information?',
     'options': [
       'ADC; Timer',
       'Counter; Flip-flop',
       'Decoder; Pembangkit osilasi',
       'Encoder; CPU',
     ],
+    'optionsEn': [
+      'ADC; Timer',
+      'Counter; Flip-flop',
+      'Decoder; Oscillator',
+      'Encoder; CPU',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Counter berfungsi menghitung kejadian atau pulsa yang diterima, sedangkan flip-flop berfungsi menyimpan satu bit informasi dalam rangkaian digital.',
+    'explanation': 'Counter berfungsi menghitung kejadian atau pulsa yang diterima, sedangkan flip-flop berfungsi menyimpan satu bit informasi dalam rangkaian digital.',
+    'explanationEn': 'A counter is used to count received events or pulses, while a flip-flop stores one bit of information in a digital circuit.',
   },
   {
     'id': 17,
-    'question':
-        'Seorang siswa ingin membuat proyek elektronik dasar untuk menyalakan LED dan buzzer tanpa memerlukan konektivitas jaringan bawaan. Mikrokontroler 8-bit yang digunakan pada Arduino Uno R3 dan sesuai dengan kebutuhan tersebut adalah ...',
-    'options': [
+    'question': 'Seorang siswa ingin membuat proyek elektronik dasar untuk menyalakan LED dan buzzer tanpa memerlukan konektivitas jaringan bawaan. Mikrokontroler 8-bit yang digunakan pada Arduino Uno R3 dan sesuai dengan kebutuhan tersebut adalah ...',
+    'questionEn': 'A student wants to create a basic electronics project to control an LED and buzzer without requiring built-in network connectivity. Which 8-bit microcontroller used in the Arduino Uno R3 is suitable for this purpose?',
+    'options': ['Cloud Server', 'Sensor DHT22', 'ATmega328P', 'Dashboard Web'],
+    'optionsEn': [
       'Cloud Server',
-      'Sensor DHT22',
+      'DHT22 Sensor',
       'ATmega328P',
-      'Dashboard Web',
+      'Web Dashboard',
     ],
     'correctAnswer': 2,
-    'explanation':
-        'ATmega328P adalah mikrokontroler 8-bit yang digunakan pada Arduino Uno R3 versi klasik dan cocok untuk proyek elektronik dasar (seperti mengendalikan LED, buzzer, dan motor) yang tidak membutuhkan konektivitas jaringan bawaan.',
+    'explanation': 'ATmega328P adalah mikrokontroler 8-bit yang digunakan pada Arduino Uno R3 versi klasik dan cocok untuk proyek elektronik dasar (seperti mengendalikan LED, buzzer, dan motor) yang tidak membutuhkan konektivitas jaringan bawaan.',
+    'explanationEn': 'The ATmega328P is an 8-bit microcontroller used in the classic version of the Arduino Uno R3. It is suitable for basic electronics projects, such as controlling LEDs, buzzers, and motors, that do not require built-in network connectivity.',
   },
   {
     'id': 18,
-    'question':
-        'STM32 merupakan keluarga mikrokontroler 32-bit berbasis ARM Cortex-M yang dikembangkan oleh STMicroelectronics. Mikrokontroler ini banyak dimanfaatkan pada bidang ...',
+    'question': 'STM32 merupakan keluarga mikrokontroler 32-bit berbasis ARM Cortex-M yang dikembangkan oleh STMicroelectronics. Mikrokontroler ini banyak dimanfaatkan pada bidang ...',
+    'questionEn': 'STM32 is a family of 32-bit ARM Cortex-M-based microcontrollers developed by STMicroelectronics. In which fields are these microcontrollers widely used?',
     'options': [
       'Sistem kendali, pembacaan sensor, robotika, dan otomasi',
       'Pengganti kabel jaringan pada router internet',
       'Penyimpanan gambar dashboard di cloud',
       'Pembuatan presentasi tanpa perangkat keras',
     ],
+    'optionsEn': [
+      'Control systems, sensor reading, robotics, and automation',
+      'Replacing network cables in internet routers',
+      'Storing dashboard images in the cloud',
+      'Creating presentations without hardware',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'STM32 banyak digunakan pada sistem kendali, pembacaan sensor, robotika, dan otomasi yang membutuhkan beragam kemampuan pemrosesan seperti timer, komunikasi serial, dan ADC.',
+    'explanation': 'STM32 banyak digunakan pada sistem kendali, pembacaan sensor, robotika, dan otomasi yang membutuhkan beragam kemampuan pemrosesan seperti timer, komunikasi serial, dan ADC.',
+    'explanationEn': 'STM32 is widely used in control systems, sensor reading, robotics, and automation that require various processing capabilities, such as timers, serial communication, and ADC.',
   },
   {
     'id': 19,
-    'question':
-        'Dalam komponen utama sistem IoT, perbedaan peran antara cloud dan dashboard adalah ...',
+    'question': 'Dalam komponen utama sistem IoT, perbedaan peran antara cloud dan dashboard adalah ...',
+    'questionEn': 'In the main components of an IoT system, what is the difference between the roles of the cloud and the dashboard?',
     'options': [
       'Cloud membaca kondisi suhu ruangan, sedangkan dashboard mengendalikan pin ESP32',
       'Cloud dan dashboard memiliki fungsi yang sama persis untuk menggantikan mikrokontroler',
       'Dashboard menyimpan data dari sensor secara permanen, sedangkan cloud hanya menampilkan angka',
       'Cloud menerima dan menyimpan data dari perangkat IoT, sedangkan dashboard menyajikan data agar mudah dipantau pengguna',
     ],
+    'optionsEn': [
+      'The cloud reads room temperature conditions, while the dashboard controls ESP32 pins',
+      'The cloud and dashboard have exactly the same function of replacing the microcontroller',
+      'The dashboard permanently stores sensor data, while the cloud only displays numbers',
+      'The cloud receives and stores data from IoT devices, while the dashboard presents the data so users can monitor it easily',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Cloud merupakan layanan yang menerima dan menyimpan data dari perangkat IoT, sedangkan dashboard adalah tampilan yang menyajikan data tersebut dalam bentuk angka, tabel, atau grafik agar pengguna lebih mudah memantau kondisi.',
+    'explanation': 'Cloud merupakan layanan yang menerima dan menyimpan data dari perangkat IoT, sedangkan dashboard adalah tampilan yang menyajikan data tersebut dalam bentuk angka, tabel, atau grafik agar pengguna lebih mudah memantau kondisi.',
+    'explanationEn': 'The cloud is a service that receives and stores data from IoT devices, while the dashboard presents that data in the form of numbers, tables, or graphs so users can monitor conditions more easily.',
   },
   {
     'id': 20,
-    'question':
-        'Selain mengatur mode pin sebagai output, perintah apa yang umumnya diletakkan di dalam fungsi setup() pada program ESP32 agar hanya berjalan satu kali saat perangkat mulai aktif?',
+    'question': 'Selain mengatur mode pin sebagai output, perintah apa yang umumnya diletakkan di dalam fungsi setup() pada program ESP32 agar hanya berjalan satu kali saat perangkat mulai aktif?',
+    'questionEn': 'Besides configuring the pin mode as an output, which instruction is commonly placed inside the setup() function of an ESP32 program so that it runs only once when the device starts?',
     'options': [
       'Perintah pengulangan kedipan LED tanpa henti',
       'Inisialisasi komunikasi serial',
       'Pembacaan suhu ruangan secara terus-menerus',
       'Pengiriman data berulang setiap satu detik',
     ],
+    'optionsEn': [
+      'An instruction to repeat LED blinking continuously',
+      'Serial communication initialization',
+      'Continuous room temperature readings',
+      'Repeated data transmission every second',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Fungsi setup() dijalankan satu kali ketika program mulai berjalan dan biasanya digunakan untuk menyiapkan konfigurasi awal seperti pengaturan pin dan inisialisasi komunikasi serial, sedangkan instruksi yang perlu diulang diletakkan di loop().',
+    'explanation': 'Fungsi setup() dijalankan satu kali ketika program mulai berjalan dan biasanya digunakan untuk menyiapkan konfigurasi awal seperti pengaturan pin dan inisialisasi komunikasi serial, sedangkan instruksi yang perlu diulang diletakkan di loop().',
+    'explanationEn': 'The setup() function runs once when the program starts and is usually used to prepare initial configurations, such as pin settings and serial communication initialization. Instructions that need to be repeated are placed in loop().',
   },
   {
     'id': 21,
-    'question':
-        'Sebuah sistem pemantauan mesin industri membaca getaran dan suhu melalui sensor lalu mengirimkannya ke komputer pengawas melalui jaringan. Karakteristik IoT yang paling menonjol pada pengumpulan dan pengiriman tersebut adalah ...',
+    'question': 'Sebuah sistem pemantauan mesin industri membaca getaran dan suhu melalui sensor lalu mengirimkannya ke komputer pengawas melalui jaringan. Karakteristik IoT yang paling menonjol pada pengumpulan dan pengiriman tersebut adalah ...',
+    'questionEn': 'An industrial machine monitoring system reads vibration and temperature through sensors, then sends the data to a monitoring computer over a network. Which IoT characteristics are most clearly demonstrated by this data collection and transmission process?',
     'options': [
       'Penggunaan komponen berukuran kecil agar hemat tempat',
       'Pengumpulan data lingkungan dan konektivitas antarperangkat',
       'Penggantian seluruh fungsi manusia dengan kecerdasan buatan',
       'Penyimpanan data secara lokal tanpa memerlukan jaringan',
     ],
+    'optionsEn': [
+      'Using small components to save space',
+      'Environmental data collection and connectivity between devices',
+      'Replacing all human functions with artificial intelligence',
+      'Storing data locally without requiring a network',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Sistem tersebut menunjukkan karakteristik IoT berupa pengumpulan data melalui sensor dan konektivitas untuk mengirimkan data melalui jaringan agar dapat dimanfaatkan untuk pemantauan mesin.',
+    'explanation': 'Sistem tersebut menunjukkan karakteristik IoT berupa pengumpulan data melalui sensor dan konektivitas untuk mengirimkan data melalui jaringan agar dapat dimanfaatkan untuk pemantauan mesin.',
+    'explanationEn': 'The system demonstrates IoT characteristics through sensor-based data collection and connectivity, which allows data to be transmitted over a network for machine monitoring.',
   },
   {
     'id': 22,
-    'question':
-        'Dalam struktur internal mikrokontroler, komponen yang berfungsi sebagai jalur penghubung antara CPU dengan sensor atau LED di luar chip adalah ...',
+    'question': 'Dalam struktur internal mikrokontroler, komponen yang berfungsi sebagai jalur penghubung antara CPU dengan sensor atau LED di luar chip adalah ...',
+    'questionEn': 'In the internal structure of a microcontroller, which component serves as the connection between the CPU and external components such as sensors or LEDs?',
     'options': [
       'Pembangkit osilasi clock',
       'Memori penyimpanan program',
       'Port input/output (I/O)',
       'Rangkaian flip-flop internal',
     ],
+    'optionsEn': [
+      'Clock oscillator',
+      'Program storage memory',
+      'Input/output (I/O) ports',
+      'Internal flip-flop circuit',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Port input/output (I/O) pada mikrokontroler berfungsi sebagai antarmuka untuk menerima sinyal masukan dari komponen luar seperti sensor dan mengirimkan sinyal keluaran ke komponen seperti LED.',
+    'explanation': 'Port input/output (I/O) pada mikrokontroler berfungsi sebagai antarmuka untuk menerima sinyal masukan dari komponen luar seperti sensor dan mengirimkan sinyal keluaran ke komponen seperti LED.',
+    'explanationEn': 'Input/output (I/O) ports on a microcontroller function as an interface for receiving input signals from external components, such as sensors, and sending output signals to components such as LEDs.',
   },
   {
     'id': 23,
-    'question':
-        'Seorang siswa membandingkan ESP32 dengan ATmega328P untuk proyek monitoring suhu jarak jauh berbasis Wi-Fi. Alasan utama ESP32 lebih tepat dipilih adalah ...',
+    'question': 'Seorang siswa membandingkan ESP32 dengan ATmega328P untuk proyek monitoring suhu jarak jauh berbasis Wi-Fi. Alasan utama ESP32 lebih tepat dipilih adalah ...',
+    'questionEn': 'A student compares the ESP32 and ATmega328P for a Wi-Fi-based remote temperature monitoring project. What is the main reason for choosing the ESP32?',
     'options': [
       'ESP32 sudah memiliki dukungan konektivitas nirkabel bawaan',
       'ATmega328P hanya mampu menjalankan program satu kali saja',
       'ESP32 tidak memerlukan kode setup() dan loop() saat diprogram',
       'ATmega328P tidak memiliki pin input/output untuk komponen luar',
     ],
+    'optionsEn': [
+      'The ESP32 already has built-in wireless connectivity support',
+      'The ATmega328P can only execute a program once',
+      'The ESP32 does not require setup() and loop() code when programmed',
+      'The ATmega328P does not have input/output pins for external components',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Banyak varian ESP32 sudah dilengkapi Wi-Fi dan Bluetooth bawaan sehingga cocok untuk proyek IoT jarak jauh, sedangkan ATmega328P lebih cocok untuk proyek elektronik dasar tanpa konektivitas jaringan bawaan.',
+    'explanation': 'Banyak varian ESP32 sudah dilengkapi Wi-Fi dan Bluetooth bawaan sehingga cocok untuk proyek IoT jarak jauh, sedangkan ATmega328P lebih cocok untuk proyek elektronik dasar tanpa konektivitas jaringan bawaan.',
+    'explanationEn': 'Many ESP32 variants are equipped with built-in Wi-Fi and Bluetooth, making them suitable for remote IoT projects. Meanwhile, the ATmega328P is more suitable for basic electronics projects without built-in network connectivity.',
   },
   {
     'id': 24,
-    'question':
-        'Pada fungsi pendukung mikrokontroler, peran pembangkit osilasi dalam sistem elektronik adalah ...',
+    'question': 'Pada fungsi pendukung mikrokontroler, peran pembangkit osilasi dalam sistem elektronik adalah ...',
+    'questionEn': 'Among the supporting functions of a microcontroller, what is the role of an oscillator in an electronic system?',
     'options': [
       'Mengubah sinyal analog sensor menjadi angka digital',
       'Menyediakan sumber clock untuk mengatur waktu kerja sistem',
       'Menyimpan satu bit informasi pada rangkaian logika digital',
       'Mengubah representasi data dari format biner ke desimal',
     ],
+    'optionsEn': [
+      'Converting analog sensor signals into digital numbers',
+      'Providing a clock source to regulate the system operating timing',
+      'Storing one bit of information in a digital logic circuit',
+      'Converting data representation from binary to decimal format',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pembangkit osilasi berfungsi menyediakan sumber clock yang digunakan untuk mengatur sinkronisasi dan waktu kerja sistem mikrokontroler.',
+    'explanation': 'Pembangkit osilasi berfungsi menyediakan sumber clock yang digunakan untuk mengatur sinkronisasi dan waktu kerja sistem mikrokontroler.',
+    'explanationEn': 'An oscillator provides the clock source used to regulate synchronization and the operating timing of a microcontroller system.',
   },
   {
     'id': 25,
-    'question':
-        'Dalam proyek absensi RFID berbasis ESP32, urutan kerja yang paling sesuai dengan peran ESP32 sebagai pusat kendali adalah ...',
+    'question': 'Dalam proyek absensi RFID berbasis ESP32, urutan kerja yang paling sesuai dengan peran ESP32 sebagai pusat kendali adalah ...',
+    'questionEn': 'In an ESP32-based RFID attendance project, which workflow best matches the role of the ESP32 as the main controller?',
     'options': [
       'ESP32 langsung menampilkan data tanpa membaca kartu terlebih dahulu',
       'Pembaca RFID menyimpan seluruh riwayat absensi tanpa bantuan jaringan',
       'Kartu RFID mengirim data langsung ke dashboard tanpa melewati ESP32',
       'Pembaca RFID membaca kartu, lalu ESP32 memproses dan meneruskan data',
     ],
+    'optionsEn': [
+      'The ESP32 displays data immediately without reading the card first',
+      'The RFID reader stores the entire attendance history without network assistance',
+      'The RFID card sends data directly to the dashboard without going through the ESP32',
+      'The RFID reader reads the card, then the ESP32 processes and forwards the data',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Sebagai pusat kendali, ESP32 menerima data masukan dari pembaca RFID, memproses data kartu sesuai program yang dibuat, lalu menjalankan tindakan atau meneruskannya sesuai kebutuhan sistem.',
+    'explanation': 'Sebagai pusat kendali, ESP32 menerima data masukan dari pembaca RFID, memproses data kartu sesuai program yang dibuat, lalu menjalankan tindakan atau meneruskannya sesuai kebutuhan sistem.',
+    'explanationEn': 'As the main controller, the ESP32 receives input data from the RFID reader, processes the card data according to the programmed instructions, and then performs an action or forwards the data according to the system requirements.',
   },
 ];

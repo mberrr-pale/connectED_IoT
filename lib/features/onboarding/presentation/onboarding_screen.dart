@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/localization/language_controller.dart';
+import '../../../l10n/app_localizations.dart';
 import 'role_selection_screen.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -15,36 +17,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   int _currentPage = 0;
 
-  final List<_OnboardingItem> _items = const [
-    _OnboardingItem(
-      icon: Icons.lightbulb_outline_rounded,
-      title: 'Kenali Dunia IoT',
-      description:
-          'Pelajari bagaimana perangkat dapat saling terhubung '
-          'dan bertukar informasi.',
-      color: AppColors.primary,
-      backgroundColor: AppColors.primaryLight,
-    ),
-    _OnboardingItem(
-      icon: Icons.sensors_rounded,
-      title: 'Belajar Sambil Mencoba',
-      description:
-          'Pahami sensor, komponen, dan cara kerja IoT melalui '
-          'materi serta simulasi interaktif.',
-      color: AppColors.cyan,
-      backgroundColor: AppColors.cyanLight,
-    ),
-    _OnboardingItem(
-      icon: Icons.route_rounded,
-      title: 'Ikuti Perjalanan Belajarmu',
-      description:
-          'Pantau progres setiap pertemuan dan lanjutkan '
-          'belajar sesuai tahapan yang tersedia.',
-      color: AppColors.violet,
-      backgroundColor: AppColors.violetLight,
-    ),
-  ];
-
   @override
   void dispose() {
     _pageController.dispose();
@@ -58,8 +30,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  void _nextPage() {
-    if (_currentPage == _items.length - 1) {
+  void _nextPage(int totalPages) {
+    if (_currentPage == totalPages - 1) {
       _goToRoleSelection();
       return;
     }
@@ -70,9 +42,40 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
+  Future<void> _changeLanguage(String languageCode) async {
+    await LanguageController.instance.changeLanguage(languageCode);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final item = _items[_currentPage];
+    final l10n = AppLocalizations.of(context)!;
+
+    final items = [
+      _OnboardingItem(
+        icon: Icons.lightbulb_outline_rounded,
+        title: l10n.onboardingTitle1,
+        description: l10n.onboardingDescription1,
+        color: AppColors.primary,
+        backgroundColor: AppColors.primaryLight,
+      ),
+      _OnboardingItem(
+        icon: Icons.sensors_rounded,
+        title: l10n.onboardingTitle2,
+        description: l10n.onboardingDescription2,
+        color: AppColors.cyan,
+        backgroundColor: AppColors.cyanLight,
+      ),
+      _OnboardingItem(
+        icon: Icons.route_rounded,
+        title: l10n.onboardingTitle3,
+        description: l10n.onboardingDescription3,
+        color: AppColors.violet,
+        backgroundColor: AppColors.violetLight,
+      ),
+    ];
+
+    final item = items[_currentPage];
+    final currentLanguage = LanguageController.instance.locale.languageCode;
 
     return Scaffold(
       body: SafeArea(
@@ -80,25 +83,90 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           child: Column(
             children: [
+              // Pilihan bahasa di kanan atas.
               Align(
                 alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: _goToRoleSelection,
-                  child: const Text('Lewati'),
+                child: PopupMenuButton<String>(
+                  tooltip: l10n.languageSettings,
+                  onSelected: _changeLanguage,
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                      value: 'id',
+                      child: Row(
+                        children: [
+                          const Icon(Icons.language_rounded, size: 20),
+                          const SizedBox(width: 10),
+                          Text(l10n.indonesian),
+                          const Spacer(),
+                          if (currentLanguage == 'id')
+                            const Icon(
+                              Icons.check_rounded,
+                              color: AppColors.primary,
+                              size: 18,
+                            ),
+                        ],
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: 'en',
+                      child: Row(
+                        children: [
+                          const Icon(Icons.language_rounded, size: 20),
+                          const SizedBox(width: 10),
+                          Text(l10n.english),
+                          const Spacer(),
+                          if (currentLanguage == 'en')
+                            const Icon(
+                              Icons.check_rounded,
+                              color: AppColors.primary,
+                              size: 18,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 8,
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.language_rounded,
+                          color: AppColors.primary,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          currentLanguage == 'id' ? 'ID' : 'EN',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                        const Icon(
+                          Icons.arrow_drop_down_rounded,
+                          color: AppColors.primary,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
 
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
-                  itemCount: _items.length,
+                  itemCount: items.length,
                   onPageChanged: (index) {
                     setState(() {
                       _currentPage = index;
                     });
                   },
                   itemBuilder: (context, index) {
-                    final slide = _items[index];
+                    final slide = items[index];
 
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -142,10 +210,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 ),
               ),
 
+              // Indikator halaman.
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(
-                  _items.length,
+                  items.length,
                   (index) => AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -163,14 +232,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
               const SizedBox(height: 24),
 
+              // Tombol utama.
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: _nextPage,
+                  onPressed: () => _nextPage(items.length),
                   child: Text(
-                    _currentPage == _items.length - 1 ? 'Mulai' : 'Lanjutkan',
+                    _currentPage == items.length - 1
+                        ? l10n.onboardingStart
+                        : l10n.onboardingContinue,
                   ),
                 ),
+              ),
+
+              const SizedBox(height: 8),
+
+              // Tombol Lewati di bawah tombol utama.
+              TextButton(
+                onPressed: _goToRoleSelection,
+                child: Text(l10n.onboardingSkip),
               ),
             ],
           ),

@@ -3,6 +3,7 @@ import 'package:connected_iot/models/learning_progress.dart';
 
 import 'meeting_detail_page.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../models/student_profile.dart';
 import '../../../services/profile_storage.dart';
 import '../../../widgets/app_page_header.dart';
@@ -27,6 +28,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   LearningProgress get _progress => widget.progress;
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
   StudentProfile? _profile;
   bool _isLoadingProfile = true;
@@ -117,11 +119,8 @@ class _HomePageState extends State<HomePage> {
     final next = _getNextStage();
 
     if (next == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Periksa kembali progres belajar sebelum melanjutkan.'),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l10n.checkProgressToContinue)));
       return;
     }
 
@@ -152,14 +151,8 @@ class _HomePageState extends State<HomePage> {
     final unlocked = _progress.isMeetingUnlocked(number);
 
     if (!unlocked) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Lulus post-test pertemuan sebelumnya '
-            'untuk membuka pertemuan ini.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(_l10n.passPreviousPostTest)));
       return;
     }
 
@@ -199,9 +192,9 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(
-              title: 'Beranda',
-              subtitle: 'Ringkasan aktivitas belajar',
+            AppPageHeader(
+              title: _l10n.navHome,
+              subtitle: _l10n.homeSubtitle,
               icon: Icons.dashboard_rounded,
             ),
             Expanded(
@@ -215,16 +208,15 @@ class _HomePageState extends State<HomePage> {
                   _buildContinueCard(next),
                   const SizedBox(height: 28),
                   _buildSectionHeading(
-                    title: 'Peta Perjalanan Belajar',
-                    subtitle:
-                        'Empat pertemuan untuk menguasai Internet of Things.',
+                    title: _l10n.learningJourneyMap,
+                    subtitle: _l10n.fourMeetingsDescription,
                   ),
                   const SizedBox(height: 18),
                   _buildLearningMap(),
                   const SizedBox(height: 28),
                   _buildSectionHeading(
-                    title: 'Aktivitas Belajar Terakhir',
-                    subtitle: 'Lihat perkembangan aktivitas belajarmu.',
+                    title: _l10n.recentLearningActivity,
+                    subtitle: _l10n.viewLearningProgress,
                   ),
                   const SizedBox(height: 12),
                   _buildRecentActivityCard(),
@@ -273,9 +265,9 @@ class _HomePageState extends State<HomePage> {
     final profile = _profile;
 
     if (profile == null) {
-      return const Text(
-        'Identitas siswa belum tersedia.',
-        style: TextStyle(color: AppColors.textSecondary),
+      return Text(
+        _l10n.studentIdentityUnavailable,
+        style: const TextStyle(color: AppColors.textSecondary),
       );
     }
 
@@ -285,17 +277,16 @@ class _HomePageState extends State<HomePage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Selamat datang, $firstName! 👋',
+          _l10n.welcomeGreeting(firstName),
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.bold,
             color: AppColors.textPrimary,
           ),
         ),
         const SizedBox(height: 7),
-        const Text(
-          'Semangat belajar IoT hari ini. '
-          'Terus berkembang dan coba hal baru!',
-          style: TextStyle(
+        Text(
+          _l10n.welcomeMessage,
+          style: const TextStyle(
             color: AppColors.textSecondary,
             fontSize: 14,
             height: 1.5,
@@ -329,7 +320,7 @@ class _HomePageState extends State<HomePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Progres Belajar',
+                        _l10n.learningProgress,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(
                               color: AppColors.textPrimary,
@@ -337,9 +328,9 @@ class _HomePageState extends State<HomePage> {
                             ),
                       ),
                       const SizedBox(height: 5),
-                      const Text(
-                        'Terus lanjutkan perjalananmu!',
-                        style: TextStyle(
+                      Text(
+                        _l10n.keepLearning,
+                        style: const TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 12,
                         ),
@@ -375,9 +366,9 @@ class _HomePageState extends State<HomePage> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          const Text(
-                            'selesai',
-                            style: TextStyle(
+                          Text(
+                            _l10n.completedLabel,
+                            style: const TextStyle(
                               color: AppColors.textSecondary,
                               fontSize: 10,
                             ),
@@ -393,9 +384,9 @@ class _HomePageState extends State<HomePage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Tahap pembelajaran',
-                  style: TextStyle(
+                Text(
+                  _l10n.learningStagesProgress,
+                  style: const TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 12,
                   ),
@@ -433,10 +424,10 @@ class _HomePageState extends State<HomePage> {
     final hasStarted = _progress.completedStageCount > 0;
 
     final buttonLabel = isFinished
-        ? 'Lihat Hasil Belajar'
+        ? _l10n.viewLearningResults
         : hasStarted
-        ? 'Lanjutkan Belajar'
-        : 'Mulai Belajar';
+        ? _l10n.continueLearning
+        : _l10n.startLearning;
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -481,11 +472,11 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 14),
           Text(
             isFinished
-                ? 'Semua pembelajaran selesai!'
+                ? _l10n.allLearningCompleted
                 : next != null
-                ? 'Pertemuan ${next.meetingNumber} · '
+                ? '${_l10n.meetingNumber(next.meetingNumber)} · '
                       '${_meetingTitles[next.meetingNumber]}'
-                : 'Progres belajar perlu diperiksa',
+                : _l10n.learningProgressNeedsReview,
             style: const TextStyle(
               color: AppColors.textPrimary,
               fontWeight: FontWeight.w600,
@@ -495,10 +486,10 @@ class _HomePageState extends State<HomePage> {
           const SizedBox(height: 5),
           Text(
             isFinished
-                ? 'Hebat! Kamu telah menyelesaikan semua pertemuan.'
+                ? _l10n.allMeetingsCompletedMessage
                 : next != null
-                ? 'Tahap berikutnya: ${next.stage.label}'
-                : 'Periksa progres belajar sebelum melanjutkan.',
+                ? _l10n.nextStageLabel(next.stage.label)
+                : _l10n.checkProgressToContinue,
             style: const TextStyle(
               color: AppColors.textSecondary,
               fontSize: 13,
@@ -526,7 +517,6 @@ class _HomePageState extends State<HomePage> {
   Widget _buildLearningMap() {
     return Stack(
       children: [
-        // Garis penghubung seperti tali di sisi kiri peta.
         Positioned(
           left: 13,
           top: 25,
@@ -613,13 +603,13 @@ class _HomePageState extends State<HomePage> {
 
     final String status;
     if (completed) {
-      status = 'Selesai';
+      status = _l10n.meetingCompleted;
     } else if (!unlocked) {
-      status = 'Terkunci';
+      status = _l10n.meetingLocked;
     } else if (completedStages > 0) {
-      status = 'Sedang dipelajari';
+      status = _l10n.meetingInProgress;
     } else {
-      status = 'Tersedia';
+      status = _l10n.meetingAvailable;
     }
 
     final Color statusBackground;
@@ -678,7 +668,7 @@ class _HomePageState extends State<HomePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Pertemuan $number',
+                      _l10n.meetingNumber(number),
                       style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 11,
@@ -696,9 +686,11 @@ class _HomePageState extends State<HomePage> {
                     const SizedBox(height: 5),
                     Text(
                       unlocked
-                          ? '$completedStages dari '
-                                '${LearningProgress.stagesPerMeeting} tahap selesai'
-                          : 'Lulus post-test pertemuan sebelumnya',
+                          ? _l10n.stagesCompletedShort(
+                              completedStages,
+                              LearningProgress.stagesPerMeeting,
+                            )
+                          : _l10n.passPreviousPostTest,
                       style: const TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 11,
@@ -776,21 +768,23 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Semua Pertemuan Selesai! 🎉',
-                style: TextStyle(fontWeight: FontWeight.bold),
+              Text(
+                _l10n.allMeetingsCompletedTitle,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Kamu telah menyelesaikan seluruh perjalanan belajar. '
-                'Lihat hasil belajarmu untuk mengetahui pencapaianmu.',
-                style: TextStyle(color: AppColors.textSecondary, height: 1.5),
+              Text(
+                _l10n.allMeetingsCompletedMessage,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  height: 1.5,
+                ),
               ),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: widget.onOpenResult,
-                  child: const Text('Lihat Semua Hasil'),
+                  child: Text(_l10n.viewAllResults),
                 ),
               ),
             ],
@@ -828,8 +822,8 @@ class _HomePageState extends State<HomePage> {
                 Expanded(
                   child: Text(
                     hasActivity
-                        ? 'Pertemuan $meetingNumber'
-                        : 'Yuk, Mulai Belajar!',
+                        ? _l10n.meetingNumber(meetingNumber)
+                        : _l10n.letsStartLearning,
                     style: const TextStyle(
                       color: AppColors.textPrimary,
                       fontWeight: FontWeight.bold,
@@ -842,13 +836,13 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 10),
             Text(
               hasActivity
-                  ? 'Progres belajar: $completedStages dari '
-                        '${LearningProgress.stagesPerMeeting} tahap selesai.'
+                  ? _l10n.meetingProgressDescription(
+                      completedStages,
+                      LearningProgress.stagesPerMeeting,
+                    )
                   : meetingNumber == 1
-                  ? 'Belum ada aktivitas belajar. Yuk, mulai '
-                        'perjalanan belajar pertamamu!'
-                  : 'Pertemuan sebelumnya sudah selesai. '
-                        'Sekarang lanjutkan ke Pertemuan $meetingNumber!',
+                  ? _l10n.noLearningActivity
+                  : _l10n.previousMeetingCompleted(meetingNumber),
               style: const TextStyle(
                 color: AppColors.textSecondary,
                 height: 1.5,
@@ -871,12 +865,12 @@ class _HomePageState extends State<HomePage> {
               ),
               if (meeting.preTestScore != null) ...[
                 const SizedBox(height: 14),
-                _buildActivityScore('Nilai Pre-test', meeting.preTestScore!),
+                _buildActivityScore(_l10n.preTestScore, meeting.preTestScore!),
               ],
               if (meeting.firstPostTestScore != null) ...[
                 const SizedBox(height: 8),
                 _buildActivityScore(
-                  'Nilai Post-test',
+                  _l10n.postTestScore,
                   meeting.firstPostTestScore!,
                 ),
               ],
@@ -888,7 +882,9 @@ class _HomePageState extends State<HomePage> {
                 onPressed: hasActivity
                     ? widget.onOpenResult
                     : _continueLearning,
-                child: Text(hasActivity ? 'Lihat Hasil' : 'Mulai Belajar'),
+                child: Text(
+                  hasActivity ? _l10n.viewResults : _l10n.startLearning,
+                ),
               ),
             ),
           ],

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/final_project_criteria.dart';
 import '../models/final_project_progress.dart';
 import '../services/final_project_storage.dart';
+import '../../../l10n/app_localizations.dart';
 
 class FinalProjectPage extends StatefulWidget {
   const FinalProjectPage({super.key});
@@ -23,14 +24,27 @@ class _FinalProjectPageState extends State<FinalProjectPage> {
   }
 
   Future<void> _loadProgress() async {
-    final progress = await FinalProjectStorage.load();
+    try {
+      final progress = await FinalProjectStorage.load();
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setState(() {
-      _progress = progress;
-      _isLoading = false;
-    });
+      setState(() {
+        _progress = progress;
+        _isLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+
+      setState(() {
+        _isLoading = false;
+      });
+
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.finalProjectLoadError)));
+    }
   }
 
   Future<void> _toggleCriteria(int index, bool checked) async {
@@ -46,9 +60,10 @@ class _FinalProjectPageState extends State<FinalProjectPage> {
     } catch (_) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal menyimpan checklist proyek.')),
-      );
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.finalProjectSaveError)));
     } finally {
       if (mounted) {
         setState(() => _isSaving = false);
@@ -58,46 +73,71 @@ class _FinalProjectPageState extends State<FinalProjectPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
+    final criteria = isEnglish ? finalProjectCriteriaEn : finalProjectCriteria;
+
+    final projectTitle = isEnglish
+        ? 'IoT-Based Room Temperature and Humidity Monitoring System'
+        : 'Sistem Monitoring Suhu dan Kelembapan Ruangan Berbasis IoT';
+
+    final projectDescription = isEnglish
+        ? 'Use the following checklist to track the completion of your final project.'
+        : 'Gunakan checklist berikut untuk memantau penyelesaian proyek akhir.';
+
+    final savingText = isEnglish
+        ? 'Saving progress...'
+        : 'Menyimpan progres...';
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Proyek Akhir')),
+      appBar: AppBar(title: Text(l10n.finalProjectTitle)),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                const Text(
-                  'Sistem Monitoring Suhu dan Kelembapan '
-                  'Ruangan Berbasis IoT',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                Text(
+                  projectTitle,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Gunakan checklist berikut untuk memantau '
-                  'penyelesaian proyek akhir.',
-                ),
+                Text(projectDescription),
                 const SizedBox(height: 24),
+
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Progres Proyek',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                    Text(
+                      l10n.finalProjectProgress,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     Text(
-                      '${_progress.completedCount}/'
-                      '${finalProjectCriteria.length}',
+                      l10n.finalProjectProgressCount(
+                        _progress.completedCount,
+                        FinalProjectProgress.totalCriteria,
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
+
                 LinearProgressIndicator(value: _progress.completionRate),
                 const SizedBox(height: 20),
-                const Text(
-                  'Kriteria Ceklis Proyek Akhir',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+
+                Text(
+                  l10n.finalProjectChecklist,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 8),
-                ...List.generate(finalProjectCriteria.length, (index) {
+
+                ...List.generate(FinalProjectProgress.totalCriteria, (index) {
                   return Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: CheckboxListTile(
@@ -108,14 +148,15 @@ class _FinalProjectPageState extends State<FinalProjectPage> {
                               _toggleCriteria(index, value ?? false);
                             },
                       controlAffinity: ListTileControlAffinity.leading,
-                      title: Text(finalProjectCriteria[index]),
+                      title: Text(criteria[index]),
                     ),
                   );
                 }),
+
                 if (_isSaving)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 8),
-                    child: Center(child: Text('Menyimpan progres...')),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Center(child: Text(savingText)),
                   ),
               ],
             ),

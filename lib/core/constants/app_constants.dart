@@ -3,7 +3,7 @@ class AppConstants {
 
   static const String appName = 'ConnectED IoT';
   static const String appTagline =
-      'Belajar Internet of Things dengan lebih interaktif';
+      'Interactive Internet of Things (IoT) learning';
 
   static const String splashRoute = '/';
   static const String homeRoute = '/home';

@@ -10,6 +10,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../database/recap_database.dart';
+import '../../l10n/app_localizations.dart';
 
 const Color _primaryBlue = Color(0xFF2878FF);
 const Color _background = Color(0xFFF5F8FD);
@@ -26,6 +27,8 @@ class TeacherRecapPage extends StatefulWidget {
 
 class _TeacherRecapPageState extends State<TeacherRecapPage>
     with WidgetsBindingObserver {
+  AppLocalizations get l10n => AppLocalizations.of(context)!;
+
   late final MobileScannerController _scannerController;
 
   List<RecapRecord> _records = [];
@@ -142,7 +145,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       if (!mounted) return;
 
       setState(() => _isLoading = false);
-      _message('Gagal memuat rekap: $e');
+      _message(l10n.recapLoadFailed(e.toString()));
     }
   }
 
@@ -152,23 +155,19 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
     await showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Izin Kamera Diperlukan'),
-        content: const Text(
-          'Aplikasi memerlukan izin kamera untuk memindai '
-          'QR Code siswa. Silakan aktifkan izin kamera '
-          'melalui pengaturan aplikasi.',
-        ),
+        title: Text(l10n.cameraPermissionTitle),
+        content: Text(l10n.cameraPermissionDescription),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Batal'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
               Navigator.pop(dialogContext);
               openAppSettings();
             },
-            child: const Text('Buka Pengaturan'),
+            child: Text(l10n.openSettings),
           ),
         ],
       ),
@@ -200,10 +199,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
         if (status.isPermanentlyDenied || status.isRestricted) {
           await _showCameraSettingsDialog();
         } else {
-          _message(
-            'Izin kamera belum diberikan. '
-            'Izinkan akses kamera untuk memindai QR Code.',
-          );
+          _message(l10n.cameraPermissionDenied);
         }
 
         return;
@@ -227,7 +223,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
           _cameraAvailable = false;
         });
 
-        _message('Kamera belum berhasil dijalankan.');
+        _message(l10n.cameraStartFailed);
       }
     } catch (e) {
       if (!mounted) return;
@@ -237,7 +233,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
         _cameraAvailable = false;
       });
 
-      _message('Kamera gagal dibuka: $e');
+      _message(l10n.cameraOpenFailed(e.toString()));
     } finally {
       _isStarting = false;
     }
@@ -255,7 +251,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       await _stopCameraSafely();
     } catch (e) {
       if (mounted) {
-        _message('Gagal menghentikan kamera: $e');
+        _message(l10n.cameraStopFailed(e.toString()));
       }
     }
   }
@@ -291,24 +287,21 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       if (!mounted) return;
 
       if (inserted == 0) {
-        _message(
-          'Data ${record.name} untuk '
-          '${record.meeting} sudah ada.',
-        );
+        _message(l10n.recapAlreadyExists(record.name, record.meeting));
       } else {
         await _loadRecords();
 
         if (!mounted) return;
 
-        _message('Data ${record.name} berhasil disimpan.');
+        _message(l10n.recapSaved(record.name));
       }
     } on FormatException catch (e) {
       if (mounted) {
-        _message('QR tidak valid: ${e.message}');
+        _message(l10n.invalidQr(e.message));
       }
     } catch (e) {
       if (mounted) {
-        _message('Gagal menyimpan data: $e');
+        _message(l10n.recapSaveFailed(e.toString()));
       }
     } finally {
       if (mounted) {
@@ -324,7 +317,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                 _cameraAvailable = false;
               });
 
-              _message('Gagal melanjutkan pemindaian: $e');
+              _message(l10n.scanResumeFailed(e.toString()));
             }
           }
         }
@@ -345,19 +338,19 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
     return escaped;
   }
 
-  List<String> get _headers => const [
-    'ID',
-    'Nama',
-    'NIS',
-    'Kelas',
-    'Sekolah',
-    'Pertemuan',
-    'Pre-test',
-    'Post-test',
-    'Post-test Terbaik',
-    'N-Gain',
-    'Kategori N-Gain',
-    'Waktu Scan',
+  List<String> get _headers => [
+    l10n.recapTableId,
+    l10n.recapTableName,
+    l10n.recapTableNis,
+    l10n.recapTableClass,
+    l10n.recapTableSchool,
+    l10n.recapTableMeeting,
+    l10n.recapTablePreTest,
+    l10n.recapTablePostTest,
+    l10n.recapTableBestPostTest,
+    l10n.recapTableNGain,
+    l10n.recapTableNGainCategory,
+    l10n.recapTableScannedAt,
   ];
 
   List<List<String>> _exportRows(List<RecapRecord> records) {
@@ -385,7 +378,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
     if (!mounted) return null;
 
     if (records.isEmpty) {
-      _message('Belum ada data rekap untuk diekspor.');
+      _message(l10n.emptyRecapExport);
       return null;
     }
 
@@ -416,14 +409,14 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
 
       await SharePlus.instance.share(
         ShareParams(
-          title: 'Ekspor Rekap Siswa CSV',
-          text: 'Rekap hasil belajar siswa',
+          title: l10n.recapCsvShareTitle,
+          text: l10n.recapShareDescription,
           files: [XFile(file.path, mimeType: 'text/csv')],
         ),
       );
     } catch (e) {
       if (mounted) {
-        _message('Ekspor CSV gagal: $e');
+        _message(l10n.csvExportFailed(e.toString()));
       }
     }
   }
@@ -446,7 +439,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       final bytes = excel.encode();
 
       if (bytes == null) {
-        throw Exception('Gagal membuat file Excel.');
+        throw Exception(l10n.excelCreationFailed);
       }
 
       final directory = await getTemporaryDirectory();
@@ -462,8 +455,8 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
 
       await SharePlus.instance.share(
         ShareParams(
-          title: 'Ekspor Rekap Siswa Excel',
-          text: 'Rekap hasil belajar siswa dalam format Excel',
+          title: l10n.recapExcelShareTitle,
+          text: l10n.recapExcelShareDescription,
           files: [
             XFile(
               file.path,
@@ -474,7 +467,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       );
     } catch (e) {
       if (mounted) {
-        _message('Ekspor Excel gagal: $e');
+        _message(l10n.excelExportFailed(e.toString()));
       }
     }
   }
@@ -483,20 +476,19 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Hapus rekap siswa?'),
+        title: Text(l10n.deleteStudentRecapTitle),
         content: Text(
-          'Apakah kamu yakin ingin menghapus data '
-          '${record.name} untuk pertemuan ${record.meeting}?',
+          l10n.deleteStudentRecapConfirmation(record.name, record.meeting),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Batal'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Hapus'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -506,21 +498,20 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
 
     try {
       if (record.id == null) {
-        if (mounted) {
-          _message('ID data tidak ditemukan.');
-        }
+        _message(l10n.recapIdNotFound);
         return;
       }
+
       await RecapDatabase.instance.deleteRecord(record.id!);
 
       await _loadRecords();
 
       if (mounted) {
-        _message('Data ${record.name} berhasil dihapus.');
+        _message(l10n.recapDeleted(record.name));
       }
     } catch (e) {
       if (mounted) {
-        _message('Gagal menghapus data: $e');
+        _message(l10n.recapDeleteFailed(e.toString()));
       }
     }
   }
@@ -535,9 +526,9 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
             children: [
-              const Text(
-                'REKAP HASIL SISWA',
-                style: TextStyle(
+              Text(
+                l10n.recapEyebrow,
+                style: const TextStyle(
                   fontSize: 10,
                   color: _primaryBlue,
                   fontWeight: FontWeight.w600,
@@ -545,9 +536,9 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                 ),
               ),
               const SizedBox(height: 7),
-              const Text(
-                'Rekap Hasil Belajar Siswa',
-                style: TextStyle(
+              Text(
+                l10n.recapTitle,
+                style: const TextStyle(
                   fontSize: 23,
                   height: 1.25,
                   fontWeight: FontWeight.w700,
@@ -556,10 +547,9 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                 ),
               ),
               const SizedBox(height: 7),
-              const Text(
-                'Pindai QR Code siswa untuk menyimpan '
-                'hasil belajar secara otomatis ke database lokal.',
-                style: TextStyle(
+              Text(
+                l10n.recapDescription,
+                style: const TextStyle(
                   fontSize: 12,
                   height: 1.6,
                   color: Color(0xFF617794),
@@ -580,7 +570,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                   child: TextButton.icon(
                     onPressed: _clearRecords,
                     icon: const Icon(Icons.delete_outline, size: 17),
-                    label: const Text('Hapus semua rekap'),
+                    label: Text(l10n.deleteAllRecaps),
                     style: TextButton.styleFrom(foregroundColor: Colors.red),
                   ),
                 ),
@@ -602,17 +592,17 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
-              Icon(
+              const Icon(
                 Icons.qr_code_scanner_rounded,
                 color: _primaryBlue,
                 size: 20,
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Text(
-                'Pemindai QR Code',
-                style: TextStyle(
+                l10n.scannerTitle,
+                style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: _textColor,
@@ -621,9 +611,6 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
             ],
           ),
           const SizedBox(height: 12),
-
-          // Scanner selalu terpasang agar controller
-          // tidak diinisialisasi ulang setiap tombol ditekan.
           SizedBox(
             height: 290,
             width: double.infinity,
@@ -634,7 +621,6 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                 children: [
                   MobileScanner(
                     controller: _scannerController,
-                    // autoStart: false,
                     onDetect: _onDetect,
                     errorBuilder: (context, error) {
                       return Container(
@@ -642,7 +628,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                         alignment: Alignment.center,
                         padding: const EdgeInsets.all(20),
                         child: Text(
-                          'Kamera tidak tersedia.\n'
+                          '${l10n.cameraUnavailable}\n'
                           '${error.errorCode.name}',
                           textAlign: TextAlign.center,
                           style: const TextStyle(color: Colors.white),
@@ -650,8 +636,6 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                       );
                     },
                   ),
-
-                  // Tampilan ketika kamera belum aktif.
                   if (!_isScanning)
                     Container(
                       color: const Color(0xFFEDF4FF),
@@ -668,8 +652,8 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                           const SizedBox(height: 10),
                           Text(
                             _cameraAvailable
-                                ? 'Kamera belum diaktifkan'
-                                : 'Kamera tidak tersedia',
+                                ? l10n.cameraNotActivated
+                                : l10n.cameraUnavailable,
                             style: const TextStyle(
                               color: _textColor,
                               fontSize: 12,
@@ -677,15 +661,16 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                             ),
                           ),
                           const SizedBox(height: 5),
-                          const Text(
-                            'Arahkan kamera ke QR Code hasil siswa.',
-                            style: TextStyle(color: _mutedColor, fontSize: 10),
+                          Text(
+                            l10n.cameraInstruction,
+                            style: const TextStyle(
+                              color: _mutedColor,
+                              fontSize: 10,
+                            ),
                           ),
                         ],
                       ),
                     ),
-
-                  // Bingkai target QR.
                   if (_isScanning)
                     IgnorePointer(
                       child: Center(
@@ -699,8 +684,6 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                         ),
                       ),
                     ),
-
-                  // Tombol flash.
                   if (_isScanning)
                     Positioned(
                       top: 10,
@@ -711,16 +694,14 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                             await _scannerController.toggleTorch();
                           } catch (e) {
                             if (mounted) {
-                              _message('Gagal mengaktifkan flash: $e');
+                              _message(l10n.flashToggleFailed(e.toString()));
                             }
                           }
                         },
                         icon: const Icon(Icons.flash_on_rounded),
-                        tooltip: 'Lampu flash',
+                        tooltip: l10n.flashTooltip,
                       ),
                     ),
-
-                  // Indikator proses penyimpanan.
                   if (_isProcessing)
                     Container(
                       color: Colors.black45,
@@ -732,9 +713,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
               ),
             ),
           ),
-
           const SizedBox(height: 12),
-
           SizedBox(
             width: double.infinity,
             height: 44,
@@ -751,7 +730,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                 size: 18,
               ),
               label: Text(
-                _isScanning ? 'Hentikan kamera' : 'Mulai Scan QR',
+                _isScanning ? l10n.stopCamera : l10n.scanQr,
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -769,13 +748,12 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
               ),
             ),
           ),
-
           if (_isScanning) ...[
             const SizedBox(height: 8),
-            const Text(
-              'Pastikan seluruh QR terlihat di dalam bingkai.',
+            Text(
+              l10n.cameraFrameInstruction,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 10, color: _mutedColor),
+              style: const TextStyle(fontSize: 10, color: _mutedColor),
             ),
           ],
         ],
@@ -811,13 +789,13 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Total rekap tersimpan',
-                  style: TextStyle(fontSize: 11, color: _mutedColor),
+                Text(
+                  l10n.totalSavedRecaps,
+                  style: const TextStyle(fontSize: 11, color: _mutedColor),
                 ),
                 const SizedBox(height: 3),
                 Text(
-                  _isLoading ? 'Memuat...' : '${_records.length} data',
+                  _isLoading ? l10n.loading : l10n.dataCount(_records.length),
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
@@ -828,7 +806,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
             ),
           ),
           IconButton(
-            tooltip: 'Muat ulang data',
+            tooltip: l10n.refreshData,
             onPressed: _loadRecords,
             icon: const Icon(Icons.refresh_rounded, color: _primaryBlue),
           ),
@@ -842,7 +820,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       children: [
         Expanded(
           child: _exportButton(
-            label: 'Ekspor CSV',
+            label: l10n.exportCsv,
             icon: Icons.description_outlined,
             onPressed: _exportCsv,
           ),
@@ -850,7 +828,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
         const SizedBox(width: 10),
         Expanded(
           child: _exportButton(
-            label: 'Ekspor Excel',
+            label: l10n.exportExcel,
             icon: Icons.table_chart_rounded,
             onPressed: _exportExcel,
           ),
@@ -903,10 +881,10 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
             padding: const EdgeInsets.fromLTRB(13, 15, 13, 12),
             child: Row(
               children: [
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Riwayat hasil siswa',
-                    style: TextStyle(
+                    l10n.studentResultsHistory,
+                    style: const TextStyle(
                       color: _textColor,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -914,21 +892,23 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                   ),
                 ),
                 Text(
-                  '${_records.length} data',
+                  l10n.dataCount(_records.length),
                   style: const TextStyle(color: _mutedColor, fontSize: 10),
                 ),
               ],
             ),
           ),
           const Divider(height: 1, color: _borderColor),
-
           if (_isLoading)
             const Padding(
               padding: EdgeInsets.all(30),
               child: Center(child: CircularProgressIndicator()),
             )
           else if (_records.isEmpty)
-            const _EmptyState()
+            _EmptyState(
+              title: l10n.noRecapData,
+              description: l10n.noRecapDataDescription,
+            )
           else
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -941,18 +921,18 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                 dataRowMaxHeight: 58,
                 horizontalMargin: 12,
                 columnSpacing: 22,
-                columns: const [
-                  DataColumn(label: Text('Nama')),
-                  DataColumn(label: Text('NIS')),
-                  DataColumn(label: Text('Kelas')),
-                  DataColumn(label: Text('Pertemuan')),
-                  DataColumn(label: Text('Pre-test')),
-                  DataColumn(label: Text('Post-test')),
-                  DataColumn(label: Text('Terbaik')),
-                  DataColumn(label: Text('N-Gain')),
-                  DataColumn(label: Text('Kategori')),
-                  DataColumn(label: Text('Sekolah')),
-                  DataColumn(label: Text('Aksi')),
+                columns: [
+                  DataColumn(label: Text(l10n.studentName)),
+                  DataColumn(label: Text(l10n.studentNumber)),
+                  DataColumn(label: Text(l10n.studentClass)),
+                  DataColumn(label: Text(l10n.meeting)),
+                  DataColumn(label: Text(l10n.preTest)),
+                  DataColumn(label: Text(l10n.postTest)),
+                  DataColumn(label: Text(l10n.recapTableBestPostTest)),
+                  DataColumn(label: Text(l10n.nGain)),
+                  DataColumn(label: Text(l10n.category)),
+                  DataColumn(label: Text(l10n.school)),
+                  DataColumn(label: Text(l10n.action)),
                 ],
                 rows: _records.map((record) {
                   return DataRow(
@@ -969,7 +949,7 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
                       DataCell(_cell(record.school)),
                       DataCell(
                         IconButton(
-                          tooltip: 'Hapus data',
+                          tooltip: l10n.deleteDataTooltip,
                           icon: const Icon(
                             Icons.delete_outline,
                             color: Colors.red,
@@ -996,24 +976,21 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Hapus semua rekap?'),
-        content: const Text(
-          'Semua data rekap di database lokal '
-          'akan dihapus permanen.',
-        ),
+        title: Text(l10n.deleteAllRecapsTitle),
+        content: Text(l10n.deleteAllRecapsConfirmation),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext, false);
             },
-            child: const Text('Batal'),
+            child: Text(l10n.cancel),
           ),
           FilledButton(
             onPressed: () {
               Navigator.pop(dialogContext, true);
             },
             style: FilledButton.styleFrom(backgroundColor: Colors.red),
-            child: const Text('Hapus semua'),
+            child: Text(l10n.deleteAll),
           ),
         ],
       ),
@@ -1026,45 +1003,51 @@ class _TeacherRecapPageState extends State<TeacherRecapPage>
       await _loadRecords();
 
       if (mounted) {
-        _message('Semua rekap berhasil dihapus.');
+        _message(l10n.allRecapsDeleted);
       }
     } catch (e) {
       if (mounted) {
-        _message('Gagal menghapus rekap: $e');
+        _message(l10n.allRecapsDeleteFailed(e.toString()));
       }
     }
   }
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState();
+  final String title;
+  final String description;
+
+  const _EmptyState({required this.title, required this.description});
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(18, 32, 18, 32),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 32, 18, 32),
       child: Column(
         children: [
-          Icon(
+          const Icon(
             Icons.qr_code_scanner_rounded,
             size: 38,
             color: Color(0xFF879BB8),
           ),
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
           Text(
-            'Belum ada data rekap',
-            style: TextStyle(
+            title,
+            style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: _textColor,
             ),
           ),
-          SizedBox(height: 6),
+          const SizedBox(height: 6),
           Text(
-            'Mulai scan QR Code siswa untuk menyimpan '
-            'hasil belajar ke database.',
+            description,
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 10, height: 1.5, color: _mutedColor),
+            style: const TextStyle(
+              fontSize: 10,
+              height: 1.5,
+              color: _mutedColor,
+            ),
           ),
         ],
       ),

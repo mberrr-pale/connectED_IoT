@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:connected_iot/models/learning_progress.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../materials/data/meeting_learning_objectives.dart';
 import '../../materials/presentation/pre_test_page.dart';
 import '../../materials/presentation/learning_content_page.dart';
@@ -40,8 +41,8 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
 
   List<Map<String, dynamic>> get _lastQuestions =>
       widget.progress.lastPostTestQuestions;
-  List<int?> get _lastAnswer =>
-      widget.progress.lastPostTestAnswers;
+
+  List<int?> get _lastAnswer => widget.progress.lastPostTestAnswers;
 
   @override
   void didChangeDependencies() {
@@ -61,14 +62,19 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final stages = LearningStage.values;
     final completed = widget.progress.completedStages.length;
+
+    final locale = Localizations.localeOf(context).languageCode;
+
     final objective =
-        meetingLearningObjectives[widget.meetingNumber] ??
-        'Tujuan pembelajaran untuk pertemuan ini belum tersedia.';
+        meetingLearningObjectives[widget.meetingNumber]?[locale] ??
+        meetingLearningObjectives[widget.meetingNumber]?['id'] ??
+        l10n.learningObjectivesUnavailable;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Pertemuan ${widget.meetingNumber}')),
+      appBar: AppBar(title: Text(l10n.meetingNumber(widget.meetingNumber))),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -93,9 +99,9 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Tujuan Pembelajaran',
-                  style: TextStyle(
+                Text(
+                  l10n.learningObjectives,
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,
@@ -115,7 +121,7 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            '$completed dari ${stages.length} langkah selesai',
+            l10n.completedStages(completed, stages.length),
             style: const TextStyle(color: AppColors.textSecondary),
           ),
           const SizedBox(height: 12),
@@ -125,12 +131,13 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
             borderRadius: BorderRadius.circular(8),
           ),
           const SizedBox(height: 24),
-          const Text(
-            'Langkah Pembelajaran',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          Text(
+            l10n.learningStages,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
-          for (int i = 0; i < stages.length; i++) _buildStageTile(stages[i], i),
+          for (int i = 0; i < stages.length; i++)
+            _buildStageTile(stages[i], i, l10n),
         ],
       ),
     );
@@ -145,34 +152,59 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
     return widget.progress.isStageCompleted(LearningStage.values[index - 1]);
   }
 
+  String _getStageLabel(LearningStage stage, AppLocalizations l10n) {
+    switch (stage) {
+      case LearningStage.preTest:
+        return l10n.stagePreTest;
+      case LearningStage.material:
+        return l10n.stageMaterial;
+      case LearningStage.video:
+        return l10n.stageVideo;
+      case LearningStage.postTest:
+        return l10n.stagePostTest;
+      case LearningStage.reflection:
+        return l10n.stageReflection;
+      case LearningStage.preview:
+        return l10n.stagePreview;
+    }
+  }
+
   String _getStageSubtitle(
     LearningStage stage,
     bool isCompleted,
     bool isStageAvailable,
+    AppLocalizations l10n,
   ) {
     if (stage == LearningStage.postTest) {
       if (widget.progress.passedPostTest) {
-        return 'Lulus • Nilai terbaik: '
-            '${widget.progress.bestPostTestScore}';
+        return l10n.postTestPassedSubtitle(
+          widget.progress.bestPostTestScore ?? 0,
+        );
       }
 
       if (widget.progress.requiresReview) {
-        return 'Ulangi Materi dan Video terlebih dahulu';
+        return l10n.postTestRequiresReview;
       }
 
       if (widget.progress.attemptsInCurrentRound > 0) {
-        return 'Percobaan ${widget.progress.attemptsInCurrentRound} '
-            'dari ${MeetingProgress.maxAttemptsPerRound} • '
-            'Nilai terbaik: ${widget.progress.bestPostTestScore}';
+        return l10n.postTestAttemptSubtitle(
+          widget.progress.attemptsInCurrentRound,
+          MeetingProgress.maxAttemptsPerRound,
+          widget.progress.bestPostTestScore ?? 0,
+        );
       }
     }
 
-    if (isCompleted) return 'Selesai';
-    if (isStageAvailable) return 'Siap dipelajari';
-    return 'Selesaikan langkah sebelumnya';
+    if (isCompleted) return l10n.stageCompleted;
+    if (isStageAvailable) return l10n.stageReady;
+    return l10n.completePreviousStage;
   }
 
-  Widget _buildStageTile(LearningStage stage, int index) {
+  Widget _buildStageTile(
+    LearningStage stage,
+    int index,
+    AppLocalizations l10n,
+  ) {
     final isCompleted = widget.progress.isStageCompleted(stage);
     final isStageAvailable = _isStageAvailable(stage);
 
@@ -192,8 +224,10 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
             color: isCompleted ? AppColors.primary : AppColors.textMuted,
           ),
         ),
-        title: Text(stage.label),
-        subtitle: Text(_getStageSubtitle(stage, isCompleted, isStageAvailable)),
+        title: Text(_getStageLabel(stage, l10n)),
+        subtitle: Text(
+          _getStageSubtitle(stage, isCompleted, isStageAvailable, l10n),
+        ),
         trailing: const Icon(Icons.chevron_right_rounded),
         enabled: isStageAvailable,
         onTap: isStageAvailable ? () => _openStage(stage) : null,
@@ -204,12 +238,12 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
   Future<void> _openStage(LearningStage stage) async {
     if (!mounted) return;
 
+    final l10n = AppLocalizations.of(context)!;
+
     if (!_isStageAvailable(stage)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Selesaikan langkah sebelumnya terlebih dahulu.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.completePreviousStageFirst)));
       return;
     }
 
@@ -276,9 +310,7 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
     }
 
     if (stage == LearningStage.reflection) {
-      await _openReflection(
-        questions: _lastQuestions, 
-        answers: _lastAnswer);
+      await _openReflection(questions: _lastQuestions, answers: _lastAnswer);
       return;
     }
 
@@ -303,10 +335,7 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
         });
         widget.onProgressChanged();
 
-        // Pindah ke tab Simulasi.
         widget.onOpenSimulation();
-
-        // Tutup halaman detail pertemuan.
         Navigator.pop(context);
       }
       return;
@@ -315,6 +344,7 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
 
   Future<void> _openPostTest() async {
     final navigator = Navigator.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     while (mounted && widget.progress.canRetryPostTest) {
       final attemptNumber = widget.progress.attemptsInCurrentRound + 1;
@@ -349,31 +379,28 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
         barrierDismissible: false,
         builder: (dialogContext) {
           return AlertDialog(
-            title: Text(passed ? 'Post-test Lulus!' : 'Hasil Post-test'),
+            title: Text(
+              passed ? l10n.postTestPassedTitle : l10n.postTestResultTitle,
+            ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Nilai kamu: $score'),
+                Text(l10n.yourScore(score)),
                 const SizedBox(height: 8),
                 Text(
                   passed
-                      ? 'Selamat! Kamu memenuhi nilai minimum '
-                            '${MeetingProgress.passingScore} dan dapat '
-                            'melanjutkan ke Refleksi.'
+                      ? l10n.postTestPassedMessage(MeetingProgress.passingScore)
                       : requiresReview
-                      ? 'Kamu belum mencapai nilai minimum '
-                            '${MeetingProgress.passingScore}. '
-                            'Silakan pelajari kembali Materi dan tonton '
-                            'Video sebelum mencoba Post-test lagi.'
-                      : 'Nilai minimum kelulusan adalah '
-                            '${MeetingProgress.passingScore}. '
-                            'Kamu masih memiliki satu kesempatan lagi.',
+                      ? l10n.postTestReviewMessage(MeetingProgress.passingScore)
+                      : l10n.postTestRetryMessage(MeetingProgress.passingScore),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Percobaan: $attemptNumber dari '
-                  '${MeetingProgress.maxAttemptsPerRound}',
+                  l10n.postTestAttemptNumber(
+                    attemptNumber,
+                    MeetingProgress.maxAttemptsPerRound,
+                  ),
                   style: const TextStyle(color: Colors.grey),
                 ),
               ],
@@ -382,17 +409,19 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
               if (canRetry)
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: const Text('Nanti'),
+                  child: Text(l10n.laterButton),
                 ),
               if (canRetry)
                 FilledButton(
                   onPressed: () => Navigator.pop(dialogContext, true),
-                  child: const Text('Ulangi Post-test'),
+                  child: Text(l10n.retryPostTest),
                 ),
               if (!canRetry)
                 FilledButton(
                   onPressed: () => Navigator.pop(dialogContext, false),
-                  child: Text(passed ? 'Lanjut' : 'Mengerti'),
+                  child: Text(
+                    passed ? l10n.continueButton : l10n.understoodButton,
+                  ),
                 ),
             ],
           );

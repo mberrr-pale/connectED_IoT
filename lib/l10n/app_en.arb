@@ -1,0 +1,853 @@
+{
+  "appTitle": "ConnectED IoT",
+  "languageSettings": "Language Settings",
+  "indonesian": "Indonesian",
+  "english": "English",
+  "language": "Language",
+  "selectLanguage": "Choose app language",
+  "currentLanguage": "Current language",
+
+  "home": "Home",
+  "materials": "Materials",
+  "simulation": "Simulation",
+  "results": "Results",
+  "profile": "Profile",
+  "navHome": "Home",
+  "navMaterials": "Materials",
+  "navSimulation": "Simulation",
+  "navResults": "Results",
+  "navProfile": "Profile",
+  "navRecap": "Recap",
+
+  "onboardingTitle1": "Discover the World of IoT",
+  "onboardingDescription1": "Learn how devices can connect and exchange information.",
+  "onboardingTitle2": "Learn by Exploring",
+  "onboardingDescription2": "Understand sensors, components, and how IoT works through interactive materials and simulations.",
+  "onboardingTitle3": "Follow Your Learning Journey",
+  "onboardingDescription3": "Track your progress in each meeting and continue learning through the available stages.",
+  "onboardingSkip": "Skip",
+  "onboardingStart": "Get Started",
+  "onboardingContinue": "Continue",
+
+  "student": "Student",
+  "teacher": "Teacher",
+  "studentAccountInfo": "Student account information",
+  "teacherAccountInfo": "Teacher account information",
+  "fullName": "Full Name",
+  "studentNumber": "Student ID",
+  "teacherNumber": "Teacher ID",
+  "studentClass": "Class",
+  "schoolName": "School Name",
+  "userRole": "USER ROLE",
+  "accountRoleDescription": "Account role in the application",
+  "studentAccessDescription": "Access learning materials and activities",
+  "teacherAccessDescription": "Access learning materials and grade recap",
+  "accountManagement": "ACCOUNT MANAGEMENT",
+  "manageAccountDescription": "Manage account data on this device",
+  "deleteAccount": "Delete Account",
+  "deleteAccountConfirmation": "Delete Account?",
+  "cancel": "Cancel",
+  "accountNotFound": "Profile data not found.",
+  "deleteAccountFailed": "Failed to delete account. Please try again.",
+
+  "studentProfile": "STUDENT PROFILE",
+  "studentIdentity": "STUDENT IDENTITY",
+  "registeredIdentityInfo": "Registered identity information",
+  "deleteStudentDescription": "Delete identity and learning progress",
+  "deleteStudentWarning": "Your identity and all learning progress will be deleted from this device. You will need to register again to use the application.\n\nThis action cannot be undone.",
+
+  "teacherProfile": "TEACHER PROFILE",
+  "teacherIdentity": "TEACHER IDENTITY",
+  "deleteTeacherDescription": "Delete identity and grade recap",
+  "deleteTeacherWarning": "Your identity and all grade recaps will be deleted from this device. You will need to register again to use the application.\n\nThis action cannot be undone.",
+
+  "homeSubtitle": "Learning activity overview",
+  "welcomeGreeting": "Welcome, {name}! 👋",
+  "@welcomeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "studentIdentityUnavailable": "Student identity is not available.",
+  "welcomeMessage": "Keep learning IoT today. Keep growing and trying new things!",
+  "learningProgress": "Learning Progress",
+  "keepLearning": "Keep your learning journey going!",
+  "completedLabel": "completed",
+  "learningStagesProgress": "Learning stages",
+  "startLearning": "Start Learning",
+  "continueLearning": "Continue Learning",
+  "viewLearningResults": "View Learning Results",
+  "allLearningCompleted": "All learning completed!",
+  "allMeetingsCompletedMessage": "Great! You have completed all meetings.",
+  "nextStageLabel": "Next stage: {stage}",
+  "@nextStageLabel": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "learningProgressNeedsReview": "Learning progress needs to be checked",
+  "checkLearningProgress": "Please check your learning progress before continuing.",
+  "checkProgressToContinue": "Review your learning progress before continuing.",
+  "learningJourneyMap": "Learning Journey Map",
+  "fourMeetingsDescription": "Four meetings to master the Internet of Things.",
+  "meetingLabel": "Meeting {number}",
+  "@meetingLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "meetingCompleted": "Completed",
+  "meetingLocked": "Locked",
+  "meetingInProgress": "In Progress",
+  "meetingAvailable": "Available",
+  "stagesCompletedShort": "{completed} of {total} stages completed",
+  "@stagesCompletedShort": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "passPreviousPostTest": "Pass the previous meeting's post-test",
+  "recentLearningActivity": "Recent Learning Activity",
+  "viewLearningProgress": "View your learning progress.",
+  "allMeetingsCompletedTitle": "All Meetings Completed! 🎉",
+  "viewAllResults": "View All Results",
+  "meetingProgressDescription": "Learning progress: {completed} of {total} stages completed.",
+  "@meetingProgressDescription": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "letsStartLearning": "Let's Start Learning!",
+  "noLearningActivity": "No learning activity yet. Start your first learning journey!",
+  "previousMeetingCompleted": "The previous meeting is complete. Continue to Meeting {number}!",
+  "@previousMeetingCompleted": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "preTestScore": "Pre-test Score",
+  "postTestScore": "Post-test Score",
+  "viewResults": "View Results",
+  "learningProgressCheckTitle": "Check Learning Progress",
+
+  "stagePreTest": "Pre-test",
+  "stageMaterial": "Materials",
+  "stageVideo": "Video",
+  "stagePostTest": "Post-test",
+  "stageReflection": "Reflection",
+  "stagePreview": "Preview",
+  "learningObjectives": "Learning Objectives",
+  "learningObjectivesUnavailable": "Learning objectives for this meeting are not available yet.",
+  "stagesCompletedCount": "{completed} of {total} stages completed",
+  "@stagesCompletedCount": {
+    "placeholders": {
+      "completed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "learningStages": "Learning Stages",
+  "stagePassedBestScore": "Passed • Best score: {score}",
+  "@stagePassedBestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewMaterialAndVideo": "Review the Materials and Video first",
+  "attemptCount": "Attempt {attempt} of {total}",
+  "@attemptCount": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "bestScore": "Best score: {score}",
+  "@bestScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "completed": "Completed",
+  "readyToLearn": "Ready to learn",
+  "completePreviousStage": "Complete the previous stage",
+  "completePreviousStageFirst": "Please complete the previous stage first.",
+  "completePreviousPostTest": "Pass the previous meeting's post-test to unlock this meeting.",
+  "completeMeetingOneForSimulation": "Complete Meeting 1 to unlock Simulation.",
+  "meetingNumber": "Meeting {number}",
+  "@meetingNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+
+  "postTestPassedTitle": "Post-test Passed!",
+  "postTestResultTitle": "Post-test Results",
+  "yourScore": "Your score: {score}",
+  "@yourScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "congratulationsPassedPostTest": "Congratulations! You met the minimum passing score of {score} and can continue to Reflection.",
+  "@congratulationsPassedPostTest": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "postTestFailedReviewRequired": "You did not reach the minimum passing score of {score}. Please review the Materials and watch the Video before trying the Post-test again.",
+  "@postTestFailedReviewRequired": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "postTestFailedRetryAvailable": "The minimum passing score is {score}. You have one attempt remaining.",
+  "@postTestFailedRetryAvailable": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "attemptNumber": "Attempt: {attempt} of {total}",
+  "@attemptNumber": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "later": "Later",
+  "retryPostTest": "Retry Post-test",
+  "continueButton": "Continue",
+  "understood": "Got it",
+
+  "teacherHomeSubtitle": "Learning activity overview",
+  "teacherIdentityUnavailable": "Teacher identity is not available.",
+  "teacherWelcomeGreeting": "Welcome, {name}! 👋",
+  "@teacherWelcomeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "teacherWelcomeMessage": "Support students' IoT learning through structured materials and consistent learning results.",
+  "learningCatalog": "LEARNING CATALOG",
+  "viewStudentMaterials": "View student materials",
+  "teacherMaterialsDescription": "Review the objectives, videos, and simulations across four meetings.",
+  "learningResults": "LEARNING RESULTS",
+  "openStudentRecap": "Open student recap",
+  "teacherRecapDescription": "Scan QR codes shared by students and organize their results in a recap table.",
+
+  "teacherMaterialsSubtitle": "Explore IoT learning materials",
+  "teacherReference": "TEACHER REFERENCE",
+  "materialCatalog": "Learning Materials Catalog",
+  "teacherMaterialsIntro": "Review the learning content students will access in each meeting.",
+  "meetingTopic": "Introduction to the Internet of Things",
+  "meetingDescription": "IoT concepts, how it works, and its applications.",
+  "meetingTopic1": "Introduction to the Internet of Things",
+  "meetingDescription1": "IoT concepts, how it works, and its applications.",
+  "meetingTopic2": "Microcontrollers & Sensors",
+  "meetingDescription2": "ESP32, actuators, and environmental data.",
+  "meetingTopic3": "IoT Protocols & Cloud",
+  "meetingDescription3": "MQTT, communication, and cloud services.",
+  "meetingTopic4": "IoT Integration and Projects",
+  "meetingDescription4": "Integrating components into an IoT system.",
+
+  "simulationCaseStudy": "Simulation Case Studies",
+  "simulationCaseDescription": "Explore scenarios and analyze IoT applications.",
+  "selectSimulationCase": "Select a Case Study",
+
+  "recapEyebrow": "STUDENT RESULTS RECAP",
+  "recapTitle": "Student Learning Results",
+  "recapDescription": "Scan student QR codes to automatically save learning results to the local database.",
+  "scannerTitle": "QR Code Scanner",
+  "cameraNotActivated": "Camera is not activated",
+  "cameraUnavailable": "Camera unavailable",
+  "cameraInstruction": "Point the camera at the student's results QR code.",
+  "scanQr": "Start QR Scan",
+  "stopCamera": "Stop Camera",
+  "cameraFrameInstruction": "Make sure the entire QR code is visible inside the frame.",
+  "cameraPermissionTitle": "Camera Permission Required",
+  "cameraPermissionDescription": "The app needs camera permission to scan student QR codes. Please enable camera access through the app settings.",
+  "openSettings": "Open Settings",
+  "flashTooltip": "Flashlight",
+  "totalSavedRecaps": "Total saved records",
+  "loading": "Loading...",
+  "dataCount": "{count} records",
+  "@dataCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exportCsv": "Export CSV",
+  "exportExcel": "Export Excel",
+  "studentResultsHistory": "Student results history",
+  "deleteAllRecaps": "Delete all records",
+  "deleteStudentRecapTitle": "Delete student record?",
+  "deleteStudentRecapConfirmation": "Are you sure you want to delete {name}'s data for meeting {meeting}?",
+  "@deleteStudentRecapConfirmation": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meeting": {
+        "type": "String"
+      }
+    }
+  },
+  "delete": "Delete",
+  "deleteAll": "Delete all",
+  "noRecapData": "No recap data yet",
+  "noRecapDataDescription": "Start scanning student QR codes to save learning results to the database.",
+  "studentName": "Name",
+  "school": "School",
+  "meeting": "Meeting",
+  "preTest": "Pre-test",
+  "postTest": "Post-test",
+  "nGain": "N-Gain",
+  "category": "Category",
+  "action": "Action",
+  "deleteDataTooltip": "Delete data",
+  "recapCsvShareTitle": "Export Student Recap CSV",
+  "recapExcelShareTitle": "Export Student Recap Excel",
+  "recapShareDescription": "Student learning results",
+  "recapExcelShareDescription": "Student learning results in Excel format",
+  "emptyRecapExport": "There is no recap data to export yet.",
+  "recapLoadFailed": "Failed to load recap: {error}",
+  "@recapLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraPermissionDenied": "Camera permission has not been granted. Allow camera access to scan QR codes.",
+  "cameraStartFailed": "The camera could not be started.",
+  "cameraOpenFailed": "Failed to open camera: {error}",
+  "@cameraOpenFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraStopFailed": "Failed to stop camera: {error}",
+  "@cameraStopFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidQr": "Invalid QR code: {error}",
+  "@invalidQr": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSaveFailed": "Failed to save data: {error}",
+  "@recapSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "scanResumeFailed": "Failed to resume scanning: {error}",
+  "@scanResumeFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recapAlreadyExists": "Data for {name} in {meeting} already exists.",
+  "@recapAlreadyExists": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "meeting": {
+        "type": "String"
+      }
+    }
+  },
+  "recapSaved": "Data for {name} was saved successfully.",
+  "@recapSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recapDeleted": "Data for {name} was deleted successfully.",
+  "@recapDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recapDeleteFailed": "Failed to delete data: {error}",
+  "@recapDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "recapIdNotFound": "Record ID was not found.",
+  "allRecapsDeleted": "All recap records were deleted successfully.",
+  "allRecapsDeleteFailed": "Failed to delete recap records: {error}",
+  "@allRecapsDeleteFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "csvExportFailed": "CSV export failed: {error}",
+  "@csvExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "excelExportFailed": "Excel export failed: {error}",
+  "@excelExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "excelCreationFailed": "Failed to create the Excel file.",
+  "deleteAllRecapsTitle": "Delete all recap records?",
+  "deleteAllRecapsConfirmation": "All recap data in the local database will be permanently deleted.",
+  "recapTableId": "ID",
+  "recapTableName": "Name",
+  "recapTableNis": "Student ID",
+  "recapTableClass": "Class",
+  "recapTableSchool": "School",
+  "recapTableMeeting": "Meeting",
+  "recapTablePreTest": "Pre-test",
+  "recapTablePostTest": "Post-test",
+  "recapTableBestPostTest": "Best Post-test",
+  "recapTableNGain": "N-Gain",
+  "recapTableNGainCategory": "N-Gain Category",
+  "recapTableScannedAt": "Scan Time",
+  "flashToggleFailed": "Failed to activate flashlight: {error}",
+  "@flashToggleFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "refreshData": "Refresh data",
+  "roleSelectionTitle": "Select Role",
+"roleSelectionSubtitle": "Continue as Teacher or Student",
+"welcomeTitle": "Welcome!",
+"roleSelectionDescription": "Choose your role to continue to ConnectED IoT.",
+"studentRole": "Student",
+"studentRoleDescription": "Learn materials, take tests, and track your learning progress.",
+"teacherRole": "Teacher",
+"teacherRoleDescription": "Access learning materials and student performance recaps.",
+"studentIdentityTitle": "Student Identity",
+"teacherIdentityTitle": "Teacher Identity",
+"getToKnowYou": "Let's get to know you!",
+"completeYourProfile": "Complete your profile",
+"studentIdentityDescription": "Fill in your identity to save your learning progress on this device.",
+"teacherIdentityDescription": "Fill in your identity to save your progress on this device.",
+"fullName": "Full Name",
+"enterFullName": "Enter your full name",
+"nis": "Student ID",
+"enterNis": "Enter your student ID",
+"classLabel": "Class",
+"classExample": "Example: XI RPL 1",
+"schoolName": "School Name",
+"enterSchoolName": "Enter your school name",
+"nipIdentity": "Teacher ID",
+"enterNip": "Enter your teacher ID",
+"fieldRequired": "{field} is required",
+"@fieldRequired": {
+  "placeholders": {
+    "field": {
+      "type": "String"
+    }
+  }
+},
+"profileSaveContinue": "Save and Continue",
+"profileSaveFailed": "Failed to save profile. Please try again.",
+"resultsTitle": "Results",
+"resultsSubtitle": "Learning summary and achievements",
+"scoreComparison": "Score Comparison",
+"scoreComparisonDescription": "Comparison of the first Pre-test and Post-test scores in each meeting.",
+"progressLabel": "Progress",
+"learningProgress": "Learning Progress",
+"completedStages": "{completed} of {total} stages completed",
+"@completedStages": {
+  "placeholders": {
+    "completed": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"meetingNumber": "Meeting {number}",
+"@meetingNumber": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"shareResult": "Share Results",
+"preTest": "Pre-test",
+"firstPostTest": "First Post-test",
+"bestPostTest": "Best Post-test",
+"notAvailable": "Not available",
+"passStatus": "Passing Status",
+"passed": "Passed",
+"notPassed": "Not passed",
+"nGainUnavailableIncomplete": "N-Gain is unavailable because the test scores are incomplete.",
+"invalidTestScore": "Invalid test score.",
+"maximumScoreAchieved": "You achieved the maximum score in this meeting.",
+"scoreDecreased": "Your score decreased compared to the Pre-test.",
+"preTestMaximum": "Your Pre-test has already reached the maximum score.",
+"scoreNotImproved": "Your score has not improved.",
+"nGainUnavailable": "N-Gain is unavailable.",
+"nGainHigh": "Improvement category: High",
+"nGainMedium": "Improvement category: Moderate",
+"nGainLow": "Improvement category: Low",
+"completeStagesBeforeSharing": "Complete all learning stages before sharing your results.",
+"studentProfileUnavailable": "Student profile data is unavailable. Please complete your profile.",
+"meetingQrTitle": "Meeting {number} QR Code",
+"@meetingQrTitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"showQrToTeacher": "Show this QR Code to your teacher",
+"closeButton": "Close",
+"postTestPassedSubtitle": "Passed • Best score: {score}",
+"@postTestPassedSubtitle": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestRequiresReview": "Review the Materials and Video first",
+"postTestAttemptSubtitle": "Attempt {attempt} of {total} • Best score: {score}",
+"@postTestAttemptSubtitle": {
+  "placeholders": {
+    "attempt": {"type": "int"},
+    "total": {"type": "int"},
+    "score": {"type": "int"}
+  }
+},
+"stageCompleted": "Completed",
+"stageReady": "Ready to learn",
+"completePreviousStage": "Complete the previous stage",
+"completePreviousStageFirst": "Please complete the previous stage first.",
+"postTestPassedTitle": "Post-test Passed!",
+"postTestResultTitle": "Post-test Result",
+"yourScore": "Your score: {score}",
+"@yourScore": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestPassedMessage": "Congratulations! You have met the minimum score of {score} and can continue to Reflection.",
+"@postTestPassedMessage": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestReviewMessage": "You have not reached the minimum score of {score}. Please review the Materials and watch the Video before trying the Post-test again.",
+"@postTestReviewMessage": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestRetryMessage": "The minimum passing score is {score}. You still have one attempt remaining.",
+"@postTestRetryMessage": {
+  "placeholders": {
+    "score": {"type": "int"}
+  }
+},
+"postTestAttemptNumber": "Attempt: {attempt} of {total}",
+"@postTestAttemptNumber": {
+  "placeholders": {
+    "attempt": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"laterButton": "Later",
+"retryPostTest": "Retry Post-test",
+"understoodButton": "Understood",
+
+"meetingTitle1": "Introduction to IoT",
+"meetingTitle2": "Components and Sensors",
+"meetingTitle3": "Connectivity and Communication",
+"meetingTitle4": "IoT Final Project",
+"simulationTitle": "Simulation",
+"simulationSubtitle": "IoT Practice and Exploration",
+"simulationLockedTitle": "Simulation Locked",
+"simulationLockedDescription": "Complete all 6 learning stages in Meeting 1 to unlock the IoT simulation catalog.",
+"stagesCompleted": "{completed} of {total} stages completed",
+"@stagesCompleted": {
+  "placeholders": {
+    "completed": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"stagesToComplete": "Stages to complete:",
+"simulationPracticeLabel": "IoT PRACTICE",
+"simulationCatalogTitle": "Case Study Catalog",
+"simulationCatalogDescription": "Choose an available case study from any meeting, read the instructions, and then practice in Wokwi.",
+"simulationEmpty": "No case studies are available yet.",
+"meetingLabel": "MEETING {number} · {title}",
+"@meetingLabel": {
+  "placeholders": {
+    "number": {"type": "int"},
+    "title": {"type": "String"}
+  }
+},
+"simulationPracticePlatform": "ESP32 Practice · Wokwi",
+"openCaseButton": "Open Case Study",
+"caseDetailTitle": "Case Study • Meeting {number}",
+"@caseDetailTitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"caseAndTarget": "Case Study and Objectives",
+"caseSituation": "Situation",
+"yourTask": "Your Tasks",
+"targetResult": "Expected Result",
+"solutionGuide": "Solution Guide",
+"guideUnavailable": "Instructions are not available yet.",
+"codeReference": "Code Reference",
+"codeReferenceDescription": "Try writing the program yourself first, then use the following code as a reference.",
+"wokwiPractice": "Practice in Wokwi",
+"wokwiDescription": "Open the ESP32 project in Wokwi, follow the instructions, and run the simulation to test the result.",
+"openWokwiButton": "Open Wokwi ESP32",
+"simulationTargetReminder": "Make sure the simulation result matches the case study objectives.",
+"invalidWokwiLink": "The Wokwi link is invalid.",
+"wokwiUnavailable": "Wokwi could not be opened.",
+"wokwiOpenError": "An error occurred while opening Wokwi.",
+
+"materialsTitle": "Materials",
+"materialsSubtitle": "Explore IoT learning materials",
+"learningCatalogLabel": "LEARNING CATALOG",
+"iotMaterialsTitle": "IoT Materials",
+"materialsDescription": "Study the four meetings in sequence. The next meeting unlocks after you pass the post-test.",
+"meetingCount": "4 meetings",
+"learningStepCount": "24 learning steps",
+"meetingCompleted": "COMPLETED",
+"meetingLocked": "LOCKED",
+"meetingInProgress": "IN PROGRESS",
+"meetingUnlocked": "UNLOCKED",
+"learningStepsProgress": "{completed}/{total} steps",
+"@learningStepsProgress": {
+  "placeholders": {
+    "completed": {"type": "int"},
+    "total": {"type": "int"}
+  }
+},
+"previousPostTestRequired": "Pass the previous meeting's post-test to unlock these materials.",
+"materialsMeeting1Title": "Introduction to the Internet of Things",
+"materialsMeeting1Description": "IoT concepts, how it works, and its applications.",
+"materialsMeeting2Title": "Microcontrollers & Sensors",
+"materialsMeeting2Description": "ESP32, actuators, and environmental data.",
+"materialsMeeting3Title": "IoT Protocols & Cloud",
+"materialsMeeting3Description": "MQTT, communication, and cloud services.",
+"materialsMeeting4Title": "IoT Integration and Project",
+"materialsMeeting4Description": "Integrating components into an IoT system.",
+
+"learningVideoMeetingTitle": "Meeting {number} Video",
+"@learningVideoMeetingTitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"learningVideoSubtitle": "Meeting {number} Learning Video",
+"@learningVideoSubtitle": {
+  "placeholders": {
+    "number": {"type": "int"}
+  }
+},
+"learningVideoUnavailable": "Video is not available yet",
+"learningVideoFinished": "Video playback completed.",
+"learningVideoWatchReminder": "Watch the video until the end to unlock the next stage.",
+"continueToPostTest": "Continue to Post-test",
+
+"postTestTitle": "Post-test",
+"postTestMeetingTitle": "Meeting {number} Post-test",
+"@postTestMeetingTitle": {
+  "placeholders": {
+    "number": {
+      "type": "int"
+    }
+  }
+},
+"postTestUnavailable": "Post-test questions are not available yet.",
+"selectAnswerFirst": "Please select an answer first.",
+"questionProgress": "Question {current} of {total}",
+"@questionProgress": {
+  "placeholders": {
+    "current": {
+      "type": "int"
+    },
+    "total": {
+      "type": "int"
+    }
+  }
+},
+"finishButton": "Finish",
+"nextQuestionButton": "Next Question",
+
+"preTestTitle": "Pre-test",
+"preTestMeetingTitle": "Pre-test - Meeting {number}",
+"@preTestMeetingTitle": {
+  "placeholders": {
+    "number": {
+      "type": "int"
+    }
+  }
+},
+"preTestUnavailable": "Pre-test questions are not available yet.",
+"preTestProgress": "Pre-test",
+"preTestFinishButton": "Finish  →",
+"preTestNextButton": "Next question  →",
+"previewPageTitle": "Learning Preview",
+"previewUnavailable": "Learning preview is not available yet.",
+"previewNextMaterial": "Next Learning Material",
+"previewCaseStudy": "Case Study",
+"previewLearningObjectives": "Learning Objectives",
+"previewExpectedResult": "Expected Results",
+"previewReadyToPractice": "Ready to practice?",
+"previewOpenSimulation": "Open Meeting {number} Simulation",
+"@previewOpenSimulation": {
+  "placeholders": {
+    "number": {
+      "type": "int"
+    }
+  }
+},
+"finalProjectTitle": "Final Project",
+"finalProjectDescription": "Project Description",
+"finalProjectDescriptionBody": "Create a temperature and humidity monitoring system simulation using an ESP32 and DHT22 sensor in Wokwi. Send the data to ThingSpeak, then review the results through the dashboard and charts.",
+"finalProjectInstructions": "Instructions",
+"finalProjectInstructionsBody": "Check each criterion after verifying that it has been fulfilled. This checklist is a self-assessment, not an automatic evaluation.",
+"finalProjectChecklist": "Final Project Checklist",
+"finalProjectProgress": "Project Progress",
+"finalProjectProgressCount": "{completed} of {total}",
+"@finalProjectProgressCount": {
+  "placeholders": {
+    "completed": {
+      "type": "int"
+    },
+    "total": {
+      "type": "int"
+    }
+  }
+},
+"finalProjectLoadError": "Failed to load the final project checklist.",
+"finalProjectSaveError": "Failed to save the checklist. Please try again.",
+"finalProjectReadyToTest": "Ready to test your project?",
+"finalProjectSimulationDescription": "Open the Meeting 4 simulation to work on your final project and test the monitoring system.",
+
+
+  "reflectionTitle": "Learning Reflection",
+  "postTestDiscussion": "Post-test Discussion",
+  "reflectionInstruction": "Review the answers and explanations below to strengthen your understanding.",
+  "yourAnswerResult": "Your Results",
+  "correctAnswerCount": "{correct} of {total} questions correct",
+  "@correctAnswerCount": {
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "unanswered": "Your answer: Not answered",
+  "yourAnswer": "Your answer: {answer}",
+  "correct": "Correct",
+  "incorrect": "Incorrect",
+  "answerExplanation": "Answer Explanation",
+  "explanationUnavailable": "The explanation for this question is not available yet.",
+  "reflectionSummary": "Learning Summary",
+  "understoodButton": "I Understand",
+  "materialMeetingTitle": "Meeting {number} Materials",
+  "@materialMeetingTitle": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "materialStepProgress": "Step {current} of {total}",
+  "@materialStepProgress": {
+    "placeholders": {
+      "current": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "exitButton": "Exit",
+  "previousButton": "Previous",
+  "nextButton": "Next",
+  "completeMaterialButton": "Complete Materials",
+  "checkAnswerButton": "Check Answer",
+  "answerCorrect": "Correct answer.",
+  "answerNotQuite": "Not quite right.",
+  "reviewExplanationReminder": "Review the explanation before continuing.",
+  "materialUnavailableTitle": "Materials not available yet",
+  "materialUnavailableDescription": "Meeting {number} materials are being prepared. Meeting 1 materials are already available on this page.",
+  "@materialUnavailableDescription": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "imageUnavailable": "Image not found. Check the assets folder and pubspec.yaml.",
+  "reflectionUnavailable": "The summary for this meeting is not available yet."
+}

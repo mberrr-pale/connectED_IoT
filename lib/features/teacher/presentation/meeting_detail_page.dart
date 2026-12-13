@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:connected_iot/models/learning_progress.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../materials/data/meeting_learning_objectives.dart';
 import 'pre_test_page.dart';
 import 'learning_content_page.dart';
@@ -55,11 +56,15 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final stages = LearningStage.values;
 
+    final locale = Localizations.localeOf(context).languageCode;
+
     final objective =
-        meetingLearningObjectives[widget.meetingNumber] ??
-        'Tujuan pembelajaran untuk pertemuan ini belum tersedia.';
+        meetingLearningObjectives[widget.meetingNumber]?[locale] ??
+        meetingLearningObjectives[widget.meetingNumber]?['id'] ??
+        l10n.learningObjectivesUnavailable;
 
     return Scaffold(
       appBar: AppBar(
@@ -67,7 +72,7 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
           icon: const Icon(Icons.arrow_back),
           onPressed: widget.onBack,
         ),
-        title: Text('Pertemuan ${widget.meetingNumber}'),
+        title: Text(l10n.meetingNumber(widget.meetingNumber)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -95,9 +100,9 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Tujuan Pembelajaran',
-                  style: TextStyle(
+                Text(
+                  l10n.learningObjectives,
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimary,
@@ -118,20 +123,20 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
 
           const SizedBox(height: 24),
 
-          const Text(
-            'Langkah Pembelajaran',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          Text(
+            l10n.learningStages,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
 
           const SizedBox(height: 12),
 
-          for (int i = 0; i < stages.length; i++) _buildStageTile(stages[i]),
+          for (final stage in stages) _buildStageTile(stage, l10n),
         ],
       ),
     );
   }
 
-  Widget _buildStageTile(LearningStage stage) {
+  Widget _buildStageTile(LearningStage stage, AppLocalizations l10n) {
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
@@ -139,12 +144,28 @@ class _MeetingDetailPageState extends State<MeetingDetailPage> {
           backgroundColor: AppColors.primaryLight,
           child: Icon(_getStageIcon(stage), color: AppColors.primary),
         ),
-        title: Text(stage.label),
-        // subtitle: const Text('Bisa diakses kapan saja'),
+        title: Text(_getStageLabel(stage, l10n)),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => _openStage(stage),
       ),
     );
+  }
+
+  String _getStageLabel(LearningStage stage, AppLocalizations l10n) {
+    switch (stage) {
+      case LearningStage.preTest:
+        return l10n.stagePreTest;
+      case LearningStage.material:
+        return l10n.stageMaterial;
+      case LearningStage.video:
+        return l10n.stageVideo;
+      case LearningStage.postTest:
+        return l10n.stagePostTest;
+      case LearningStage.reflection:
+        return l10n.stageReflection;
+      case LearningStage.preview:
+        return l10n.stagePreview;
+    }
   }
 
   IconData _getStageIcon(LearningStage stage) {

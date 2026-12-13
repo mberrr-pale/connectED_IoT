@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../models/student_profile.dart';
 import '../../../services/profile_storage.dart';
 import '../../../app/main_navigation.dart';
@@ -34,7 +35,7 @@ class _StudentIdentityScreenState extends State<StudentIdentityScreen> {
 
   String? _validateRequired(String? value, String label) {
     if (value == null || value.trim().isEmpty) {
-      return '$label wajib diisi';
+      return AppLocalizations.of(context)!.fieldRequired(label);
     }
 
     return null;
@@ -69,11 +70,10 @@ class _StudentIdentityScreenState extends State<StudentIdentityScreen> {
     } catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Profil belum berhasil disimpan. Silakan coba lagi.'),
-        ),
-      );
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.profileSaveFailed)));
     } finally {
       if (mounted) {
         setState(() {
@@ -85,8 +85,10 @@ class _StudentIdentityScreenState extends State<StudentIdentityScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Identitas Siswa')),
+      appBar: AppBar(title: Text(l10n.studentIdentityTitle)),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -94,53 +96,50 @@ class _StudentIdentityScreenState extends State<StudentIdentityScreen> {
             padding: const EdgeInsets.all(24),
             children: [
               Text(
-                'Kenalan dulu, yuk!',
+                l10n.getToKnowYou,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Isi identitasmu untuk menyimpan progres belajar '
-                'di perangkat ini.',
-                style: TextStyle(color: AppColors.textSecondary, height: 1.5),
+              Text(
+                l10n.studentIdentityDescription,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  height: 1.5,
+                ),
               ),
               const SizedBox(height: 28),
-
               _buildField(
                 controller: _nameController,
-                label: 'Nama lengkap',
-                hint: 'Masukkan nama lengkap',
+                label: l10n.fullName,
+                hint: l10n.enterFullName,
                 icon: Icons.person_outline_rounded,
               ),
               const SizedBox(height: 18),
-
               _buildField(
                 controller: _nisController,
-                label: 'NIS',
-                hint: 'Masukkan NIS',
+                label: l10n.nis,
+                hint: l10n.enterNis,
                 icon: Icons.badge_outlined,
                 digitsOnly: true,
               ),
               const SizedBox(height: 18),
-
               _buildField(
                 controller: _classController,
-                label: 'Kelas',
-                hint: 'Contoh: XI RPL 1',
+                label: l10n.classLabel,
+                hint: l10n.classExample,
                 icon: Icons.groups_outlined,
               ),
               const SizedBox(height: 18),
-
               _buildField(
                 controller: _schoolController,
-                label: 'Nama sekolah',
-                hint: 'Masukkan nama sekolah',
+                label: l10n.schoolName,
+                hint: l10n.enterSchoolName,
                 icon: Icons.school_outlined,
               ),
               const SizedBox(height: 28),
-
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
@@ -156,7 +155,7 @@ class _StudentIdentityScreenState extends State<StudentIdentityScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text('Simpan dan lanjutkan'),
+                        : Text(l10n.profileSaveContinue),
                   ),
                 ),
               ),

@@ -1,3 +1,5 @@
+import 'package:connected_iot/l10n/app_localizations.dart';
+
 enum LearningStage {
   preTest('Pre-test'),
   material('Materi'),
@@ -9,6 +11,23 @@ enum LearningStage {
   final String label;
 
   const LearningStage(this.label);
+
+  String localizedLabel(AppLocalizations l10n) {
+    switch (this) {
+      case LearningStage.preTest:
+        return l10n.stagePreTest;
+      case LearningStage.material:
+        return l10n.stageMaterial;
+      case LearningStage.video:
+        return l10n.stageVideo;
+      case LearningStage.postTest:
+        return l10n.stagePostTest;
+      case LearningStage.reflection:
+        return l10n.stageReflection;
+      case LearningStage.preview:
+        return l10n.stagePreview;
+    }
+  }
 }
 
 class MeetingProgress {
@@ -95,9 +114,9 @@ class MeetingProgress {
 
   bool get passedPostTest =>
       bestPostTestScore != null && bestPostTestScore! >= passingScore;
-  
+
   bool get isMeetingCompleted =>
-    LearningStage.values.every((stage) => completedStages.contains(stage));
+      LearningStage.values.every((stage) => completedStages.contains(stage));
 
   bool get canRetryPostTest =>
       !passedPostTest &&

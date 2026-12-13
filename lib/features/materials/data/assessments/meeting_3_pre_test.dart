@@ -1,116 +1,185 @@
 const List<Map<String, dynamic>> meeting3PreTestQuestions = [
   {
     'question': 'Apa yang dimaksud dengan cloud dalam sistem IoT?',
+    'questionEn': 'What is meant by the cloud in an IoT system?',
     'options': [
       'Komponen yang membaca suhu secara langsung',
       'Pin pada mikrokontroler untuk menghubungkan sensor',
       'Layanan komputasi melalui jaringan yang dapat digunakan untuk menerima atau menyimpan data',
       'Program yang hanya mengatur kedipan LED',
     ],
+    'optionsEn': [
+      'A component that directly reads temperature',
+      'A pin on a microcontroller used to connect sensors',
+      'A network-based computing service that can be used to receive or store data',
+      'A program that only controls LED blinking',
+    ],
     'correctAnswer': 2,
   },
   {
     'question': 'Apa tujuan mengirim data sensor ke cloud?',
+    'questionEn': 'What is the purpose of sending sensor data to the cloud?',
     'options': [
       'Agar data dapat diakses atau dikelola melalui layanan jaringan sesuai konfigurasi',
       'Agar sensor tidak perlu melakukan pengukuran',
       'Agar ESP32 tidak membutuhkan program',
       'Agar semua data hanya dapat dilihat melalui kabel USB',
     ],
+    'optionsEn': [
+      'So that data can be accessed or managed through network services according to their configuration',
+      'So that the sensor does not need to take measurements',
+      'So that the ESP32 does not need a program',
+      'So that all data can only be viewed through a USB cable',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Data suhu telah tampil pada Serial Monitor. Hal ini paling kuat menunjukkan bahwa ...',
+    'question': 'Data suhu telah tampil pada Serial Monitor. Hal ini paling kuat menunjukkan bahwa ...',
+    'questionEn': 'Temperature data has appeared in the Serial Monitor. This most strongly indicates that ...',
     'options': [
       'Dashboard pasti sudah menerima data',
       'Cloud sudah menyimpan semua data',
       'Koneksi internet dan broker pasti berjalan',
       'Proses pembacaan data pada perangkat lokal setidaknya telah menghasilkan keluaran yang dapat diamati',
     ],
+    'optionsEn': [
+      'The dashboard has definitely received the data',
+      'The cloud has stored all the data',
+      'The internet connection and broker are definitely working',
+      'The local device data-reading process has at least produced observable output',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Komponen yang umumnya dibutuhkan ESP32 untuk mengirim data ke layanan cloud melalui internet adalah ...',
+    'question': 'Komponen yang umumnya dibutuhkan ESP32 untuk mengirim data ke layanan cloud melalui internet adalah ...',
+    'questionEn': 'What does the ESP32 generally need to send data to a cloud service over the internet?',
     'options': [
       'LED dan resistor saja',
       'Koneksi jaringan serta konfigurasi komunikasi ke layanan tujuan',
       'Sensor kedua yang selalu identik',
       'Program dashboard yang berjalan pada monitor komputer',
     ],
+    'optionsEn': [
+      'Only an LED and a resistor',
+      'A network connection and communication configuration for the destination service',
+      'A second sensor that is always identical',
+      'A dashboard program running on a computer monitor',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Jika data tidak muncul di cloud, langkah awal yang paling membantu adalah ...',
+    'question': 'Jika data tidak muncul di cloud, langkah awal yang paling membantu adalah ...',
+    'questionEn': 'If data does not appear in the cloud, what is the most helpful initial step?',
     'options': [
       'Memeriksa seluruh proses secara berurutan dari pembacaan sensor hingga pengiriman data',
       'Mengganti semua komponen tanpa pengujian',
       'Membuat grafik baru dan menganggap data telah terkirim',
       'Menghapus kode pembacaan sensor',
     ],
+    'optionsEn': [
+      'Checking the entire process step by step, from sensor readings to data transmission',
+      'Replacing all components without testing',
+      'Creating a new graph and assuming the data has been sent',
+      'Deleting the sensor-reading code',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Dalam integrasi IoT, informasi seperti alamat server, port, topik, atau kredensial layanan digunakan untuk ...',
+    'question': 'Dalam integrasi IoT, informasi seperti alamat server, port, topik, atau kredensial layanan digunakan untuk ...',
+    'questionEn': 'In IoT integration, information such as server addresses, ports, topics, or service credentials is used to ...',
     'options': [
       'Mengukur suhu dan kelembapan',
       'Mengatur nyala LED secara langsung',
       'Mengonfigurasi koneksi dan komunikasi dengan layanan tujuan',
       'Menggantikan fungsi ESP32 sebagai pengendali',
     ],
+    'optionsEn': [
+      'Measure temperature and humidity',
+      'Directly control LED lighting',
+      'Configure the connection and communication with the destination service',
+      'Replace the ESP32s function as a controller',
+    ],
     'correctAnswer': 2,
   },
   {
     'question':
         'Apa perbedaan utama Serial Monitor dan layanan cloud pada proyek IoT?',
+    'questionEn': 'What is the main difference between the Serial Monitor and cloud services in an IoT project?',
     'options': [
       'Serial Monitor selalu menyimpan data online, sedangkan cloud hanya lokal',
       'Serial Monitor digunakan untuk mengganti sensor, sedangkan cloud mengendalikan pin',
       'Keduanya hanya digunakan untuk mengedit kode',
       'Serial Monitor membantu mengamati keluaran lokal, sedangkan cloud menyediakan layanan data melalui jaringan',
     ],
+    'optionsEn': [
+      'The Serial Monitor always stores data online, while the cloud only works locally',
+      'The Serial Monitor replaces sensors, while the cloud controls pins',
+      'Both are only used to edit code',
+      'The Serial Monitor helps observe local output, while the cloud provides data services through a network',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Selain menerima data dari perangkat IoT, fungsi penting layanan cloud dalam sistem monitoring adalah ...',
+    'question': 'Selain menerima data dari perangkat IoT, fungsi penting layanan cloud dalam sistem monitoring adalah ...',
+    'questionEn': 'Besides receiving data from IoT devices, an important function of cloud services in a monitoring system is to ...',
     'options': [
       'Menyimpan riwayat pembacaan dan menyediakan data',
       'Mengubah sensor analog menjadi mikrokontroler utama',
       'Menggantikan kabel daya listrik pada papan ESP32',
       'Mengukur suhu ruangan secara langsung tanpa sensor',
     ],
+    'optionsEn': [
+      'Store reading history and provide data',
+      'Turn an analog sensor into the main microcontroller',
+      'Replace the power cable on the ESP32 board',
+      'Measure room temperature directly without a sensor',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Urutan alur data dari perangkat hingga sampai ke layanan cloud pada sistem monitoring adalah ...',
+    'question': 'Urutan alur data dari perangkat hingga sampai ke layanan cloud pada sistem monitoring adalah ...',
+    'questionEn': 'What is the correct data flow sequence from the device to the cloud service in a monitoring system?',
     'options': [
       'Wi-Fi → DHT22 → Cloud → ESP32 → Protokol',
       'ESP32 → Wi-Fi → DHT22 → Protokol → Cloud',
       'DHT22 → ESP32 → Wi-Fi → Protokol → Cloud',
       'Cloud → Protokol → Wi-Fi → ESP32 → DHT22',
     ],
+    'optionsEn': [
+      'Wi-Fi → DHT22 → Cloud → ESP32 → Protocol',
+      'ESP32 → Wi-Fi → DHT22 → Protocol → Cloud',
+      'DHT22 → ESP32 → Wi-Fi → Protocol → Cloud',
+      'Cloud → Protocol → Wi-Fi → ESP32 → DHT22',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Sebelum ESP32 dapat mengirimkan data suhu ke layanan cloud melalui internet, hal pertama yang perlu diatur adalah ...',
+    'question': 'Sebelum ESP32 dapat mengirimkan data suhu ke layanan cloud melalui internet, hal pertama yang perlu diatur adalah ...',
+    'questionEn': 'Before the ESP32 can send temperature data to a cloud service over the internet, what should be configured first?',
     'options': [
       'Warna grafik batang pada layar dashboard',
       'Koneksi jaringan Wi-Fi pada program ESP32',
       'Jumlah LED tambahan pada rangkaian sensor',
       'Ukuran huruf pada jendela Serial Monitor',
     ],
+    'optionsEn': [
+      'The bar graph color on the dashboard screen',
+      'The Wi-Fi network connection in the ESP32 program',
+      'The number of additional LEDs in the sensor circuit',
+      'The font size in the Serial Monitor window',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Kepanjangan dari protokol komunikasi HTTP yang sering digunakan pada layanan web IoT adalah ...',
+    'question': 'Kepanjangan dari protokol komunikasi HTTP yang sering digunakan pada layanan web IoT adalah ...',
+    'questionEn': 'What does the HTTP communication protocol commonly used in IoT web services stand for?',
     'options': [
+      'High Telemetry Transfer Program',
+      'Host Terminal Transport Protocol',
+      'Hypertext Transmission Tool Path',
+      'Hypertext Transfer Protocol',
+    ],
+    'optionsEn': [
       'High Telemetry Transfer Program',
       'Host Terminal Transport Protocol',
       'Hypertext Transmission Tool Path',
@@ -119,101 +188,155 @@ const List<Map<String, dynamic>> meeting3PreTestQuestions = [
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Cara kerja protokol HTTP dalam mengirimkan data dari perangkat IoT ke layanan web menggunakan pola ...',
+    'question': 'Cara kerja protokol HTTP dalam mengirimkan data dari perangkat IoT ke layanan web menggunakan pola ...',
+    'questionEn': 'The HTTP protocol sends data from an IoT device to a web service using which pattern?',
     'options': [
       'Permintaan dan respons antara klien dan layanan',
       'Publish dan subscribe melalui broker perantara',
       'Pembacaan pin analog secara berulang di setup()',
       'Penyimpanan data sementara pada kabel serial USB',
     ],
+    'optionsEn': [
+      'Request and response between the client and the service',
+      'Publish and subscribe through an intermediary broker',
+      'Repeated analog pin readings in setup()',
+      'Temporary data storage on the USB serial cable',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Dalam pengiriman data menggunakan HTTP, tujuan pengiriman data pada layanan web disebut ...',
+    'question': 'Dalam pengiriman data menggunakan HTTP, tujuan pengiriman data pada layanan web disebut ...',
+    'questionEn': 'In HTTP data transmission, what is the destination for sending data to a web service called?',
     'options': [
       'Topic broker',
       'Endpoint layanan',
       'Serial port',
       'Pin digital',
     ],
+    'optionsEn': [
+      'Broker topic',
+      'Service endpoint',
+      'Serial port',
+      'Digital pin',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Dasar utama dalam memilih protokol HTTP atau MQTT saat menghubungkan ESP32 ke cloud adalah ...',
+    'question': 'Dasar utama dalam memilih protokol HTTP atau MQTT saat menghubungkan ESP32 ke cloud adalah ...',
+    'questionEn': 'What is the main basis for choosing HTTP or MQTT when connecting an ESP32 to the cloud?',
     'options': [
       'Dukungan dan konfigurasi layanan cloud yang dipakai',
       'Warna kabel jumper yang terpasang pada breadboard',
       'Merek laptop yang digunakan untuk menulis program',
       'Bentuk fisik kemasan sensor suhu yang tersedia',
     ],
+    'optionsEn': [
+      'The support and configuration of the cloud service being used',
+      'The color of the jumper wires attached to the breadboard',
+      'The brand of laptop used to write the program',
+      'The physical shape of the available temperature sensor packaging',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Agar layanan cloud dapat menerima data yang dikirim ESP32 dengan benar, data harus dikirim sesuai dengan ...',
+    'question': 'Agar layanan cloud dapat menerima data yang dikirim ESP32 dengan benar, data harus dikirim sesuai dengan ...',
+    'questionEn': 'For a cloud service to correctly receive data sent by the ESP32, the data must be transmitted according to ...',
     'options': [
       'Kecepatan kedipan lampu LED pada papan',
       'Format dan aturan yang ditentukan layanan',
       'Jumlah baris komentar di dalam program',
       'Jenis font yang dipilih pada Arduino IDE',
     ],
+    'optionsEn': [
+      'The blinking speed of the LED on the board',
+      'The format and rules specified by the service',
+      'The number of comment lines in the program',
+      'The font selected in the Arduino IDE',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Kemampuan layanan cloud untuk menyimpan riwayat data suhu dari waktu ke waktu bergantung pada ...',
+    'question': 'Kemampuan layanan cloud untuk menyimpan riwayat data suhu dari waktu ke waktu bergantung pada ...',
+    'questionEn': 'The ability of a cloud service to store temperature data history over time depends on ...',
     'options': [
       'Panjang kabel USB yang terhubung ke komputer',
       'Suhu ruangan saat pertama kali alat dinyalakan',
       'Fitur penyimpanan dan konfigurasi layanan tersebut',
       'Jumlah sensor cahaya yang terpasang di rangkaian',
     ],
+    'optionsEn': [
+      'The length of the USB cable connected to the computer',
+      'The room temperature when the device is first turned on',
+      'The storage features and configuration of the service',
+      'The number of light sensors installed in the circuit',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Jika koneksi jaringan ESP32 ke internet bermasalah, hal yang paling relevan untuk diperiksa adalah ...',
+    'question': 'Jika koneksi jaringan ESP32 ke internet bermasalah, hal yang paling relevan untuk diperiksa adalah ...',
+    'questionEn': 'If the ESP32 has problems connecting to the internet, what is the most relevant aspect to check?',
     'options': [
       'Konfigurasi jaringan dan status koneksi Wi-Fi',
       'Warna wadah pelindung sensor suhu ruangan',
       'Ukuran tombol simpan pada antarmuka dashboard',
       'Jumlah variabel teks yang tidak terpakai',
     ],
+    'optionsEn': [
+      'The network configuration and Wi-Fi connection status',
+      'The color of the room temperature sensor protective case',
+      'The size of the save button in the dashboard interface',
+      'The number of unused text variables',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Dalam pemeriksaan pengiriman data ke cloud, tujuan memastikan autentikasi dan izin akses adalah ...',
+    'question': 'Dalam pemeriksaan pengiriman data ke cloud, tujuan memastikan autentikasi dan izin akses adalah ...',
+    'questionEn': 'When checking data transmission to the cloud, what is the purpose of verifying authentication and access permissions?',
     'options': [
       'Mempercepat pembacaan suhu oleh sensor DHT22',
       'Mengubah protokol HTTP menjadi sinyal ultrasonik',
       'Memastikan perangkat berhak mengirim ke layanan',
       'Menghapus kebutuhan koneksi internet pada ESP32',
     ],
+    'optionsEn': [
+      'Speeding up temperature readings by the DHT22 sensor',
+      'Converting the HTTP protocol into ultrasonic signals',
+      'Ensuring that the device is authorized to send data to the service',
+      'Removing the need for an internet connection on the ESP32',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Ketika data tidak muncul di cloud, memeriksa apakah sensor menghasilkan data yang benar bertujuan untuk ...',
+    'question': 'Ketika data tidak muncul di cloud, memeriksa apakah sensor menghasilkan data yang benar bertujuan untuk ...',
+    'questionEn': 'When data does not appear in the cloud, what is the purpose of checking whether the sensor produces correct data?',
     'options': [
       'Mengganti seluruh komponen tanpa mencari sumbernya',
       'Memastikan sumber data awal sudah berjalan baik',
       'Menonaktifkan layanan penyimpanan riwayat di server',
       'Menghilangkan peran mikrokontroler dalam sistem',
     ],
+    'optionsEn': [
+      'Replacing all components without identifying the source of the problem',
+      'Ensuring that the initial data source is working properly',
+      'Disabling the history storage service on the server',
+      'Removing the microcontrollers role in the system',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Mengapa gangguan pengiriman data ke cloud tidak selalu berarti sensor mengalami kerusakan?',
+    'question': 'Mengapa gangguan pengiriman data ke cloud tidak selalu berarti sensor mengalami kerusakan?',
+    'questionEn': 'Why does a problem with sending data to the cloud not necessarily mean that the sensor is damaged?',
     'options': [
       'Karena sensor tidak berperan dalam membaca lingkungan',
       'Karena cloud hanya menerima data dari komputer pribadi',
       'Karena masalah dapat terjadi di jaringan atau konfigurasi',
       'Karena ESP32 selalu menghasilkan data tanpa bantuan sensor',
+    ],
+    'optionsEn': [
+      'Because sensors do not play a role in reading the environment',
+      'Because the cloud only receives data from personal computers',
+      'Because problems can occur in the network or configuration',
+      'Because the ESP32 always generates data without the help of a sensor',
     ],
     'correctAnswer': 2,
   },

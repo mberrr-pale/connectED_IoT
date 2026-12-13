@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../models/simulation_case.dart';
 
 class SimulationDetailPage extends StatelessWidget {
@@ -15,16 +16,58 @@ class SimulationDetailPage extends StatelessWidget {
 
   static const Color _accent = Color(0xFF087E8B);
 
+  String _localizedText(
+    String languageCode,
+    String english,
+    String indonesian,
+  ) {
+    if (languageCode == 'en' && english.trim().isNotEmpty) {
+      return english;
+    }
+    return indonesian;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final languageCode = Localizations.localeOf(context).languageCode;
+
+    final title = _localizedText(
+      languageCode,
+      simulationCase.titleEn,
+      simulationCase.title,
+    );
+
+    final description = _localizedText(
+      languageCode,
+      simulationCase.descriptionEn,
+      simulationCase.description,
+    );
+
+    final scenario = _localizedText(
+      languageCode,
+      simulationCase.scenarioEn,
+      simulationCase.scenario,
+    );
+
+    final tasks = languageCode == 'en' && simulationCase.tasksEn.isNotEmpty
+        ? simulationCase.tasksEn
+        : simulationCase.tasks;
+
+    final targetResult = _localizedText(
+      languageCode,
+      simulationCase.targetResultEn,
+      simulationCase.targetResult,
+    );
+
     return Scaffold(
-      appBar: AppBar(title: Text('Studi Kasus • Pertemuan $meetingNumber')),
+      appBar: AppBar(title: Text(l10n.caseDetailTitle(meetingNumber))),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text(
-            'PRAKTIK IoT',
-            style: TextStyle(
+          Text(
+            l10n.simulationPracticeLabel,
+            style: const TextStyle(
               color: _accent,
               fontSize: 12,
               fontWeight: FontWeight.bold,
@@ -33,45 +76,45 @@ class SimulationDetailPage extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            simulationCase.title,
+            title,
             style: Theme.of(context).textTheme.headlineSmall
                 ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          Text(simulationCase.description),
+          Text(description),
           const SizedBox(height: 24),
 
           _buildSection(
             icon: Icons.assignment_outlined,
-            title: 'Studi kasus dan target',
+            title: l10n.caseAndTarget,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Situasi',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                Text(
+                  l10n.caseSituation,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
-                Text(simulationCase.scenario),
+                Text(scenario),
                 const SizedBox(height: 16),
-                const Text(
-                  'Tugas kamu',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                Text(
+                  l10n.yourTask,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
-                ...simulationCase.tasks.asMap().entries.map(
+                ...tasks.asMap().entries.map(
                   (entry) =>
                       _TaskItem(number: '${entry.key + 1}', text: entry.value),
                 ),
                 const SizedBox(height: 8),
                 const Divider(),
                 const SizedBox(height: 8),
-                const Text(
-                  'Target hasil',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                Text(
+                  l10n.targetResult,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
-                Text(simulationCase.targetResult),
+                Text(targetResult),
               ],
             ),
           ),
@@ -80,22 +123,28 @@ class SimulationDetailPage extends StatelessWidget {
 
           _buildSection(
             icon: Icons.format_list_numbered,
-            title: 'Petunjuk penyelesaian',
+            title: l10n.solutionGuide,
             child: simulationCase.steps.isEmpty
-                ? const Text('Petunjuk belum tersedia.')
+                ? Text(l10n.guideUnavailable)
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: simulationCase.steps
-                        .asMap()
-                        .entries
-                        .map(
-                          (entry) => _StepItem(
-                            number: '${entry.key + 1}',
-                            title: entry.value.title,
-                            description: entry.value.description,
-                          ),
-                        )
-                        .toList(),
+                    children: simulationCase.steps.asMap().entries.map((entry) {
+                      final step = entry.value;
+
+                      return _StepItem(
+                        number: '${entry.key + 1}',
+                        title: _localizedText(
+                          languageCode,
+                          step.titleEn,
+                          step.title,
+                        ),
+                        description: _localizedText(
+                          languageCode,
+                          step.descriptionEn,
+                          step.description,
+                        ),
+                      );
+                    }).toList(),
                   ),
           ),
 
@@ -103,14 +152,11 @@ class SimulationDetailPage extends StatelessWidget {
 
           _buildSection(
             icon: Icons.code_rounded,
-            title: 'Referensi kode program',
+            title: l10n.codeReference,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Coba tulis program sendiri terlebih dahulu, '
-                  'kemudian gunakan kode berikut sebagai referensi.',
-                ),
+                Text(l10n.codeReferenceDescription),
                 const SizedBox(height: 12),
                 _CodeReference(code: simulationCase.code),
               ],
@@ -121,21 +167,18 @@ class SimulationDetailPage extends StatelessWidget {
 
           _buildSection(
             icon: Icons.open_in_new_rounded,
-            title: 'Praktik di Wokwi',
+            title: l10n.wokwiPractice,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Buka proyek ESP32 di Wokwi, terapkan petunjuk, '
-                  'dan jalankan simulasi untuk menguji hasilnya.',
-                ),
+                Text(l10n.wokwiDescription),
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
                     onPressed: () => _openWokwi(context),
                     icon: const Icon(Icons.open_in_new),
-                    label: const Text('Buka Wokwi ESP32'),
+                    label: Text(l10n.openWokwiButton),
                   ),
                 ),
               ],
@@ -143,9 +186,9 @@ class SimulationDetailPage extends StatelessWidget {
           ),
 
           const SizedBox(height: 20),
-          const Text(
-            'Pastikan hasil simulasi sesuai dengan target studi kasus.',
-            style: TextStyle(color: Colors.grey, fontSize: 13),
+          Text(
+            l10n.simulationTargetReminder,
+            style: const TextStyle(color: Colors.grey, fontSize: 13),
           ),
         ],
       ),
@@ -187,15 +230,15 @@ class SimulationDetailPage extends StatelessWidget {
   }
 
   Future<void> _openWokwi(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
     final uri = Uri.tryParse(simulationCase.wokwiUrl);
 
     if (uri == null ||
         !uri.hasScheme ||
         (uri.scheme != 'https' && uri.scheme != 'http') ||
         uri.host != 'wokwi.com') {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tautan Wokwi tidak valid.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.invalidWokwiLink)));
       return;
     }
 
@@ -205,16 +248,14 @@ class SimulationDetailPage extends StatelessWidget {
       if (!context.mounted) return;
 
       if (!opened) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Wokwi tidak dapat dibuka.')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.wokwiUnavailable)));
       }
     } catch (_) {
       if (!context.mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Terjadi kesalahan saat membuka Wokwi.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.wokwiOpenError)));
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../materials/data/assessments/meeting_1_pre_test.dart';
 import '../../materials/data/assessments/meeting_2_pre_test.dart';
 import '../../materials/data/assessments/meeting_3_pre_test.dart';
@@ -35,20 +36,23 @@ class _PreTestPageState extends State<PreTestPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
     if (_questions.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Pre-test')),
-        body: const Center(child: Text('Soal Pre-test belum tersedia.')),
+        appBar: AppBar(title: Text(l10n.preTestTitle)),
+        body: Center(child: Text(l10n.preTestUnavailable)),
       );
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Pre-test - Pertemuan ${widget.meetingNumber}'),
+        title: Text(l10n.preTestMeetingTitle(widget.meetingNumber)),
         leadingWidth: 150,
         leading: TextButton(
           onPressed: () => Navigator.pop(context, false),
-          child: const Text('‹ Keluar dari kuis'),
+          child: Text('‹ ${l10n.exitButton}'),
         ),
       ),
       body: SafeArea(
@@ -62,12 +66,18 @@ class _PreTestPageState extends State<PreTestPage> {
                 itemBuilder: (context, questionIndex) {
                   final question = _questions[questionIndex];
 
+                  final questionText = isEnglish
+                      ? question['questionEn'] ?? question['question']
+                      : question['question'];
+
                   final options = List<String>.from(
-                    question['options'] as List,
+                    (isEnglish
+                            ? question['optionsEn'] ?? question['options']
+                            : question['options'])
+                        as List,
                   );
 
                   final correctAnswer = question['correctAnswer'] as int;
-
                   final selectedAnswer = _answers[questionIndex];
 
                   return Card(
@@ -82,8 +92,7 @@ class _PreTestPageState extends State<PreTestPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${questionIndex + 1}. '
-                            '${question['question']}',
+                            '${questionIndex + 1}. $questionText',
                             style: const TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
@@ -93,7 +102,6 @@ class _PreTestPageState extends State<PreTestPage> {
 
                           ...List.generate(options.length, (optionIndex) {
                             final isCorrect = optionIndex == correctAnswer;
-
                             final isSelected = optionIndex == selectedAnswer;
 
                             final themeColor = Theme.of(context)

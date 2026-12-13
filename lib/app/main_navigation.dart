@@ -8,6 +8,7 @@ import '../features/materials/presentation/materials_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/results/presentation/results_page.dart';
 import '../features/simulation/presentation/simulation_page.dart';
+import '../l10n/app_localizations.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -83,6 +84,9 @@ class _MainNavigationState extends State<MainNavigation> {
     if (_isLoadingProgress) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
+
+    final l10n = AppLocalizations.of(context)!;
+
     final pages = <Widget>[
       HomePage(
         progress: _progress,
@@ -99,6 +103,7 @@ class _MainNavigationState extends State<MainNavigation> {
         onOpenMeeting: (meetingNumber) {
           final meeting = _progress.meetings[meetingNumber]!;
 
+          // Judul pertemuan tetap mengikuti data materi.
           final meetingTitles = <int, String>{
             1: 'Pertemuan 1 - Konsep IoT & Mikrokontroler',
             2: 'Pertemuan 2 - Sensor & IoT Protocol',
@@ -108,12 +113,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
           if (!_progress.isMeetingUnlocked(meetingNumber)) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Lulus post-test pertemuan sebelumnya '
-                  'untuk membuka pertemuan ini.',
-                ),
-              ),
+              SnackBar(content: Text(l10n.completePreviousPostTest)),
             );
             return;
           }
@@ -149,9 +149,7 @@ class _MainNavigationState extends State<MainNavigation> {
         onDestinationSelected: (index) {
           if (index == 2 && !_isSimulationUnlocked) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Selesaikan Pertemuan 1 untuk membuka Simulasi.'),
-              ),
+              SnackBar(content: Text(l10n.completeMeetingOneForSimulation)),
             );
             return;
           }
@@ -160,31 +158,31 @@ class _MainNavigationState extends State<MainNavigation> {
             _selectedIndex = index;
           });
         },
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: 'Beranda',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: l10n.navHome,
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Materi',
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book_rounded),
+            label: l10n.navMaterials,
           ),
           NavigationDestination(
-            icon: Icon(Icons.memory_outlined),
-            selectedIcon: Icon(Icons.memory_rounded),
-            label: 'Simulasi',
+            icon: const Icon(Icons.memory_outlined),
+            selectedIcon: const Icon(Icons.memory_rounded),
+            label: l10n.navSimulation,
           ),
           NavigationDestination(
-            icon: Icon(Icons.bar_chart_outlined),
-            selectedIcon: Icon(Icons.bar_chart_rounded),
-            label: 'Hasil',
+            icon: const Icon(Icons.bar_chart_outlined),
+            selectedIcon: const Icon(Icons.bar_chart_rounded),
+            label: l10n.navResults,
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon: Icon(Icons.person_rounded),
-            label: 'Profil',
+            icon: const Icon(Icons.person_outline_rounded),
+            selectedIcon: const Icon(Icons.person_rounded),
+            label: l10n.navProfile,
           ),
         ],
       ),

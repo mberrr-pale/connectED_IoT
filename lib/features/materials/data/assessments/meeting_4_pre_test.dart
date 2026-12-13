@@ -1,219 +1,313 @@
 const List<Map<String, dynamic>> meeting4PreTestQuestions = [
   {
     'question': 'Apa fungsi utama dashboard dalam sistem monitoring IoT?',
+    'questionEn':
+        'What is the main function of a dashboard in an IoT monitoring system?',
     'options': [
       'Menggantikan sensor untuk mengukur kondisi ruangan',
       'Mengubah ESP32 menjadi perangkat penyimpanan permanen',
       'Menyajikan informasi hasil pengukuran agar mudah dipantau pengguna',
       'Mengatur sambungan fisik antara sensor dan mikrokontroler',
     ],
+    'optionsEn': [
+      'Replace sensors to measure room conditions',
+      'Turn the ESP32 into a permanent storage device',
+      'Present measurement results so they can be easily monitored by users',
+      'Manage the physical connections between sensors and the microcontroller',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Data suhu dan kelembapan dari sistem monitoring paling sesuai ditampilkan menggunakan ...',
+    'question': 'Data suhu dan kelembapan dari sistem monitoring paling sesuai ditampilkan menggunakan ...',
+    'questionEn': 'Temperature and humidity data from a monitoring system are best displayed using ...',
     'options': [
       'Angka dan grafik atau tabel',
       'Daftar kode program tanpa hasil pembacaan',
       'Gambar rangkaian tanpa nilai sensor',
       'Daftar nama komponen tanpa informasi pengukuran',
     ],
+    'optionsEn': [
+      'Numbers and graphs or tables',
+      'A list of program code without reading results',
+      'A circuit diagram without sensor values',
+      'A list of component names without measurement information',
+    ],
     'correctAnswer': 0,
   },
   {
     'question': 'Apa manfaat grafik dalam dashboard monitoring?',
+    'questionEn': 'What is the benefit of graphs on a monitoring dashboard?',
     'options': [
       'Menghilangkan kebutuhan terhadap sensor',
       'Menggantikan koneksi jaringan secara otomatis',
       'Menjamin data selalu akurat meskipun sensor bermasalah',
       'Membantu pengguna melihat perubahan nilai dari waktu ke waktu',
     ],
+    'optionsEn': [
+      'Eliminate the need for sensors',
+      'Automatically replace the network connection',
+      'Guarantee that data is always accurate even when the sensor has problems',
+      'Help users observe changes in values over time',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Agar dashboard dapat menampilkan hasil pengukuran yang relevan, dashboard memerlukan ...',
+    'question': 'Agar dashboard dapat menampilkan hasil pengukuran yang relevan, dashboard memerlukan ...',
+    'questionEn': 'For a dashboard to display relevant measurement results, it requires ...',
     'options': [
       'Warna antarmuka yang berbeda untuk setiap sensor',
       'Data yang diterima atau disediakan oleh sumber data yang sesuai',
       'Jumlah LED yang lebih banyak',
       'Program setup() pada dashboard untuk mengukur suhu',
     ],
+    'optionsEn': [
+      'A different interface color for each sensor',
+      'Data received or provided by an appropriate data source',
+      'A larger number of LEDs',
+      'A setup() program on the dashboard to measure temperature',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Pada proyek monitoring suhu ruangan, data yang paling relevan ditampilkan adalah ...',
+    'question': 'Pada proyek monitoring suhu ruangan, data yang paling relevan ditampilkan adalah ...',
+    'questionEn': 'In a room temperature monitoring project, the most relevant data to display is ...',
     'options': [
       'Nama pembuat aplikasi dan warna perangkat',
       'Jumlah baris kode program saja',
       'Nilai suhu dan kelembapan beserta informasi waktu pengukuran jika tersedia',
       'Jenis laptop yang digunakan untuk membuka dashboard',
     ],
+    'optionsEn': [
+      'The application creator’s name and device color',
+      'Only the number of lines of program code',
+      'Temperature and humidity values along with measurement time information, if available',
+      'The type of laptop used to open the dashboard',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Mengapa sistem monitoring perlu diuji setelah dashboard selesai dibuat?',
+    'question': 'Mengapa sistem monitoring perlu diuji setelah dashboard selesai dibuat?',
+    'questionEn': 'Why should a monitoring system be tested after the dashboard has been created?',
     'options': [
       'Untuk memastikan data dan tampilan sesuai dengan hasil pengukuran serta perubahan yang terjadi',
       'Agar seluruh data sensor dapat diganti dengan nilai perkiraan',
       'Untuk menghindari pemeriksaan koneksi jaringan',
       'Agar peserta didik tidak perlu menjelaskan alur sistem',
     ],
+    'optionsEn': [
+      'To ensure that the data and display match the measurement results and the changes that occur',
+      'So that all sensor data can be replaced with estimated values',
+      'To avoid checking the network connection',
+      'So that students do not need to explain the system workflow',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Apa yang dimaksud dengan integrasi pada proyek akhir IoT?',
+    'question': 'Apa yang dimaksud dengan integrasi pada proyek akhir IoT?',
+    'questionEn': 'What does integration mean in an IoT final project?',
     'options': [
       'Membuat setiap komponen menjadi proyek terpisah',
       'Mengganti seluruh komponen dengan dashboard',
       'Membuat grafik tanpa menggunakan data sensor',
       'Menghubungkan bagian sistem agar bekerja dalam satu alur monitoring',
     ],
+    'optionsEn': [
+      'Turning each component into a separate project',
+      'Replacing all components with a dashboard',
+      'Creating graphs without using sensor data',
+      'Connecting system components so they work in a single monitoring workflow',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Bentuk penyajian data pada dashboard yang paling cocok untuk melihat nilai suhu terbaru saat ini adalah ...',
-    'options': [
-      'Angka',
-      'Tabel',
-      'Grafik garis',
-      'Kode program',
-    ],
+    'question': 'Bentuk penyajian data pada dashboard yang paling cocok untuk melihat nilai suhu terbaru saat ini adalah ...',
+    'questionEn': 'Which data presentation format on a dashboard is most suitable for viewing the latest temperature value?',
+    'options': ['Angka', 'Tabel', 'Grafik garis', 'Kode program'],
+    'optionsEn': ['Number', 'Table', 'Line graph', 'Program code'],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Bentuk penyajian data pada dashboard yang menampilkan sejumlah data beserta waktu pembacaannya dalam baris dan kolom adalah ...',
-    'options': [
-      'Indikator warna',
-      'Tabel',
-      'Angka tunggal',
-      'Diagram blok',
-    ],
+    'question': 'Bentuk penyajian data pada dashboard yang menampilkan sejumlah data beserta waktu pembacaannya dalam baris dan kolom adalah ...',
+    'questionEn': 'Which dashboard data presentation format displays multiple data values and their recording times in rows and columns?',
+    'options': ['Indikator warna', 'Tabel', 'Angka tunggal', 'Diagram blok'],
+    'optionsEn': ['Color indicator', 'Table', 'Single number', 'Block diagram'],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Untuk mengamati kecenderungan naik atau turunnya suhu ruangan dari waktu ke waktu, bentuk penyajian yang paling tepat adalah ...',
+    'question': 'Untuk mengamati kecenderungan naik atau turunnya suhu ruangan dari waktu ke waktu, bentuk penyajian yang paling tepat adalah ...',
+    'questionEn': 'To observe the trend of rising or falling room temperature over time, the most appropriate presentation format is ...',
     'options': [
       'Daftar nama sensor',
       'Indikator batas suhu',
       'Grafik garis',
       'Angka statis',
     ],
+    'optionsEn': [
+      'A list of sensor names',
+      'A temperature threshold indicator',
+      'Line graph',
+      'Static number',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Komponen pada dashboard yang berfungsi memberikan gambaran kondisi berdasarkan batas tertentu disebut ...',
-    'options': [
-      'Tabel riwayat',
-      'Grafik batang',
-      'Label waktu',
-      'Indikator',
-    ],
+    'question': 'Komponen pada dashboard yang berfungsi memberikan gambaran kondisi berdasarkan batas tertentu disebut ...',
+    'questionEn': 'A dashboard component that provides an overview of conditions based on certain thresholds is called ...',
+    'options': ['Tabel riwayat', 'Grafik batang', 'Label waktu', 'Indikator'],
+    'optionsEn': ['History table', 'Bar chart', 'Time label', 'Indicator'],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Ketika membaca data pada dashboard monitoring, hal-hal yang perlu diamati pengguna adalah ...',
+    'question': 'Ketika membaca data pada dashboard monitoring, hal-hal yang perlu diamati pengguna adalah ...',
+    'questionEn':
+        'When reading data on a monitoring dashboard, users should observe ...',
     'options': [
       'Nilai, waktu pembacaan, serta perubahan data',
       'Warna kabel sensor dan jenis papan mikrokontroler',
       'Jumlah baris kode pada fungsi setup() dan loop()',
       'Merek komputer dan jenis peramban yang dipakai',
     ],
+    'optionsEn': [
+      'Values, recording times, and data changes',
+      'Sensor wire colors and the type of microcontroller board',
+      'The number of code lines in the setup() and loop() functions',
+      'The computer brand and type of browser being used',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Jika grafik suhu menunjukkan kenaikan dari 26 °C menjadi 29 °C pada sore hari, informasi yang dapat disimpulkan adalah ...',
+    'question': 'Jika grafik suhu menunjukkan kenaikan dari 26 °C menjadi 29 °C pada sore hari, informasi yang dapat disimpulkan adalah ...',
+    'questionEn': 'If a temperature graph shows an increase from 26 °C to 29 °C in the afternoon, the information that can be concluded is ...',
     'options': [
       'Penyebab pasti kenaikan suhu adalah pintu terbuka',
       'Suhu mengalami peningkatan pada rentang waktu itu',
       'Sensor DHT22 mengalami kerusakan pada bagian pin',
       'Koneksi internet terputus saat sore berlangsung',
     ],
+    'optionsEn': [
+      'The definite cause of the temperature increase is an open door',
+      'The temperature increased during that period',
+      'The DHT22 sensor has a damaged pin',
+      'The internet connection was interrupted during the afternoon',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Mengapa penyebab kenaikan suhu tidak dapat dipastikan hanya dengan melihat grafik pada dashboard?',
+    'question': 'Mengapa penyebab kenaikan suhu tidak dapat dipastikan hanya dengan melihat grafik pada dashboard?',
+    'questionEn': 'Why can the cause of a temperature increase not be determined by looking only at the dashboard graph?',
     'options': [
       'Karena grafik hanya menampilkan angka tanpa satuan',
       'Karena dashboard tidak terhubung dengan layanan cloud',
       'Karena diperlukan informasi tambahan di luar grafik',
       'Karena sensor tidak dapat membaca suhu di atas 25 °C',
     ],
+    'optionsEn': [
+      'Because the graph only displays numbers without units',
+      'Because the dashboard is not connected to the cloud service',
+      'Because additional information beyond the graph is needed',
+      'Because the sensor cannot read temperatures above 25 °C',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Dalam sistem monitoring IoT, posisi dashboard dibandingkan dengan sensor dan mikrokontroler adalah sebagai ...',
+    'question': 'Dalam sistem monitoring IoT, posisi dashboard dibandingkan dengan sensor dan mikrokontroler adalah sebagai ...',
+    'questionEn': 'In an IoT monitoring system, the role of the dashboard compared to the sensor and microcontroller is ...',
     'options': [
       'Pengganti sensor untuk mengukur kondisi lingkungan',
       'Pengolah sinyal listrik dari perangkat keras luar',
       'Penyimpan program Arduino untuk mengatur pin LED',
       'Bagian penyajian informasi agar mudah diamati pengguna',
     ],
+    'optionsEn': [
+      'A replacement for the sensor to measure environmental conditions',
+      'A processor of electrical signals from external hardware',
+      'A storage device for Arduino programs that control LED pins',
+      'The information presentation component that allows users to easily monitor data',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Urutan hubungan kerja komponen dari pengukuran hingga penyajian pada sistem monitoring IoT adalah ...',
+    'question': 'Urutan hubungan kerja komponen dari pengukuran hingga penyajian pada sistem monitoring IoT adalah ...',
+    'questionEn': 'What is the correct sequence of component interactions from measurement to presentation in an IoT monitoring system?',
     'options': [
       'Sensor → ESP32 → Jaringan → Cloud → Dashboard',
       'Dashboard → Cloud → Jaringan → ESP32 → Sensor',
       'ESP32 → Sensor → Dashboard → Cloud → Jaringan',
       'Cloud → Dashboard → Sensor → Jaringan → ESP32',
     ],
+    'optionsEn': [
+      'Sensor → ESP32 → Network → Cloud → Dashboard',
+      'Dashboard → Cloud → Network → ESP32 → Sensor',
+      'ESP32 → Sensor → Dashboard → Cloud → Network',
+      'Cloud → Dashboard → Sensor → Network → ESP32',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Jika dashboard tidak menampilkan data padahal cloud sudah menerima data dari ESP32, hal yang perlu diperiksa adalah ...',
+    'question': 'Jika dashboard tidak menampilkan data padahal cloud sudah menerima data dari ESP32, hal yang perlu diperiksa adalah ...',
+    'questionEn': 'If the dashboard does not display data even though the cloud has received data from the ESP32, what should be checked?',
     'options': [
       'Penggunaan sumber data oleh dashboard tersebut',
       'Jenis resistor yang dipakai pada lampu indikator',
       'Kecepatan kedipan LED pada fungsi loop() program',
       'Panjang kabel penghubung antara sensor dan ESP32',
     ],
+    'optionsEn': [
+      'The data source used by the dashboard',
+      'The type of resistor used for the indicator light',
+      'The LED blinking speed in the program loop() function',
+      'The length of the cable connecting the sensor and ESP32',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Tujuan melakukan pemeriksaan sistem monitoring secara berurutan dari sensor hingga dashboard adalah untuk ...',
+    'question': 'Tujuan melakukan pemeriksaan sistem monitoring secara berurutan dari sensor hingga dashboard adalah untuk ...',
+    'questionEn': 'What is the purpose of inspecting a monitoring system sequentially from the sensor to the dashboard?',
     'options': [
       'Menghapus data riwayat suhu yang tersimpan di cloud',
       'Menentukan tahap mana yang mengalami gangguan sistem',
       'Mengubah fungsi dashboard menjadi pengendali sensor',
       'Menyamakan semua tampilan grafik menjadi bentuk tabel',
     ],
+    'optionsEn': [
+      'Delete temperature history data stored in the cloud',
+      'Determine which stage of the system is experiencing a problem',
+      'Change the dashboard function into a sensor controller',
+      'Convert all graph displays into tables',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Dalam tahap evaluasi sistem monitoring, setelah memastikan dashboard memakai sumber data yang tepat, hal berikutnya yang diamati adalah ...',
+    'question': 'Dalam tahap evaluasi sistem monitoring, setelah memastikan dashboard memakai sumber data yang tepat, hal berikutnya yang diamati adalah ...',
+    'questionEn': 'During the monitoring system evaluation, after confirming that the dashboard uses the correct data source, what should be observed next?',
     'options': [
       'Kesesuaian nilai tampil dengan data yang diterima',
       'Warna tema latar belakang halaman web dashboard',
       'Jumlah perangkat lain yang memakai jaringan lokal',
       'Ukuran layar ponsel yang dipakai membuka halaman',
     ],
+    'optionsEn': [
+      'Whether the displayed values match the received data',
+      'The background theme color of the dashboard web page',
+      'The number of other devices using the local network',
+      'The screen size of the phone used to open the page',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Perbedaan fungsi utama antara angka dan grafik garis pada dashboard monitoring suhu adalah ...',
+    'question': 'Perbedaan fungsi utama antara angka dan grafik garis pada dashboard monitoring suhu adalah ...',
+    'questionEn': 'What is the main difference between numbers and line graphs on a temperature monitoring dashboard?',
     'options': [
       'Angka menunjukkan nilai saat ini, grafik menunjukkan tren',
       'Angka menyimpan data lama, grafik menghapus data baru',
       'Angka membaca sensor langsung, grafik mengirim ke cloud',
       'Angka mengatur batas alarm, grafik mengukur kelembapan',
+    ],
+    'optionsEn': [
+      'Numbers show the current value, while graphs show trends',
+      'Numbers store old data, while graphs delete new data',
+      'Numbers read the sensor directly, while graphs send data to the cloud',
+      'Numbers set alarm thresholds, while graphs measure humidity',
     ],
     'correctAnswer': 0,
   },

@@ -1,351 +1,495 @@
 const List<Map<String, dynamic>> meeting2PostTestQuestions = [
   {
     'id': 1,
-    'question':
-        'Dalam sistem monitoring ruangan, DHT22 menunjukkan nilai suhu dan kelembapan. Data tersebut merupakan ...',
+    'question': 'Dalam sistem monitoring ruangan, DHT22 menunjukkan nilai suhu dan kelembapan. Data tersebut merupakan ...',
+    'questionEn': 'In a room monitoring system, the DHT22 displays temperature and humidity values. This data represents ...',
     'options': [
       'Perintah untuk menyalakan sensor',
       'Data hasil pengukuran kondisi fisik',
       'Alamat IP ESP32',
       'Informasi autentikasi cloud',
     ],
+    'optionsEn': [
+      'A command to turn on the sensor',
+      'Data obtained from measuring physical conditions',
+      'The ESP32 IP address',
+      'Cloud authentication information',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Data tersebut merupakan hasil pengukuran kondisi fisik lingkungan, karena DHT22 membaca suhu dan kelembapan udara lalu menghasilkan nilai yang dapat dibaca dan diproses oleh ESP32.',
+    'explanation': 'Data tersebut merupakan hasil pengukuran kondisi fisik lingkungan, karena DHT22 membaca suhu dan kelembapan udara lalu menghasilkan nilai yang dapat dibaca dan diproses oleh ESP32.',
+    'explanationEn': 'This data represents measurements of physical environmental conditions because the DHT22 reads air temperature and humidity and produces values that can be read and processed by the ESP32.',
   },
   {
     'id': 2,
-    'question':
-        'ESP32 berjalan, tetapi Serial Monitor tidak menampilkan nilai dari DHT22. Pemeriksaan yang paling relevan adalah ...',
+    'question': 'ESP32 berjalan, tetapi Serial Monitor tidak menampilkan nilai dari DHT22. Pemeriksaan yang paling relevan adalah ...',
+    'questionEn': 'The ESP32 is running, but the Serial Monitor does not display values from the DHT22. The most relevant checks are ...',
     'options': [
       'Warna latar belakang dashboard',
       'Nama pengguna pada cloud',
       'Kesesuaian pin sensor, konfigurasi program, dan inisialisasi sensor',
       'Ukuran layar komputer',
     ],
+    'optionsEn': [
+      'The dashboard background color',
+      'The cloud username',
+      'Sensor pin compatibility, program configuration, and sensor initialization',
+      'The computer screen size',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Pemeriksaan perlu difokuskan pada kesesuaian pin sensor, konfigurasi program, dan inisialisasi DHT22, karena kesalahan pada rangkaian atau pengaturan program dapat menyebabkan ESP32 gagal membaca data dari sensor.',
+    'explanation': 'Pemeriksaan perlu difokuskan pada kesesuaian pin sensor, konfigurasi program, dan inisialisasi DHT22, karena kesalahan pada rangkaian atau pengaturan program dapat menyebabkan ESP32 gagal membaca data dari sensor.',
+    'explanationEn': 'The checks should focus on sensor pin compatibility, program configuration, and DHT22 initialization because wiring or program configuration errors can prevent the ESP32 from reading sensor data.',
   },
   {
     'id': 3,
     'question':
         'Apa yang paling tepat menjelaskan hubungan antara sensor dan ESP32?',
+    'questionEn': 'Which statement best describes the relationship between a sensor and the ESP32?',
     'options': [
       'Sensor mengukur kondisi fisik, kemudian ESP32 membaca dan memproses hasilnya sesuai program',
       'ESP32 mengukur suhu secara langsung tanpa sensor',
       'Sensor menyimpan program yang dijalankan ESP32',
       'ESP32 hanya berfungsi untuk menampilkan grafik',
     ],
+    'optionsEn': [
+      'The sensor measures physical conditions, then the ESP32 reads and processes the results according to the program',
+      'The ESP32 measures temperature directly without a sensor',
+      'The sensor stores the program executed by the ESP32',
+      'The ESP32 only functions to display graphs',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Sensor bertugas mengukur kondisi fisik lingkungan, sedangkan ESP32 membaca dan memproses hasil pengukuran sesuai instruksi program. Data dari sensor menjadi masukan bagi ESP32 untuk diolah lebih lanjut.',
+    'explanation': 'Sensor bertugas mengukur kondisi fisik lingkungan, sedangkan ESP32 membaca dan memproses hasil pengukuran sesuai instruksi program. Data dari sensor menjadi masukan bagi ESP32 untuk diolah lebih lanjut.',
+    'explanationEn': 'The sensor measures physical environmental conditions, while the ESP32 reads and processes the measurement results according to the program instructions. The sensor data serves as input for the ESP32 to process further.',
   },
   {
     'id': 4,
-    'question':
-        'Mengapa nilai sensor perlu diperiksa terlebih dahulu melalui Serial Monitor sebelum dikirim ke cloud?',
+    'question': 'Mengapa nilai sensor perlu diperiksa terlebih dahulu melalui Serial Monitor sebelum dikirim ke cloud?',
+    'questionEn': 'Why should sensor values be checked through the Serial Monitor before being sent to the cloud?',
     'options': [
       'Agar perangkat tidak perlu menggunakan jaringan',
       'Agar data otomatis tersimpan di dashboard',
       'Agar MQTT dapat dihapus dari program',
       'Untuk memastikan proses pembacaan sensor bekerja sebelum menelusuri masalah komunikasi jaringan',
     ],
+    'optionsEn': [
+      'So the device does not need to use a network',
+      'So the data is automatically stored on the dashboard',
+      'So MQTT can be removed from the program',
+      'To ensure that sensor readings work before troubleshooting network communication problems',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Nilai sensor perlu diperiksa melalui Serial Monitor untuk memastikan proses pembacaan data berjalan dengan baik sebelum menguji komunikasi jaringan. Dengan begitu, jika data tidak sampai ke cloud, pemeriksaan dapat difokuskan pada proses pengiriman tanpa mengabaikan kemungkinan masalah pada pembacaan sensor.',
+    'explanation': 'Nilai sensor perlu diperiksa melalui Serial Monitor untuk memastikan proses pembacaan data berjalan dengan baik sebelum menguji komunikasi jaringan. Dengan begitu, jika data tidak sampai ke cloud, pemeriksaan dapat difokuskan pada proses pengiriman tanpa mengabaikan kemungkinan masalah pada pembacaan sensor.',
+    'explanationEn': 'Sensor values should be checked through the Serial Monitor to ensure that data reading works properly before testing network communication. If the data does not reach the cloud, troubleshooting can then focus on the transmission process without overlooking possible sensor reading problems.',
   },
   {
     'id': 5,
-    'question':
-        'Dalam MQTT, perangkat yang menerbitkan data suhu ke topik tertentu disebut ...',
+    'question': 'Dalam MQTT, perangkat yang menerbitkan data suhu ke topik tertentu disebut ...',
+    'questionEn': 'In MQTT, a device that publishes temperature data to a specific topic is called a ...',
     'options': [
       'Subscriber',
       'Publisher',
       'Dashboard designer',
       'Database administrator',
     ],
+    'optionsEn': [
+      'Subscriber',
+      'Publisher',
+      'Dashboard designer',
+      'Database administrator',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Perangkat tersebut disebut publisher, karena publisher merupakan pihak yang mengirimkan pesan, misalnya data suhu dari ESP32 ke broker MQTT melalui topik yang ditentukan.',
+    'explanation': 'Perangkat tersebut disebut publisher, karena publisher merupakan pihak yang mengirimkan pesan, misalnya data suhu dari ESP32 ke broker MQTT melalui topik yang ditentukan.',
+    'explanationEn': 'The device is called a publisher because a publisher sends messages, such as temperature data from the ESP32 to an MQTT broker through a specified topic.',
   },
   {
     'id': 6,
     'question': 'Pada arsitektur MQTT, fungsi broker adalah ...',
+    'questionEn': 'In MQTT architecture, the function of a broker is to ...',
     'options': [
       'Mengukur suhu dan kelembapan secara langsung',
       'Mengubah rangkaian ESP32 menjadi sensor',
       'Menerima pesan dari publisher dan meneruskannya kepada subscriber yang sesuai',
       'Menggantikan semua program pada mikrokontroler',
     ],
+    'optionsEn': [
+      'Measure temperature and humidity directly',
+      'Turn the ESP32 circuit into a sensor',
+      'Receive messages from publishers and forward them to the appropriate subscribers',
+      'Replace all programs on the microcontroller',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Broker berfungsi menerima pesan dari publisher dan meneruskannya kepada subscriber yang sesuai. Broker menjadi perantara komunikasi sehingga perangkat penerima tidak harus berkomunikasi secara langsung dengan perangkat pengirim.',
+    'explanation': 'Broker berfungsi menerima pesan dari publisher dan meneruskannya kepada subscriber yang sesuai. Broker menjadi perantara komunikasi sehingga perangkat penerima tidak harus berkomunikasi secara langsung dengan perangkat pengirim.',
+    'explanationEn': 'A broker receives messages from publishers and forwards them to the appropriate subscribers. It acts as a communication intermediary, so receiving devices do not need to communicate directly with sending devices.',
   },
   {
     'id': 7,
-    'question':
-        'Sebuah aplikasi berlangganan pada topik ruangan/suhu. Data suhu dapat diterima jika ...',
+    'question': 'Sebuah aplikasi berlangganan pada topik ruangan/suhu. Data suhu dapat diterima jika ...',
+    'questionEn': 'An application subscribes to the ruangan/suhu topic. Temperature data can be received if ...',
     'options': [
       'Publisher mengirim pesan pada topik yang sesuai dan broker meneruskannya kepada subscriber',
       'Sensor terhubung ke LED tanpa ESP32',
       'Dashboard hanya membuka gambar statis',
       'Publisher dan subscriber menggunakan nama topik yang berbeda',
     ],
+    'optionsEn': [
+      'The publisher sends a message to the matching topic and the broker forwards it to the subscriber',
+      'The sensor is connected to an LED without an ESP32',
+      'The dashboard only opens static images',
+      'The publisher and subscriber use different topic names',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Data suhu dapat diterima ketika publisher mengirimkan pesan melalui topik ruangan/suhu dan broker meneruskannya kepada aplikasi yang berlangganan pada topik tersebut. Kesamaan topik penting agar pesan dapat disalurkan kepada penerima yang tepat.',
+    'explanation': 'Data suhu dapat diterima ketika publisher mengirimkan pesan melalui topik ruangan/suhu dan broker meneruskannya kepada aplikasi yang berlangganan pada topik tersebut. Kesamaan topik penting agar pesan dapat disalurkan kepada penerima yang tepat.',
+    'explanationEn': 'Temperature data can be received when the publisher sends a message through the ruangan/suhu topic and the broker forwards it to the application subscribed to that topic. Matching topics are important so messages can be delivered to the correct recipients.',
   },
   {
     'id': 8,
-    'question':
-        'ESP32 berhasil membaca data DHT22, tetapi aplikasi MQTT tidak menerima data. Penyebab yang paling masuk akal adalah ...',
+    'question': 'ESP32 berhasil membaca data DHT22, tetapi aplikasi MQTT tidak menerima data. Penyebab yang paling masuk akal adalah ...',
+    'questionEn': 'The ESP32 successfully reads data from the DHT22, but the MQTT application does not receive the data. The most likely cause is ...',
     'options': [
       'Suhu ruangan terlalu rendah untuk dibaca sensor',
       'LED tidak berkedip satu detik sekali',
       'Nama variabel suhu terlalu pendek',
       'Konfigurasi broker, koneksi jaringan, topik, atau proses publish bermasalah',
     ],
+    'optionsEn': [
+      'The room temperature is too low for the sensor to read',
+      'The LED does not blink once per second',
+      'The temperature variable name is too short',
+      'There is a problem with the broker configuration, network connection, topic, or publishing process',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Masalah kemungkinan terdapat pada konfigurasi broker, koneksi jaringan, topik, atau proses publish, karena keberhasilan membaca sensor belum menjamin data berhasil dikirim. Komunikasi MQTT juga bergantung pada koneksi dan konfigurasi pengiriman pesan yang tepat.',
+    'explanation': 'Masalah kemungkinan terdapat pada konfigurasi broker, koneksi jaringan, topik, atau proses publish, karena keberhasilan membaca sensor belum menjamin data berhasil dikirim. Komunikasi MQTT juga bergantung pada koneksi dan konfigurasi pengiriman pesan yang tepat.',
+    'explanationEn': 'The problem is likely related to the broker configuration, network connection, topic, or publishing process because successfully reading the sensor does not guarantee that the data has been sent. MQTT communication also depends on a proper connection and message transmission configuration.',
   },
   {
     'id': 9,
-    'question':
-        'Mengapa nama topik MQTT perlu diperhatikan ketika mengirim dan menerima data?',
+    'question': 'Mengapa nama topik MQTT perlu diperhatikan ketika mengirim dan menerima data?',
+    'questionEn': 'Why should MQTT topic names be considered when sending and receiving data?',
     'options': [
       'Topik menentukan warna grafik yang digunakan',
       'Topik membantu mengelompokkan pesan agar publisher dan subscriber menggunakan kanal pesan yang sesuai',
       'Topik menggantikan alamat jaringan dan koneksi broker',
       'Topik menentukan pin fisik sensor pada ESP32',
     ],
+    'optionsEn': [
+      'Topics determine the color of the graph being used',
+      'Topics help organize messages so publishers and subscribers use the appropriate message channel',
+      'Topics replace network addresses and broker connections',
+      'Topics determine the physical sensor pins on the ESP32',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Topik membantu mengelompokkan pesan agar publisher dan subscriber menggunakan kanal pesan yang sesuai. Topik menjadi acuan bagi broker untuk meneruskan pesan kepada subscriber yang berlangganan pada topik tersebut.',
+    'explanation': 'Topik membantu mengelompokkan pesan agar publisher dan subscriber menggunakan kanal pesan yang sesuai. Topik menjadi acuan bagi broker untuk meneruskan pesan kepada subscriber yang berlangganan pada topik tersebut.',
+    'explanationEn': 'Topics help organize messages so publishers and subscribers use the appropriate message channel. The topic serves as a reference for the broker to forward messages to subscribers subscribed to that topic.',
   },
   {
     'id': 10,
-    'question':
-        'Dalam simulasi monitoring, nilai suhu berubah di Serial Monitor tetapi tidak muncul pada layanan penerima MQTT. Urutan pemeriksaan yang paling tepat adalah ...',
+    'question': 'Dalam simulasi monitoring, nilai suhu berubah di Serial Monitor tetapi tidak muncul pada layanan penerima MQTT. Urutan pemeriksaan yang paling tepat adalah ...',
+    'questionEn': 'In a monitoring simulation, the temperature value changes in the Serial Monitor but does not appear in the MQTT receiving service. The most appropriate troubleshooting sequence is to ...',
     'options': [
       'Membuat dashboard baru tanpa memeriksa komunikasi',
       'Mengganti DHT22 meskipun pembacaannya benar',
       'Memeriksa koneksi jaringan, alamat dan port broker, autentikasi jika diperlukan, serta nama topik',
       'Menghapus semua data sensor dan menghentikan simulasi',
     ],
+    'optionsEn': [
+      'Create a new dashboard without checking communication',
+      'Replace the DHT22 even though its readings are correct',
+      'Check the network connection, broker address and port, authentication if required, and topic name',
+      'Delete all sensor data and stop the simulation',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Pemeriksaan sebaiknya dimulai dari koneksi jaringan, dilanjutkan dengan alamat dan port broker, autentikasi jika diperlukan, serta kesesuaian nama topik dan proses publish. Karena perubahan nilai suhu sudah terlihat di Serial Monitor, pembacaan sensor telah menghasilkan data sehingga pemeriksaan selanjutnya perlu difokuskan pada jalur komunikasi MQTT.',
+    'explanation': 'Pemeriksaan sebaiknya dimulai dari koneksi jaringan, dilanjutkan dengan alamat dan port broker, autentikasi jika diperlukan, serta kesesuaian nama topik dan proses publish. Karena perubahan nilai suhu sudah terlihat di Serial Monitor, pembacaan sensor telah menghasilkan data sehingga pemeriksaan selanjutnya perlu difokuskan pada jalur komunikasi MQTT.',
+    'explanationEn': 'Troubleshooting should begin with the network connection, followed by the broker address and port, authentication if required, and the topic name and publishing process. Since temperature changes are already visible in the Serial Monitor, the sensor has successfully produced data, so the next checks should focus on the MQTT communication path.',
   },
   {
     'id': 11,
-    'question':
-        'Sebuah lampu taman otomatis dirancang agar menyala saat kondisi lingkungan mulai gelap. Sensor yang paling sesuai untuk mendeteksi intensitas cahaya tersebut adalah ...',
+    'question': 'Sebuah lampu taman otomatis dirancang agar menyala saat kondisi lingkungan mulai gelap. Sensor yang paling sesuai untuk mendeteksi intensitas cahaya tersebut adalah ...',
+    'questionEn': 'An automatic garden light is designed to turn on when the environment becomes dark. Which sensor is most suitable for detecting light intensity?',
     'options': [
       'LDR (Light Dependent Resistor)',
       'HC-SR04',
       'DHT22',
       'PIR (Passive Infrared)',
     ],
+    'optionsEn': [
+      'LDR (Light Dependent Resistor)',
+      'HC-SR04',
+      'DHT22',
+      'PIR (Passive Infrared)',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'LDR (Light Dependent Resistor) adalah sensor cahaya yang nilai resistansinya berubah sesuai dengan intensitas cahaya di lingkungan sekitar, sehingga sering digunakan pada sistem lampu otomatis.',
+    'explanation': 'LDR (Light Dependent Resistor) adalah sensor cahaya yang nilai resistansinya berubah sesuai dengan intensitas cahaya di lingkungan sekitar, sehingga sering digunakan pada sistem lampu otomatis.',
+    'explanationEn': 'An LDR (Light Dependent Resistor) is a light sensor whose resistance changes according to the intensity of surrounding light, making it commonly used in automatic lighting systems.',
   },
   {
     'id': 12,
-    'question':
-        'Sensor jarak HC-SR04 banyak digunakan pada sistem parkir dan robot penghindar rintangan. Cara kerja sensor ini dalam memperkirakan jarak objek adalah ...',
+    'question': 'Sensor jarak HC-SR04 banyak digunakan pada sistem parkir dan robot penghindar rintangan. Cara kerja sensor ini dalam memperkirakan jarak objek adalah ...',
+    'questionEn': 'The HC-SR04 distance sensor is widely used in parking systems and obstacle-avoiding robots. How does this sensor estimate the distance to an object?',
     'options': [
       'Mengukur perubahan resistansi akibat intensitas cahaya',
       'Mendeteksi kadar uap air di udara',
       'Menggunakan gelombang ultrasonik berdasarkan waktu tempuh gelombang yang dipantulkan kembali',
       'Mengukur radiasi inframerah dari tubuh manusia',
     ],
+    'optionsEn': [
+      'Measuring resistance changes caused by light intensity',
+      'Detecting the amount of water vapor in the air',
+      'Using ultrasonic waves based on the travel time of the reflected waves',
+      'Measuring infrared radiation from the human body',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'HC-SR04 menggunakan gelombang ultrasonik untuk memperkirakan jarak antara sensor dan objek berdasarkan waktu tempuh gelombang yang dipantulkan kembali ke sensor.',
+    'explanation': 'HC-SR04 menggunakan gelombang ultrasonik untuk memperkirakan jarak antara sensor dan objek berdasarkan waktu tempuh gelombang yang dipantulkan kembali ke sensor.',
+    'explanationEn': 'The HC-SR04 uses ultrasonic waves to estimate the distance between the sensor and an object based on the travel time of the waves reflected back to the sensor.',
   },
   {
     'id': 13,
-    'question':
-        'Pernyataan yang paling tepat mengenai cara kerja sensor gerak PIR (Passive Infrared) adalah ...',
+    'question': 'Pernyataan yang paling tepat mengenai cara kerja sensor gerak PIR (Passive Infrared) adalah ...',
+    'questionEn': 'Which statement most accurately describes how a PIR (Passive Infrared) motion sensor works?',
     'options': [
       'Mengukur jarak objek secara pasti dalam satuan sentimeter',
       'Mendeteksi perubahan radiasi inframerah dari objek, seperti manusia, di area tertentu',
       'Mengukur suhu dan kelembapan udara secara bersamaan',
       'Menghitung tingkat kecerahan cahaya matahari',
     ],
+    'optionsEn': [
+      'Measuring the exact distance to an object in centimeters',
+      'Detecting changes in infrared radiation from objects, such as people, in a certain area',
+      'Measuring air temperature and humidity simultaneously',
+      'Calculating the brightness level of sunlight',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Sensor PIR tidak mengukur jarak secara langsung, melainkan mendeteksi adanya pergerakan di area tertentu melalui perubahan radiasi inframerah dari objek seperti manusia.',
+    'explanation': 'Sensor PIR tidak mengukur jarak secara langsung, melainkan mendeteksi adanya pergerakan di area tertentu melalui perubahan radiasi inframerah dari objek seperti manusia.',
+    'explanationEn': 'A PIR sensor does not measure distance directly. Instead, it detects movement in a certain area through changes in infrared radiation from objects such as people.',
   },
   {
     'id': 14,
-    'question':
-        'Jika sebuah proyek bertujuan mengukur jarak kendaraan di area parkir sekaligus memantau suhu ruangan, kombinasi sensor yang paling tepat adalah ...',
+    'question': 'Jika sebuah proyek bertujuan mengukur jarak kendaraan di area parkir sekaligus memantau suhu ruangan, kombinasi sensor yang paling tepat adalah ...',
+    'questionEn': 'If a project aims to measure vehicle distance in a parking area while also monitoring room temperature, which sensor combination is most appropriate?',
     'options': [
       'LDR dan PIR',
       'PIR dan DHT22',
       'LDR dan DHT22',
       'HC-SR04 dan DHT22',
     ],
+    'optionsEn': [
+      'LDR and PIR',
+      'PIR and DHT22',
+      'LDR and DHT22',
+      'HC-SR04 and DHT22',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'HC-SR04 digunakan untuk mengukur jarak objek (seperti pada sistem parkir), sedangkan DHT22 digunakan untuk mengukur suhu dan kelembapan udara ruangan.',
+    'explanation': 'HC-SR04 digunakan untuk mengukur jarak objek (seperti pada sistem parkir), sedangkan DHT22 digunakan untuk mengukur suhu dan kelembapan udara ruangan.',
+    'explanationEn': 'The HC-SR04 is used to measure the distance to objects, such as in a parking system, while the DHT22 measures room air temperature and humidity.',
   },
   {
     'id': 15,
-    'question':
-        'Apa fungsi utama fasilitas Serial Monitor pada Arduino IDE saat mengembangkan proyek sensor dengan ESP32?',
+    'question': 'Apa fungsi utama fasilitas Serial Monitor pada Arduino IDE saat mengembangkan proyek sensor dengan ESP32?',
+    'questionEn': 'What is the main function of the Serial Monitor feature in the Arduino IDE when developing an ESP32 sensor project?',
     'options': [
       'Menampilkan pesan atau data dari program saat perangkat berjalan untuk memeriksa kinerja sensor dan program',
       'Mengirimkan data langsung ke dashboard web tanpa koneksi internet',
       'Menggantikan peran mikrokontroler dalam mengolah sinyal sensor',
       'Menyimpan riwayat data sensor ke layanan cloud secara permanen',
     ],
+    'optionsEn': [
+      'Displaying messages or data from the program while the device is running to check sensor and program performance',
+      'Sending data directly to a web dashboard without an internet connection',
+      'Replacing the microcontroller in processing sensor signals',
+      'Permanently storing sensor data history in a cloud service',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Serial Monitor merupakan fasilitas pada Arduino IDE yang menampilkan pesan atau data dari program saat perangkat berjalan, sehingga membantu memastikan pembacaan sensor dan program bekerja sesuai harapan.',
+    'explanation': 'Serial Monitor merupakan fasilitas pada Arduino IDE yang menampilkan pesan atau data dari program saat perangkat berjalan, sehingga membantu memastikan pembacaan sensor dan program bekerja sesuai harapan.',
+    'explanationEn': 'The Serial Monitor is a feature in the Arduino IDE that displays messages or data from a program while the device is running. It helps verify that sensor readings and the program are working as expected.',
   },
   {
     'id': 16,
-    'question':
-        'Urutan alur pembacaan data sensor lokal pada proyek monitoring sebelum dikirim ke jaringan adalah ...',
+    'question': 'Urutan alur pembacaan data sensor lokal pada proyek monitoring sebelum dikirim ke jaringan adalah ...',
+    'questionEn': 'What is the correct sequence for reading local sensor data in a monitoring project before sending it over a network?',
     'options': [
       'Serial Monitor → ESP32 → DHT22',
       'ESP32 → Serial Monitor → DHT22',
       'DHT22 → ESP32 → Serial Monitor',
       'DHT22 → Serial Monitor → ESP32',
     ],
+    'optionsEn': [
+      'Serial Monitor → ESP32 → DHT22',
+      'ESP32 → Serial Monitor → DHT22',
+      'DHT22 → ESP32 → Serial Monitor',
+      'DHT22 → Serial Monitor → ESP32',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Alur pembacaan data lokal yaitu sensor DHT22 membaca suhu dan kelembapan, ESP32 memproses hasil pembacaan tersebut, lalu data ditampilkan melalui Serial Monitor.',
+    'explanation': 'Alur pembacaan data lokal yaitu sensor DHT22 membaca suhu dan kelembapan, ESP32 memproses hasil pembacaan tersebut, lalu data ditampilkan melalui Serial Monitor.',
+    'explanationEn': 'The local data reading process begins when the DHT22 sensor reads temperature and humidity. The ESP32 then processes the readings, and the data is displayed through the Serial Monitor.',
   },
   {
     'id': 17,
     'question':
         'Dalam komunikasi IoT, apa yang dimaksud dengan protokol komunikasi?',
+    'questionEn':
+        'In IoT communication, what is meant by a communication protocol?',
     'options': [
       'Kabel fisik yang menghubungkan pin sensor dengan ESP32',
       'Aturan yang digunakan perangkat untuk bertukar data agar pengiriman dan penerimaan dapat dipahami bersama',
       'Komponen perangkat keras yang mengubah kondisi fisik menjadi sinyal listrik',
       'Tampilan grafik untuk mengamati perubahan suhu ruangan',
     ],
+    'optionsEn': [
+      'A physical cable connecting sensor pins to the ESP32',
+      'Rules used by devices to exchange data so that transmission and reception can be understood by all devices',
+      'A hardware component that converts physical conditions into electrical signals',
+      'A graphical display for observing changes in room temperature',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Protokol komunikasi adalah aturan yang digunakan perangkat untuk bertukar data, sehingga menentukan bagaimana data dikirim, diterima, dan dipahami oleh perangkat yang saling berkomunikasi.',
+    'explanation': 'Protokol komunikasi adalah aturan yang digunakan perangkat untuk bertukar data, sehingga menentukan bagaimana data dikirim, diterima, dan dipahami oleh perangkat yang saling berkomunikasi.',
+    'explanationEn': 'A communication protocol is a set of rules used by devices to exchange data. It determines how data is sent, received, and understood by communicating devices.',
   },
   {
     'id': 18,
-    'question':
-        'Pada mekanisme publish-subscribe dalam MQTT, pihak yang berlangganan pada suatu topic untuk menerima pesan dari broker disebut ...',
-    'options': [
-      'Publisher',
-      'Sensor',
-      'Broker',
-      'Subscriber',
-    ],
+    'question': 'Pada mekanisme publish-subscribe dalam MQTT, pihak yang berlangganan pada suatu topic untuk menerima pesan dari broker disebut ...',
+    'questionEn': 'In the MQTT publish-subscribe mechanism, the party that subscribes to a topic to receive messages from the broker is called a ...',
+    'options': ['Publisher', 'Sensor', 'Broker', 'Subscriber'],
+    'optionsEn': ['Publisher', 'Sensor', 'Broker', 'Subscriber'],
     'correctAnswer': 3,
-    'explanation':
-        'Subscriber adalah perangkat atau aplikasi yang berlangganan pada suatu topic untuk menerima pesan yang diteruskan oleh broker MQTT.',
+    'explanation': 'Subscriber adalah perangkat atau aplikasi yang berlangganan pada suatu topic untuk menerima pesan yang diteruskan oleh broker MQTT.',
+    'explanationEn': 'A subscriber is a device or application that subscribes to a topic to receive messages forwarded by the MQTT broker.',
   },
   {
     'id': 19,
-    'question':
-        'Data suhu dari DHT22 sudah berhasil tampil pada Serial Monitor. Kesimpulan yang paling tepat mengenai pengiriman data melalui MQTT adalah ...',
+    'question': 'Data suhu dari DHT22 sudah berhasil tampil pada Serial Monitor. Kesimpulan yang paling tepat mengenai pengiriman data melalui MQTT adalah ...',
+    'questionEn': 'Temperature data from the DHT22 is already displayed successfully in the Serial Monitor. What is the most appropriate conclusion about sending data through MQTT?',
     'options': [
       'Membaca sensor dan menampilkannya di Serial Monitor belum berarti data sudah terkirim melalui MQTT karena MQTT tetap membutuhkan koneksi jaringan dan konfigurasi broker',
       'Data pasti sudah otomatis tersimpan di broker MQTT karena Serial Monitor aktif',
       'ESP32 tidak lagi memerlukan koneksi Wi-Fi untuk mengirim pesan MQTT',
       'Topik MQTT akan dibuat secara otomatis oleh sensor DHT22',
     ],
+    'optionsEn': [
+      'Reading the sensor and displaying its data in the Serial Monitor does not mean the data has been sent through MQTT, because MQTT still requires a network connection and broker configuration',
+      'The data is automatically stored in the MQTT broker because the Serial Monitor is active',
+      'The ESP32 no longer needs a Wi-Fi connection to send MQTT messages',
+      'The MQTT topic is automatically created by the DHT22 sensor',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Menampilkan data pada Serial Monitor hanya membuktikan pembacaan sensor berjalan secara lokal, belum berarti data dikirim melalui MQTT. Pengiriman MQTT membutuhkan koneksi jaringan dan konfigurasi broker yang sesuai.',
+    'explanation': 'Menampilkan data pada Serial Monitor hanya membuktikan pembacaan sensor berjalan secara lokal, belum berarti data dikirim melalui MQTT. Pengiriman MQTT membutuhkan koneksi jaringan dan konfigurasi broker yang sesuai.',
+    'explanationEn': 'Displaying data in the Serial Monitor only proves that local sensor reading is working; it does not mean that the data has been sent through MQTT. MQTT transmission requires a network connection and the appropriate broker configuration.',
   },
   {
     'id': 20,
-    'question':
-        'Mengapa mekanisme publish-subscribe dengan broker pada MQTT memudahkan komunikasi antarperangkat IoT?',
+    'question': 'Mengapa mekanisme publish-subscribe dengan broker pada MQTT memudahkan komunikasi antarperangkat IoT?',
+    'questionEn': 'Why does the MQTT publish-subscribe mechanism with a broker make communication between IoT devices easier?',
     'options': [
       'Karena sensor dapat mengirimkan data tanpa menggunakan mikrokontroler',
       'Karena broker menghapus kebutuhan akan nama topic pada setiap pesan',
       'Karena publisher dan subscriber tidak perlu berkomunikasi langsung, cukup terhubung ke broker melalui topic yang sesuai',
       'Karena MQTT hanya bekerja melalui kabel serial tanpa jaringan',
     ],
+    'optionsEn': [
+      'Because sensors can send data without using a microcontroller',
+      'Because the broker removes the need for topic names in every message',
+      'Because publishers and subscribers do not need to communicate directly; they only need to connect to the broker through the appropriate topic',
+      'Because MQTT only works through serial cables without a network',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Dengan adanya broker, publisher mengirim pesan ke topic tertentu dan broker meneruskannya kepada subscriber yang berlangganan pada topic tersebut, sehingga pengirim dan penerima tidak harus berkomunikasi secara langsung.',
+    'explanation': 'Dengan adanya broker, publisher mengirim pesan ke topic tertentu dan broker meneruskannya kepada subscriber yang berlangganan pada topic tersebut, sehingga pengirim dan penerima tidak harus berkomunikasi secara langsung.',
+    'explanationEn': 'With a broker, publishers send messages to specific topics, and the broker forwards them to subscribers subscribed to those topics. This means senders and receivers do not have to communicate directly.',
   },
   {
     'id': 21,
-    'question':
-        'Sebuah robot dirancang agar mampu berhenti secara otomatis ketika ada dinding di depannya, sedangkan lampu teras dirancang menyala saat malam tiba. Pasangan sensor yang paling tepat untuk kedua kebutuhan tersebut secara berurutan adalah ...',
+    'question': 'Sebuah robot dirancang agar mampu berhenti secara otomatis ketika ada dinding di depannya, sedangkan lampu teras dirancang menyala saat malam tiba. Pasangan sensor yang paling tepat untuk kedua kebutuhan tersebut secara berurutan adalah ...',
+    'questionEn': 'A robot is designed to stop automatically when there is a wall in front of it, while a porch light is designed to turn on at night. Which sensor pair is most appropriate for these two needs, respectively?',
     'options': [
       'PIR untuk robot dan DHT22 untuk lampu teras',
       'HC-SR04 untuk robot dan LDR untuk lampu teras',
       'LDR untuk robot dan HC-SR04 untuk lampu teras',
       'DHT22 untuk robot dan PIR untuk lampu teras',
     ],
+    'optionsEn': [
+      'PIR for the robot and DHT22 for the porch light',
+      'HC-SR04 for the robot and LDR for the porch light',
+      'LDR for the robot and HC-SR04 for the porch light',
+      'DHT22 for the robot and PIR for the porch light',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Sensor jarak ultrasonik HC-SR04 cocok untuk mendeteksi jarak halangan pada robot, sedangkan sensor cahaya LDR cocok untuk mendeteksi tingkat kegelapan pada lampu otomatis.',
+    'explanation': 'Sensor jarak ultrasonik HC-SR04 cocok untuk mendeteksi jarak halangan pada robot, sedangkan sensor cahaya LDR cocok untuk mendeteksi tingkat kegelapan pada lampu otomatis.',
+    'explanationEn': 'The HC-SR04 ultrasonic distance sensor is suitable for detecting obstacles in front of a robot, while the LDR light sensor is suitable for detecting darkness in an automatic lighting system.',
   },
   {
     'id': 22,
-    'question':
-        'Perbedaan mendasar antara cara kerja sensor HC-SR04 dan sensor PIR saat mendeteksi objek di sekitarnya adalah ...',
+    'question': 'Perbedaan mendasar antara cara kerja sensor HC-SR04 dan sensor PIR saat mendeteksi objek di sekitarnya adalah ...',
+    'questionEn': 'What is the fundamental difference between how HC-SR04 and PIR sensors detect objects around them?',
     'options': [
       'HC-SR04 mengukur jarak lewat pantulan ultrasonik, sedangkan PIR mendeteksi perubahan radiasi inframerah',
       'HC-SR04 mengukur intensitas cahaya ruangan, sedangkan PIR mengukur kadar uap air di udara terbuka',
       'HC-SR04 mendeteksi suhu tubuh manusia, sedangkan PIR menghitung waktu tempuh gelombang suara',
       'HC-SR04 hanya bekerja di ruangan gelap, sedangkan PIR hanya bekerja jika menyentuh objek langsung',
     ],
+    'optionsEn': [
+      'HC-SR04 measures distance through ultrasonic reflections, while PIR detects changes in infrared radiation',
+      'HC-SR04 measures room light intensity, while PIR measures water vapor in the open air',
+      'HC-SR04 detects human body temperature, while PIR calculates the travel time of sound waves',
+      'HC-SR04 only works in dark rooms, while PIR only works when it directly touches an object',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'HC-SR04 menggunakan gelombang ultrasonik untuk memperkirakan jarak objek berdasarkan waktu pantulan, sedangkan PIR mendeteksi perubahan radiasi inframerah dari objek seperti manusia tanpa mengukur jarak secara langsung.',
+    'explanation': 'HC-SR04 menggunakan gelombang ultrasonik untuk memperkirakan jarak objek berdasarkan waktu pantulan, sedangkan PIR mendeteksi perubahan radiasi inframerah dari objek seperti manusia tanpa mengukur jarak secara langsung.',
+    'explanationEn': 'The HC-SR04 uses ultrasonic waves to estimate an object’s distance based on the reflection time, while PIR detects changes in infrared radiation from objects such as people without measuring distance directly.',
   },
   {
     'id': 23,
-    'question':
-        'Seorang siswa ingin membuat sistem keamanan yang memberi sinyal ketika ada seseorang berjalan melewati lorong pada malam hari. Sensor yang paling sesuai digunakan adalah ...',
+    'question': 'Seorang siswa ingin membuat sistem keamanan yang memberi sinyal ketika ada seseorang berjalan melewati lorong pada malam hari. Sensor yang paling sesuai digunakan adalah ...',
+    'questionEn': 'A student wants to create a security system that sends a signal when someone walks through a hallway at night. Which sensor is most suitable?',
     'options': [
       'Sensor DHT22 karena dapat membaca perubahan suhu ruangan',
       'Sensor LDR karena mampu membedakan terang dan gelap',
       'Sensor PIR karena mendeteksi pergerakan berbasis inframerah',
       'Sensor kelembapan tanah karena mendeteksi pijakan kaki',
     ],
+    'optionsEn': [
+      'DHT22 sensor because it can read changes in room temperature',
+      'LDR sensor because it can distinguish between light and darkness',
+      'PIR sensor because it detects movement based on infrared radiation',
+      'Soil moisture sensor because it detects footsteps',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Sensor PIR (Passive Infrared) dirancang untuk mendeteksi adanya pergerakan objek yang memancarkan radiasi inframerah, seperti manusia yang melintas di area tertentu.',
+    'explanation': 'Sensor PIR (Passive Infrared) dirancang untuk mendeteksi adanya pergerakan objek yang memancarkan radiasi inframerah, seperti manusia yang melintas di area tertentu.',
+    'explanationEn': 'A PIR (Passive Infrared) sensor is designed to detect movement from objects that emit infrared radiation, such as a person passing through a certain area.',
   },
   {
     'id': 24,
-    'question':
-        'Pada sistem monitoring ruangan berbasis MQTT, ESP32 mengirimkan data ke topic "ruangan/kelembapan", namun aplikasi penerima berlangganan pada topic "ruangan/suhu". Dampak dari kondisi ini adalah ...',
+    'question': 'Pada sistem monitoring ruangan berbasis MQTT, ESP32 mengirimkan data ke topic "ruangan/kelembapan", namun aplikasi penerima berlangganan pada topic "ruangan/suhu". Dampak dari kondisi ini adalah ...',
+    'questionEn': 'In an MQTT-based room monitoring system, the ESP32 sends data to the "ruangan/kelembapan" topic, but the receiving application subscribes to the "ruangan/suhu" topic. What is the result of this situation?',
     'options': [
       'Broker mengubah nama topic pengiriman secara otomatis',
       'Aplikasi menerima data kelembapan sebagai nilai suhu',
       'ESP32 berhenti membaca sensor DHT22 secara permanen',
       'Aplikasi tidak akan menerima pesan kelembapan tersebut',
     ],
+    'optionsEn': [
+      'The broker automatically changes the name of the publishing topic',
+      'The application receives humidity data as a temperature value',
+      'The ESP32 permanently stops reading the DHT22 sensor',
+      'The application will not receive the humidity message',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Pada mekanisme publish-subscribe MQTT, broker hanya meneruskan pesan ke subscriber yang berlangganan pada topic yang sama. Jika topic berbeda, pesan tidak akan diterima oleh subscriber tersebut.',
+    'explanation': 'Pada mekanisme publish-subscribe MQTT, broker hanya meneruskan pesan ke subscriber yang berlangganan pada topic yang sama. Jika topic berbeda, pesan tidak akan diterima oleh subscriber tersebut.',
+    'explanationEn': 'In the MQTT publish-subscribe mechanism, the broker only forwards messages to subscribers subscribed to the same topic. If the topics are different, the subscriber will not receive the message.',
   },
   {
     'id': 25,
-    'question':
-        'Dalam proyek connectEdIoT, mengapa sensor DHT22 dipilih untuk sistem monitoring ruangan dibandingkan sensor PIR atau LDR?',
+    'question': 'Dalam proyek connectEdIoT, mengapa sensor DHT22 dipilih untuk sistem monitoring ruangan dibandingkan sensor PIR atau LDR?',
+    'questionEn': 'In the connectEdIoT project, why was the DHT22 sensor chosen for the room monitoring system instead of a PIR or LDR sensor?',
     'options': [
       'Karena DHT22 menghasilkan data suhu dan kelembapan udara',
       'Karena DHT22 tidak membutuhkan koneksi ke pin mikrokontroler',
       'Karena DHT22 sudah memiliki broker MQTT terpasang di dalamnya',
       'Karena DHT22 dapat mengukur jarak dan intensitas cahaya sekaligus',
     ],
+    'optionsEn': [
+      'Because the DHT22 produces air temperature and humidity data',
+      'Because the DHT22 does not need to be connected to microcontroller pins',
+      'Because the DHT22 already has an MQTT broker installed inside it',
+      'Because the DHT22 can measure distance and light intensity simultaneously',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Pada proyek connectEdIoT, sistem berfokus pada pemantauan kondisi suhu dan kelembapan ruangan sehingga sensor DHT22 digunakan sebagai sumber kedua data tersebut.',
+    'explanation': 'Pada proyek connectEdIoT, sistem berfokus pada pemantauan kondisi suhu dan kelembapan ruangan sehingga sensor DHT22 digunakan sebagai sumber kedua data tersebut.',
+    'explanationEn': 'The connectEdIoT project focuses on monitoring room temperature and humidity, so the DHT22 sensor is used as the source of both types of data.',
   },
 ];

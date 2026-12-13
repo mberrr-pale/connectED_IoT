@@ -1,220 +1,273 @@
 const List<Map<String, dynamic>> meeting1PreTestQuestions = [
   {
-    'question':
-        'Apa yang paling membedakan sistem Internet of Things (IoT) dari perangkat elektronik biasa yang tidak terhubung ke jaringan?',
+    'question': 'Apa yang paling membedakan sistem Internet of Things (IoT) dari perangkat elektronik biasa yang tidak terhubung ke jaringan?',
+    'questionEn': 'What most distinguishes an Internet of Things (IoT) system from ordinary electronic devices that are not connected to a network?',
     'options': [
       'IoT menggunakan komponen elektronik yang lebih kecil',
       'IoT dapat menghubungkan perangkat untuk bertukar data melalui jaringan',
       'IoT selalu bekerja menggunakan kecerdasan buatan',
       'IoT hanya dapat digunakan untuk mengendalikan perangkat dari jarak jauh',
     ],
+    'optionsEn': [
+      'IoT uses smaller electronic components',
+      'IoT can connect devices to exchange data through a network',
+      'IoT always operates using artificial intelligence',
+      'IoT can only be used to control devices remotely',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Sebuah alat membaca suhu ruangan dan mengirimkan hasilnya agar dapat dipantau melalui internet. Kegiatan tersebut merupakan contoh penerapan ...',
+    'question': 'Sebuah alat membaca suhu ruangan dan mengirimkan hasilnya agar dapat dipantau melalui internet. Kegiatan tersebut merupakan contoh penerapan ...',
+    'questionEn': 'A device reads the room temperature and sends the results so they can be monitored over the internet. This activity is an example of ...',
     'options': [
       'Pengolahan dokumen digital',
       'Desain antarmuka komputer',
       'Internet of Things',
       'Penyimpanan data lokal saja',
     ],
+    'optionsEn': [
+      'Digital document processing',
+      'Computer interface design',
+      'Internet of Things',
+      'Local data storage only',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Komponen yang berfungsi membaca kondisi fisik, seperti suhu atau kelembapan, dalam sistem IoT adalah ...',
-    'options': [
-      'Sensor',
-      'Dashboard',
-      'Cloud',
-      'Aktuator',
-    ],
+    'question': 'Komponen yang berfungsi membaca kondisi fisik, seperti suhu atau kelembapan, dalam sistem IoT adalah ...',
+    'questionEn': 'The component that reads physical conditions, such as temperature or humidity, in an IoT system is ...',
+    'options': ['Sensor', 'Dashboard', 'Cloud', 'Aktuator'],
+    'optionsEn': ['Sensor', 'Dashboard', 'Cloud', 'Actuator'],
     'correctAnswer': 0,
   },
   {
     'question': 'Apa fungsi utama mikrokontroler dalam sebuah sistem IoT?',
+    'questionEn':
+        'What is the main function of a microcontroller in an IoT system?',
     'options': [
       'Menyimpan seluruh data internet secara permanen',
       'Menggantikan semua fungsi sensor',
       'Menampilkan data dalam bentuk grafik secara otomatis',
       'Memproses masukan dan mengendalikan keluaran sesuai program',
     ],
+    'optionsEn': [
+      'Permanently storing all internet data',
+      'Replacing all sensor functions',
+      'Automatically displaying data as graphs',
+      'Processing inputs and controlling outputs according to the program',
+    ],
     'correctAnswer': 3,
   },
   {
     'question':
         'Mengapa ESP32 sesuai digunakan untuk mengembangkan proyek IoT?',
+    'questionEn': 'Why is the ESP32 suitable for developing IoT projects?',
     'options': [
       'Karena ESP32 hanya berfungsi sebagai penyimpan data',
       'Karena ESP32 dapat memproses program dan memiliki dukungan konektivitas nirkabel pada varian yang sesuai',
       'Karena ESP32 dapat menggantikan semua jenis sensor',
       'Karena ESP32 tidak memerlukan program untuk mengendalikan perangkat',
     ],
+    'optionsEn': [
+      'Because the ESP32 only functions as a data storage device',
+      'Because the ESP32 can process programs and supports wireless connectivity in compatible variants',
+      'Because the ESP32 can replace all types of sensors',
+      'Because the ESP32 does not require a program to control devices',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Dalam program Arduino pada ESP32, fungsi setup() umumnya digunakan untuk ...',
+    'question': 'Dalam program Arduino pada ESP32, fungsi setup() umumnya digunakan untuk ...',
+    'questionEn': 'In an Arduino program on the ESP32, the setup() function is generally used to ...',
     'options': [
       'Menjalankan instruksi berulang tanpa henti',
       'Menghentikan seluruh program setelah satu detik',
       'Melakukan inisialisasi saat program mulai berjalan',
       'Menampilkan grafik sensor pada dashboard',
     ],
+    'optionsEn': [
+      'Run instructions repeatedly without stopping',
+      'Stop the entire program after one second',
+      'Perform initialization when the program starts running',
+      'Display sensor graphs on the dashboard',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Pada proyek LED berkedip, LED dapat menyala dan mati berulang kali ketika program berjalan. Fungsi yang paling berperan dalam pengulangan instruksi tersebut adalah ...',
-    'options': [
-      'loop()',
-      'setup()',
-      '#include',
-      'pinMode() saja',
-    ],
+    'question': 'Pada proyek LED berkedip, LED dapat menyala dan mati berulang kali ketika program berjalan. Fungsi yang paling berperan dalam pengulangan instruksi tersebut adalah ...',
+    'questionEn': 'In a blinking LED project, the LED can repeatedly turn on and off while the program is running. Which function plays the main role in repeating these instructions?',
+    'options': ['loop()', 'setup()', '#include', 'pinMode() saja'],
+    'optionsEn': ['loop()', 'setup()', '#include', 'pinMode() only'],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Salah satu karakteristik utama sistem IoT adalah adanya konektivitas, yang berarti ...',
+    'question': 'Salah satu karakteristik utama sistem IoT adalah adanya konektivitas, yang berarti ...',
+    'questionEn': 'One of the main characteristics of an IoT system is connectivity, which means ...',
     'options': [
       'Perangkat dapat berkomunikasi dan bertukar data melalui jaringan',
       'Perangkat hanya dapat dijalankan menggunakan baterai berdaya besar',
       'Perangkat harus selalu terhubung ke layar monitor setiap saat',
       'Perangkat mampu memperbaiki kerusakan komponen secara mandiri',
     ],
+    'optionsEn': [
+      'Devices can communicate and exchange data through a network',
+      'Devices can only operate using high-capacity batteries',
+      'Devices must always be connected to a monitor screen',
+      'Devices can independently repair damaged components',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Berikut ini yang termasuk contoh penerapan IoT di lingkungan rumah atau bangunan adalah ...',
+    'question': 'Berikut ini yang termasuk contoh penerapan IoT di lingkungan rumah atau bangunan adalah ...',
+    'questionEn': 'Which of the following is an example of IoT implementation in a home or building?',
     'options': [
       'Kalkulator saku yang dipakai untuk menghitung angka dasar',
       'Lampu pintar yang dapat dikendalikan jarak jauh lewat aplikasi',
       'Jam dinding analog yang digerakkan oleh baterai tunggal',
       'Kipas angin manual yang dioperasikan dengan tombol putar',
     ],
+    'optionsEn': [
+      'A pocket calculator used for basic calculations',
+      'A smart light that can be controlled remotely through an application',
+      'An analog wall clock powered by a single battery',
+      'A manual fan operated using a rotary knob',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Dalam sistem IoT, jaringan komunikasi seperti Wi-Fi berperan sebagai ...',
+    'question': 'Dalam sistem IoT, jaringan komunikasi seperti Wi-Fi berperan sebagai ...',
+    'questionEn': 'In an IoT system, a communication network such as Wi-Fi functions as ...',
     'options': [
       'Alat ukur suhu dan kelembapan di dalam ruangan tertutup',
       'Layar antarmuka untuk menampilkan grafik perubahan data',
       'Jalur pengiriman data dari perangkat menuju layanan lain',
       'Penyimpan permanen seluruh kode program mikrokontroler',
     ],
+    'optionsEn': [
+      'A device for measuring temperature and humidity inside an enclosed room',
+      'An interface screen for displaying data change graphs',
+      'A data transmission path from devices to other services',
+      'A permanent storage location for all microcontroller program code',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Perbedaan peran antara cloud dan dashboard dalam sistem IoT adalah ...',
+    'question': 'Perbedaan peran antara cloud dan dashboard dalam sistem IoT adalah ...',
+    'questionEn': 'The difference between the roles of cloud and dashboard in an IoT system is ...',
     'options': [
       'Cloud mengukur suhu ruangan, sedangkan dashboard memproses sinyal',
       'Cloud menyimpan data dari perangkat, sedangkan dashboard menyajikannya',
       'Cloud mengendalikan pin LED, sedangkan dashboard mengatur koneksi Wi-Fi',
       'Cloud membaca input sensor, sedangkan dashboard menggantikan mikrokontroler',
     ],
+    'optionsEn': [
+      'The cloud measures room temperature, while the dashboard processes signals',
+      'The cloud stores data from devices, while the dashboard presents it',
+      'The cloud controls LED pins, while the dashboard manages Wi-Fi connections',
+      'The cloud reads sensor inputs, while the dashboard replaces the microcontroller',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Pada struktur internal mikrokontroler, bagian yang bertugas menjalankan instruksi program adalah ...',
+    'question': 'Pada struktur internal mikrokontroler, bagian yang bertugas menjalankan instruksi program adalah ...',
+    'questionEn': 'In the internal structure of a microcontroller, the part responsible for executing program instructions is ...',
     'options': [
       'Port input/output',
       'Pembangkit osilasi',
       'Unit pemroses (CPU)',
       'Sensor lingkungan',
     ],
+    'optionsEn': [
+      'Input/output port',
+      'Oscillator',
+      'Processing unit (CPU)',
+      'Environmental sensor',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Fungsi pendukung mikrokontroler yang mengubah sinyal analog menjadi nilai digital disebut ...',
-    'options': [
-      'Flip-flop',
-      'Counter',
-      'Decoder',
-      'ADC',
-    ],
+    'question': 'Fungsi pendukung mikrokontroler yang mengubah sinyal analog menjadi nilai digital disebut ...',
+    'questionEn': 'The microcontroller support function that converts analog signals into digital values is called ...',
+    'options': ['Flip-flop', 'Counter', 'Decoder', 'ADC'],
+    'optionsEn': ['Flip-flop', 'Counter', 'Decoder', 'ADC'],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Fungsi pendukung mikrokontroler yang digunakan untuk mengatur interval waktu atau durasi suatu proses adalah ...',
-    'options': [
-      'Timer',
-      'Encoder',
-      'Port serial',
-      'Memori utama',
-    ],
+    'question': 'Fungsi pendukung mikrokontroler yang digunakan untuk mengatur interval waktu atau durasi suatu proses adalah ...',
+    'questionEn': 'The microcontroller support function used to control time intervals or the duration of a process is ...',
+    'options': ['Timer', 'Encoder', 'Port serial', 'Memori utama'],
+    'optionsEn': ['Timer', 'Encoder', 'Serial port', 'Main memory'],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Mikrokontroler 8-bit yang umum digunakan pada papan Arduino Uno R3 untuk proyek elektronik dasar tanpa jaringan bawaan adalah ...',
-    'options': [
-      'ESP32',
-      'STM32',
-      'ATmega328P',
-      'DHT22',
-    ],
+    'question': 'Mikrokontroler 8-bit yang umum digunakan pada papan Arduino Uno R3 untuk proyek elektronik dasar tanpa jaringan bawaan adalah ...',
+    'questionEn': 'The 8-bit microcontroller commonly used on the Arduino Uno R3 board for basic electronic projects without built-in networking is ...',
+    'options': ['ESP32', 'STM32', 'ATmega328P', 'DHT22'],
+    'optionsEn': ['ESP32', 'STM32', 'ATmega328P', 'DHT22'],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Keluarga mikrokontroler 32-bit berbasis ARM Cortex-M yang banyak digunakan pada sistem kendali, robotika, dan otomasi adalah ...',
-    'options': [
-      'ATmega328P',
-      'STM32',
-      'LDR',
-      'HC-SR04',
-    ],
+    'question': 'Keluarga mikrokontroler 32-bit berbasis ARM Cortex-M yang banyak digunakan pada sistem kendali, robotika, dan otomasi adalah ...',
+    'questionEn': 'The family of 32-bit ARM Cortex-M-based microcontrollers widely used in control systems, robotics, and automation is ...',
+    'options': ['ATmega328P', 'STM32', 'LDR', 'HC-SR04'],
+    'optionsEn': ['ATmega328P', 'STM32', 'LDR', 'HC-SR04'],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Penerapan ESP32 berikut yang memanfaatkan data kartu untuk mencatat kehadiran adalah ...',
+    'question': 'Penerapan ESP32 berikut yang memanfaatkan data kartu untuk mencatat kehadiran adalah ...',
+    'questionEn': 'Which of the following ESP32 applications uses card data to record attendance?',
     'options': [
       'Sistem penyiraman tanaman otomatis',
       'Pengaturan kecerahan lampu taman',
       'Sistem absensi berbasis pembaca RFID',
       'Pemantauan suhu ruang penyimpanan',
     ],
+    'optionsEn': [
+      'Automatic plant watering system',
+      'Garden light brightness control',
+      'RFID reader-based attendance system',
+      'Storage room temperature monitoring',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Dalam alur kerja sistem monitoring suhu ruangan dengan ESP32, urutan komponen yang tepat adalah ...',
+    'question': 'Dalam alur kerja sistem monitoring suhu ruangan dengan ESP32, urutan komponen yang tepat adalah ...',
+    'questionEn': 'In the workflow of an ESP32 room temperature monitoring system, the correct component sequence is ...',
     'options': [
       'Dashboard, cloud, ESP32, lalu sensor',
       'ESP32, sensor, dashboard, lalu cloud',
       'Cloud, dashboard, sensor, lalu ESP32',
       'Sensor, ESP32, cloud, lalu dashboard',
     ],
+    'optionsEn': [
+      'Dashboard, cloud, ESP32, then sensor',
+      'ESP32, sensor, dashboard, then cloud',
+      'Cloud, dashboard, sensor, then ESP32',
+      'Sensor, ESP32, cloud, then dashboard',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Fungsi pada program Arduino ESP32 yang digunakan untuk mengatur mode pin dan komunikasi serial satu kali di awal adalah ...',
-    'options': [
-      'setup()',
-      'loop()',
-      'delay()',
-      'digitalWrite()',
-    ],
+    'question': 'Fungsi pada program Arduino ESP32 yang digunakan untuk mengatur mode pin dan komunikasi serial satu kali di awal adalah ...',
+    'questionEn': 'The function in an ESP32 Arduino program used to configure pin modes and serial communication once at the beginning is ...',
+    'options': ['setup()', 'loop()', 'delay()', 'digitalWrite()'],
+    'optionsEn': ['setup()', 'loop()', 'delay()', 'digitalWrite()'],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Pada proyek LED berkedip menggunakan ESP32, kondisi LED menyala atau mati merupakan contoh dari ...',
+    'question': 'Pada proyek LED berkedip menggunakan ESP32, kondisi LED menyala atau mati merupakan contoh dari ...',
+    'questionEn': 'In an ESP32 blinking LED project, the LED being on or off is an example of ...',
     'options': [
       'Input analog dari sensor lingkungan',
       'Output yang dikendalikan oleh program',
       'Protokol komunikasi ke layanan cloud',
       'Penyimpanan data pada memori internal',
+    ],
+    'optionsEn': [
+      'Analog input from an environmental sensor',
+      'An output controlled by the program',
+      'A communication protocol for cloud services',
+      'Data storage in internal memory',
     ],
     'correctAnswer': 1,
   },

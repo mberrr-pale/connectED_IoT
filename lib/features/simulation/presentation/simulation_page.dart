@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:connected_iot/models/learning_progress.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../../widgets/app_page_header.dart';
 import '../data/simulation_cases.dart';
 import '../models/simulation_case.dart';
@@ -25,6 +26,9 @@ class SimulationPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
     final cases = [...simulationCases]
       ..sort((a, b) {
         final meetingComparison = a.meetingNumber.compareTo(b.meetingNumber);
@@ -33,7 +37,10 @@ class SimulationPage extends StatelessWidget {
           return meetingComparison;
         }
 
-        return a.title.compareTo(b.title);
+        final titleA = isEnglish ? a.titleEn : a.title;
+        final titleB = isEnglish ? b.titleEn : b.title;
+
+        return titleA.compareTo(titleB);
       });
 
     return Scaffold(
@@ -46,15 +53,15 @@ class SimulationPage extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const AppPageHeader(
-              title: 'Simulasi',
-              subtitle: 'Praktik dan eksplorasi IoT',
+            AppPageHeader(
+              title: l10n.simulationTitle,
+              subtitle: l10n.simulationSubtitle,
               icon: Icons.memory_rounded,
             ),
             Expanded(
               child: !_isUnlocked
-                  ? _buildLockedContent(context)
-                  : _buildCatalog(context, cases),
+                  ? _buildLockedContent(context, l10n)
+                  : _buildCatalog(context, cases, l10n, isEnglish),
             ),
           ],
         ),
@@ -62,7 +69,7 @@ class SimulationPage extends StatelessWidget {
     );
   }
 
-  Widget _buildLockedContent(BuildContext context) {
+  Widget _buildLockedContent(BuildContext context, AppLocalizations l10n) {
     final meetingOne = progress.meetings[1]!;
 
     final completedCount = LearningStage.values
@@ -90,17 +97,13 @@ class SimulationPage extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              'Simulasi Belum Terbuka',
+              l10n.simulationLockedTitle,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'Selesaikan seluruh 6 tahap pembelajaran Pertemuan 1 '
-              'untuk membuka katalog simulasi IoT.',
-              textAlign: TextAlign.center,
-            ),
+            Text(l10n.simulationLockedDescription, textAlign: TextAlign.center),
             const SizedBox(height: 20),
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
@@ -113,14 +116,16 @@ class SimulationPage extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              '$completedCount dari ${LearningProgress.stagesPerMeeting} '
-              'tahap selesai',
+              l10n.stagesCompleted(
+                completedCount,
+                LearningProgress.stagesPerMeeting,
+              ),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Tahap yang perlu diselesaikan:',
-              style: TextStyle(fontWeight: FontWeight.w600),
+            Text(
+              l10n.stagesToComplete,
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 10),
             ...LearningStage.values.map((stage) {
@@ -135,7 +140,7 @@ class SimulationPage extends StatelessWidget {
                       : Icons.radio_button_unchecked_rounded,
                   color: isCompleted ? Colors.green : Colors.grey,
                 ),
-                title: Text(stage.label),
+                title: Text(_stageLabel(stage, l10n)),
               );
             }),
           ],
@@ -144,13 +149,37 @@ class SimulationPage extends StatelessWidget {
     );
   }
 
-  Widget _buildCatalog(BuildContext context, List<SimulationCase> cases) {
+  String _stageLabel(LearningStage stage, AppLocalizations l10n) {
+    switch (stage.name) {
+      case 'preTest':
+        return l10n.stagePreTest;
+      case 'material':
+        return l10n.stageMaterial;
+      case 'video':
+        return l10n.stageVideo;
+      case 'postTest':
+        return l10n.stagePostTest;
+      case 'reflection':
+        return l10n.stageReflection;
+      case 'preview':
+        return l10n.stagePreview;
+      default:
+        return stage.label;
+    }
+  }
+
+  Widget _buildCatalog(
+    BuildContext context,
+    List<SimulationCase> cases,
+    AppLocalizations l10n,
+    bool isEnglish,
+  ) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
       children: [
-        const Text(
-          'PRAKTIK IoT',
-          style: TextStyle(
+        Text(
+          l10n.simulationPracticeLabel,
+          style: const TextStyle(
             color: _accent,
             fontSize: 12,
             fontWeight: FontWeight.bold,
@@ -159,33 +188,28 @@ class SimulationPage extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Katalog Studi Kasus',
+          l10n.simulationCatalogTitle,
           style: Theme.of(context).textTheme.headlineSmall
               ?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Pilih studi kasus dari pertemuan mana pun yang tersedia, '
-          'pelajari petunjuknya, lalu praktikkan di Wokwi.',
-        ),
+        Text(l10n.simulationCatalogDescription),
         const SizedBox(height: 20),
         if (cases.isEmpty)
-          const Card(
+          Card(
             child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Text(
-                'Belum ada studi kasus yang tersedia.',
-                textAlign: TextAlign.center,
-              ),
+              padding: const EdgeInsets.all(20),
+              child: Text(l10n.simulationEmpty, textAlign: TextAlign.center),
             ),
           )
         else
-        ...cases.map(
-          (item) => _SimulationCaseCard(
-            simulationCase: item,
-            onTap: () => _openDetail(context, item),
+          ...cases.map(
+            (item) => _SimulationCaseCard(
+              simulationCase: item,
+              isEnglish: isEnglish,
+              onTap: () => _openDetail(context, item),
+            ),
           ),
-        ),
       ],
     );
   }
@@ -204,23 +228,34 @@ class SimulationPage extends StatelessWidget {
 }
 
 class _SimulationCaseCard extends StatelessWidget {
-  static const Map<int, String> _meetingTitles = {
-    1: 'Pengenalan IoT',
-    2: 'Komponen dan Sensor',
-    3: 'Koneksi dan Komunikasi',
-    4: 'Proyek Akhir IoT',
-  };
-  
   final SimulationCase simulationCase;
+  final bool isEnglish;
   final VoidCallback onTap;
 
   const _SimulationCaseCard({
     required this.simulationCase,
+    required this.isEnglish,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    final meetingTitle = switch (simulationCase.meetingNumber) {
+      1 => l10n.meetingTitle1,
+      2 => l10n.meetingTitle2,
+      3 => l10n.meetingTitle3,
+      4 => l10n.meetingTitle4,
+      _ => '',
+    };
+
+    final title = isEnglish ? simulationCase.titleEn : simulationCase.title;
+
+    final description = isEnglish
+        ? simulationCase.descriptionEn
+        : simulationCase.description;
+
     return Card(
       margin: const EdgeInsets.only(bottom: 14),
       clipBehavior: Clip.antiAlias,
@@ -241,7 +276,10 @@ class _SimulationCaseCard extends StatelessWidget {
                       color: const Color(0xFFE6F7F8),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.memory_rounded, color: Color(0xFF087E8B),),
+                    child: const Icon(
+                      Icons.memory_rounded,
+                      color: Color(0xFF087E8B),
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -249,9 +287,10 @@ class _SimulationCaseCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'PERTEMUAN ${simulationCase.meetingNumber} · '
-                          '${_meetingTitles[simulationCase.meetingNumber] ?? ''}'
-                              .trim(),
+                          l10n.meetingLabel(
+                            simulationCase.meetingNumber,
+                            meetingTitle,
+                          ),
                           style: const TextStyle(
                             color: Color(0xFF087E8B),
                             fontSize: 11,
@@ -261,7 +300,7 @@ class _SimulationCaseCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          simulationCase.title,
+                          title,
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
@@ -272,19 +311,19 @@ class _SimulationCaseCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              Text(simulationCase.description),
+              Text(description),
               const SizedBox(height: 14),
-              const Row(
+              Row(
                 children: [
-                  Icon(
+                  const Icon(
                     Icons.play_circle_outline_rounded,
                     size: 18,
                     color: Color(0xFF087E8B),
                   ),
-                  SizedBox(width: 6),
+                  const SizedBox(width: 6),
                   Text(
-                    'Praktik ESP32 · Wokwi',
-                    style: TextStyle(
+                    l10n.simulationPracticePlatform,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: Color(0xFF087E8B),
@@ -297,7 +336,7 @@ class _SimulationCaseCard extends StatelessWidget {
                 width: double.infinity,
                 child: OutlinedButton(
                   onPressed: onTap,
-                  child: const Text('Buka Studi Kasus'),
+                  child: Text(l10n.openCaseButton),
                 ),
               ),
             ],

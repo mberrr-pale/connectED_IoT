@@ -1,137 +1,190 @@
 const List<Map<String, dynamic>> meeting2PreTestQuestions = [
   {
     'question': 'Apa fungsi sensor dalam sistem IoT?',
+    'questionEn': 'What is the function of a sensor in an IoT system?',
     'options': [
       'Mengubah tampilan data menjadi grafik',
       'Membaca kondisi atau perubahan dari lingkungan fisik',
       'Menyimpan semua data secara permanen',
       'Menentukan jalur internet secara otomatis',
     ],
+    'optionsEn': [
+      'Converting data displays into graphs',
+      'Reading conditions or changes in the physical environment',
+      'Permanently storing all data',
+      'Automatically determining the internet connection route',
+    ],
     'correctAnswer': 1,
   },
   {
     'question': 'Sensor DHT22 umumnya digunakan untuk mengukur ...',
+    'questionEn': 'The DHT22 sensor is generally used to measure ...',
     'options': [
       'Jarak dan kecepatan',
       'Cahaya dan suara',
       'Tekanan dan ketinggian',
       'Suhu dan kelembapan',
     ],
+    'optionsEn': [
+      'Distance and speed',
+      'Light and sound',
+      'Pressure and altitude',
+      'Temperature and humidity',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Pada rangkaian ESP32 dan DHT22, perangkat yang memproses data hasil pembacaan sensor adalah ...',
-    'options': [
-      'ESP32',
-      'Dashboard',
-      'Kabel USB saja',
-      'Cloud',
-    ],
+    'question': 'Pada rangkaian ESP32 dan DHT22, perangkat yang memproses data hasil pembacaan sensor adalah ...',
+    'questionEn': 'In an ESP32 and DHT22 circuit, which device processes the data read by the sensor?',
+    'options': ['ESP32', 'Dashboard', 'Kabel USB saja', 'Cloud'],
+    'optionsEn': ['ESP32', 'Dashboard', 'USB cable only', 'Cloud'],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Apa kegunaan Serial Monitor saat mengembangkan program ESP32?',
+    'question': 'Apa kegunaan Serial Monitor saat mengembangkan program ESP32?',
+    'questionEn': 'What is the purpose of the Serial Monitor when developing an ESP32 program?',
     'options': [
       'Mengganti sensor dengan perangkat lunak',
       'Menghubungkan ESP32 langsung ke semua cloud',
       'Melihat informasi atau data yang dikirim program melalui komunikasi serial',
       'Membuat rangkaian elektronik secara otomatis',
     ],
+    'optionsEn': [
+      'Replacing sensors with software',
+      'Connecting the ESP32 directly to all cloud services',
+      'Viewing information or data sent by the program through serial communication',
+      'Automatically creating electronic circuits',
+    ],
     'correctAnswer': 2,
   },
   {
     'question': 'Mengapa perangkat IoT memerlukan protokol komunikasi?',
+    'questionEn': 'Why do IoT devices need communication protocols?',
     'options': [
       'Agar semua perangkat memakai jenis sensor yang sama',
       'Agar perangkat dapat bertukar data berdasarkan aturan komunikasi yang disepakati',
       'Agar program tidak memerlukan mikrokontroler',
       'Agar semua data selalu tersimpan di perangkat sensor',
     ],
+    'optionsEn': [
+      'So that all devices use the same type of sensor',
+      'So that devices can exchange data based on agreed communication rules',
+      'So that programs do not require microcontrollers',
+      'So that all data is always stored in the sensor device',
+    ],
     'correctAnswer': 1,
   },
   {
     'question':
         'MQTT dikenal sebagai protokol komunikasi yang menggunakan pola ...',
+    'questionEn':
+        'MQTT is known as a communication protocol that uses the ... pattern.',
     'options': [
       'Publish dan subscribe melalui broker',
       'Penyimpanan file melalui folder lokal',
       'Pengiriman daya listrik melalui kabel',
       'Pengolahan gambar pada sensor',
     ],
+    'optionsEn': [
+      'Publish and subscribe through a broker',
+      'File storage through local folders',
+      'Electrical power transmission through cables',
+      'Image processing on sensors',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Ketika nilai suhu berubah pada simulasi DHT22, tindakan yang paling tepat untuk mengamati hasil pembacaan adalah ...',
+    'question': 'Ketika nilai suhu berubah pada simulasi DHT22, tindakan yang paling tepat untuk mengamati hasil pembacaan adalah ...',
+    'questionEn': 'When the temperature value changes in a DHT22 simulation, what is the most appropriate action to observe the reading?',
     'options': [
       'Mengubah nama proyek saja',
       'Menutup program sebelum membaca hasil',
       'Menghapus konfigurasi sensor',
       'Menjalankan simulasi dan memeriksa nilai pada Serial Monitor',
     ],
+    'optionsEn': [
+      'Only changing the project name',
+      'Closing the program before checking the results',
+      'Deleting the sensor configuration',
+      'Running the simulation and checking the values in the Serial Monitor',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Dalam sistem IoT, peran utama sensor sebelum data diproses oleh mikrokontroler adalah ...',
+    'question': 'Dalam sistem IoT, peran utama sensor sebelum data diproses oleh mikrokontroler adalah ...',
+    'questionEn': 'In an IoT system, what is the main role of a sensor before the data is processed by the microcontroller?',
     'options': [
       'Menjadi sumber data dari kondisi lingkungan',
       'Menyimpan riwayat suhu pada server jarak jauh',
       'Menggantikan fungsi jaringan nirkabel Wi-Fi',
       'Menampilkan grafik garis pada layar ponsel',
     ],
+    'optionsEn': [
+      'Serving as a data source for environmental conditions',
+      'Storing temperature history on a remote server',
+      'Replacing the function of a Wi-Fi wireless network',
+      'Displaying line graphs on a phone screen',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Sensor yang bekerja dengan cara mengubah nilai resistansinya sesuai intensitas cahaya adalah ...',
-    'options': [
-      'DHT22',
-      'PIR',
-      'LDR',
-      'HC-SR04',
-    ],
+    'question': 'Sensor yang bekerja dengan cara mengubah nilai resistansinya sesuai intensitas cahaya adalah ...',
+    'questionEn': 'Which sensor works by changing its resistance according to light intensity?',
+    'options': ['DHT22', 'PIR', 'LDR', 'HC-SR04'],
+    'optionsEn': ['DHT22', 'PIR', 'LDR', 'HC-SR04'],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Sensor yang memanfaatkan gelombang ultrasonik untuk memperkirakan jarak suatu objek adalah ...',
-    'options': [
-      'LDR',
-      'HC-SR04',
-      'DHT22',
-      'PIR',
-    ],
+    'question': 'Sensor yang memanfaatkan gelombang ultrasonik untuk memperkirakan jarak suatu objek adalah ...',
+    'questionEn': 'Which sensor uses ultrasonic waves to estimate the distance of an object?',
+    'options': ['LDR', 'HC-SR04', 'DHT22', 'PIR'],
+    'optionsEn': ['LDR', 'HC-SR04', 'DHT22', 'PIR'],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Sensor PIR (Passive Infrared) digunakan dalam sistem elektronik untuk mendeteksi ...',
+    'question': 'Sensor PIR (Passive Infrared) digunakan dalam sistem elektronik untuk mendeteksi ...',
+    'questionEn': 'The PIR (Passive Infrared) sensor is used in electronic systems to detect ...',
     'options': [
       'Kadar uap air di udara terbuka',
       'Tingkat kecerahan cahaya matahari',
       'Jarak pantulan gelombang bunyi',
       'Pergerakan melalui radiasi inframerah',
     ],
+    'optionsEn': [
+      'Water vapor levels in open air',
+      'The brightness level of sunlight',
+      'Distance based on reflected sound waves',
+      'Movement through infrared radiation',
+    ],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Contoh penerapan sensor cahaya LDR yang sering dijumpai dalam kehidupan sehari-hari adalah ...',
+    'question': 'Contoh penerapan sensor cahaya LDR yang sering dijumpai dalam kehidupan sehari-hari adalah ...',
+    'questionEn': 'A common everyday application of an LDR light sensor is ...',
     'options': [
       'Alat ukur kadar kelembapan tanah kebun',
       'Lampu otomatis yang menyala saat gelap',
       'Sistem parkir pendeteksi jarak kendaraan',
       'Pendeteksi suhu ruangan berpendingin',
     ],
+    'optionsEn': [
+      'A device for measuring garden soil moisture',
+      'An automatic light that turns on when it gets dark',
+      'A parking system that detects vehicle distance',
+      'A temperature detector for an air-conditioned room',
+    ],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Urutan alur pembacaan data sensor pada proyek monitoring sebelum dikirim ke jaringan adalah ...',
+    'question': 'Urutan alur pembacaan data sensor pada proyek monitoring sebelum dikirim ke jaringan adalah ...',
+    'questionEn': 'What is the correct sequence for reading sensor data in a monitoring project before sending it to the network?',
     'options': [
+      'Serial Monitor → ESP32 → DHT22',
+      'ESP32 → Serial Monitor → DHT22',
+      'DHT22 → ESP32 → Serial Monitor',
+      'DHT22 → Serial Monitor → ESP32',
+    ],
+    'optionsEn': [
       'Serial Monitor → ESP32 → DHT22',
       'ESP32 → Serial Monitor → DHT22',
       'DHT22 → ESP32 → Serial Monitor',
@@ -140,20 +193,32 @@ const List<Map<String, dynamic>> meeting2PreTestQuestions = [
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Fasilitas pada Arduino IDE yang berfungsi menampilkan data atau pesan dari program saat ESP32 berjalan adalah ...',
+    'question': 'Fasilitas pada Arduino IDE yang berfungsi menampilkan data atau pesan dari program saat ESP32 berjalan adalah ...',
+    'questionEn': 'Which Arduino IDE feature displays data or messages from a program while the ESP32 is running?',
     'options': [
       'Serial Monitor',
       'Cloud Dashboard',
       'MQTT Broker',
       'Port Analog',
     ],
+    'optionsEn': [
+      'Serial Monitor',
+      'Cloud Dashboard',
+      'MQTT Broker',
+      'Analog Port',
+    ],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Kepanjangan dari protokol komunikasi MQTT yang umum digunakan dalam sistem IoT adalah ...',
+    'question': 'Kepanjangan dari protokol komunikasi MQTT yang umum digunakan dalam sistem IoT adalah ...',
+    'questionEn': 'What does the MQTT communication protocol commonly used in IoT systems stand for?',
     'options': [
+      'Message Queue Transfer Terminal',
+      'Modern Quick Telemetry Transport',
+      'Message Queuing Telemetry Transport',
+      'Micro Query Transmission Tool',
+    ],
+    'optionsEn': [
       'Message Queue Transfer Terminal',
       'Modern Quick Telemetry Transport',
       'Message Queuing Telemetry Transport',
@@ -162,57 +227,57 @@ const List<Map<String, dynamic>> meeting2PreTestQuestions = [
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Dalam komunikasi MQTT, perangkat atau aplikasi yang bertugas mengirimkan pesan ke broker disebut ...',
-    'options': [
-      'Subscriber',
-      'Publisher',
-      'Sensor',
-      'Client',
-    ],
+    'question': 'Dalam komunikasi MQTT, perangkat atau aplikasi yang bertugas mengirimkan pesan ke broker disebut ...',
+    'questionEn': 'In MQTT communication, a device or application that sends messages to the broker is called a ...',
+    'options': ['Subscriber', 'Publisher', 'Sensor', 'Client'],
+    'optionsEn': ['Subscriber', 'Publisher', 'Sensor', 'Client'],
     'correctAnswer': 1,
   },
   {
-    'question':
-        'Komponen pada arsitektur MQTT yang menjadi perantara untuk menerima dan meneruskan pesan adalah ...',
-    'options': [
-      'Topic',
-      'Publisher',
-      'Subscriber',
-      'Broker',
-    ],
+    'question': 'Komponen pada arsitektur MQTT yang menjadi perantara untuk menerima dan meneruskan pesan adalah ...',
+    'questionEn': 'Which component in the MQTT architecture acts as an intermediary to receive and forward messages?',
+    'options': ['Topic', 'Publisher', 'Subscriber', 'Broker'],
+    'optionsEn': ['Topic', 'Publisher', 'Subscriber', 'Broker'],
     'correctAnswer': 3,
   },
   {
-    'question':
-        'Dalam MQTT, pihak yang berlangganan pada jalur tertentu untuk menerima pesan dari broker disebut ...',
-    'options': [
-      'Subscriber',
-      'Publisher',
-      'Mikrokontroler',
-      'Transmitter',
-    ],
+    'question': 'Dalam MQTT, pihak yang berlangganan pada jalur tertentu untuk menerima pesan dari broker disebut ...',
+    'questionEn': 'In MQTT, the party that subscribes to a specific channel to receive messages from the broker is called a ...',
+    'options': ['Subscriber', 'Publisher', 'Mikrokontroler', 'Transmitter'],
+    'optionsEn': ['Subscriber', 'Publisher', 'Microcontroller', 'Transmitter'],
     'correctAnswer': 0,
   },
   {
-    'question':
-        'Fungsi topic seperti "ruangan/suhu" dalam pertukaran pesan menggunakan protokol MQTT adalah ...',
+    'question': 'Fungsi topic seperti "ruangan/suhu" dalam pertukaran pesan menggunakan protokol MQTT adalah ...',
+    'questionEn': 'What is the function of a topic such as "ruangan/suhu" when exchanging messages using the MQTT protocol?',
     'options': [
       'Menyimpan cadangan kode program di mikrokontroler',
       'Mengubah sinyal analog menjadi data suhu digital',
       'Mengelompokkan jalur pesan agar sesuai sasaran',
       'Mempercepat koneksi kabel USB ke komputer',
     ],
+    'optionsEn': [
+      'Storing a backup of program code in the microcontroller',
+      'Converting analog signals into digital temperature data',
+      'Grouping message channels so they reach the intended recipients',
+      'Speeding up the USB cable connection to the computer',
+    ],
     'correctAnswer': 2,
   },
   {
-    'question':
-        'Jika nilai suhu DHT22 sudah muncul di Serial Monitor, hal tersebut menunjukkan bahwa ...',
+    'question': 'Jika nilai suhu DHT22 sudah muncul di Serial Monitor, hal tersebut menunjukkan bahwa ...',
+    'questionEn': 'If the DHT22 temperature value appears in the Serial Monitor, this indicates that ...',
     'options': [
       'Data suhu pasti sudah masuk ke layanan cloud',
       'Pembacaan sensor oleh ESP32 berjalan secara lokal',
       'Broker MQTT telah meneruskan pesan ke pengguna',
       'Dashboard web otomatis menampilkan grafik suhu',
+    ],
+    'optionsEn': [
+      'The temperature data has definitely reached the cloud service',
+      'The ESP32 is successfully reading the sensor locally',
+      'The MQTT broker has forwarded the message to the user',
+      'The web dashboard automatically displays a temperature graph',
     ],
     'correctAnswer': 1,
   },

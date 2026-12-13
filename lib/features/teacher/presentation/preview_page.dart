@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../materials/data/previews/meeting_preview_data.dart';
 import '../../simulation/data/final_project_criteria.dart';
 import '../../simulation/models/final_project_progress.dart';
@@ -55,9 +56,10 @@ class _PreviewPageState extends State<PreviewPage> {
         _projectProgressLoaded = true;
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Checklist tugas akhir gagal dimuat.')),
-      );
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.finalProjectLoadError)));
     }
   }
 
@@ -78,9 +80,10 @@ class _PreviewPageState extends State<PreviewPage> {
         _projectProgress.toggleCriteria(index, !checked);
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Checklist gagal disimpan. Coba lagi.')),
-      );
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.finalProjectSaveError)));
     } finally {
       if (mounted) {
         setState(() {
@@ -92,25 +95,48 @@ class _PreviewPageState extends State<PreviewPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final isEnglish = Localizations.localeOf(context).languageCode == 'en';
+
     // Pertemuan 4 menggunakan halaman Tugas Akhir.
     // Periksa ini sebelum mengambil data Preview pertemuan.
     if (widget.meetingNumber == 4) {
-      return _buildFinalProjectPage();
+      return _buildFinalProjectPage(l10n, isEnglish);
     }
 
     final content = meetingPreviewData[widget.meetingNumber];
 
     if (content == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Preview Pembelajaran')),
-        body: const Center(child: Text('Preview pembelajaran belum tersedia.')),
+        appBar: AppBar(title: Text(l10n.previewPageTitle)),
+        body: Center(child: Text(l10n.previewUnavailable)),
       );
     }
+
+    final title = isEnglish ? content.titleEn : content.title;
+    final nextMaterialOverview = isEnglish
+        ? content.nextMaterialOverviewEn
+        : content.nextMaterialOverview;
+    final caseStudyTitle = isEnglish
+        ? content.caseStudyTitleEn
+        : content.caseStudyTitle;
+    final caseStudyDescription = isEnglish
+        ? content.caseStudyDescriptionEn
+        : content.caseStudyDescription;
+    final learningPoints = isEnglish
+        ? content.learningPointsEn
+        : content.learningPoints;
+    final expectedResult = isEnglish
+        ? content.expectedResultEn
+        : content.expectedResult;
+    final simulationInstruction = isEnglish
+        ? content.simulationInstructionEn
+        : content.simulationInstruction;
 
     return Scaffold(
       backgroundColor: _background,
       appBar: AppBar(
-        title: const Text('Preview Pembelajaran'),
+        title: Text(l10n.previewPageTitle),
         backgroundColor: _background,
         foregroundColor: _primary,
         elevation: 0,
@@ -118,78 +144,72 @@ class _PreviewPageState extends State<PreviewPage> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          _buildHeader(content.title),
+          _buildHeader(title),
           const SizedBox(height: 24),
 
-          _buildSectionHeading('Materi Selanjutnya'),
+          _buildSectionHeading(l10n.previewNextMaterial),
           _buildContentCard(
             child: Text(
-              content.nextMaterialOverview,
+              nextMaterialOverview,
               style: const TextStyle(height: 1.6),
             ),
           ),
           const SizedBox(height: 20),
 
-          _buildSectionHeading('Studi Kasus'),
+          _buildSectionHeading(l10n.previewCaseStudy),
           _buildContentCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  content.caseStudyTitle,
+                  caseStudyTitle,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  content.caseStudyDescription,
-                  style: const TextStyle(height: 1.6),
-                ),
+                Text(caseStudyDescription, style: const TextStyle(height: 1.6)),
               ],
             ),
           ),
           const SizedBox(height: 20),
 
-          _buildSectionHeading('Tujuan Pembelajaran'),
+          _buildSectionHeading(l10n.previewLearningObjectives),
           _buildContentCard(
             child: Column(
-              children: content.learningPoints
+              children: learningPoints
                   .map((point) => _buildLearningPoint(point))
                   .toList(),
             ),
           ),
           const SizedBox(height: 20),
 
-          _buildSectionHeading('Hasil yang Diharapkan'),
+          _buildSectionHeading(l10n.previewExpectedResult),
           _buildContentCard(
-            child: Text(
-              content.expectedResult,
-              style: const TextStyle(height: 1.6),
-            ),
+            child: Text(expectedResult, style: const TextStyle(height: 1.6)),
           ),
           const SizedBox(height: 24),
 
           if (widget.showSimulationButton)
             _buildSimulationButton(
-              title: 'Siap untuk praktik?',
-              description: content.simulationInstruction,
-              buttonLabel: 'Buka Simulasi Pertemuan ${widget.meetingNumber}',
+              title: l10n.previewReadyToPractice,
+              description: simulationInstruction,
+              buttonLabel: l10n.previewOpenSimulation(widget.meetingNumber),
             ),
         ],
       ),
     );
   }
 
-  Widget _buildFinalProjectPage() {
+  Widget _buildFinalProjectPage(AppLocalizations l10n, bool isEnglish) {
     final completed = _projectProgress.completedCount;
     final total = finalProjectCriteria.length;
 
     return Scaffold(
       backgroundColor: _background,
       appBar: AppBar(
-        title: const Text('Tugas Akhir'),
+        title: Text(l10n.finalProjectTitle),
         backgroundColor: _background,
         foregroundColor: _primary,
         elevation: 0,
@@ -199,51 +219,36 @@ class _PreviewPageState extends State<PreviewPage> {
           : ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                _buildHeader(
-                  'Sistem Monitoring Suhu dan Kelembapan Ruangan Berbasis IoT',
-                ),
+                _buildHeader(l10n.finalProjectDescription),
                 const SizedBox(height: 20),
 
                 _buildContentCard(
-                  child: const Column(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Deskripsi Tugas',
-                        style: TextStyle(
+                        l10n.finalProjectDescriptionBody,
+                        style: const TextStyle(height: 1.6),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.finalProjectInstructions,
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
-                        'Buat simulasi sistem monitoring suhu dan kelembapan '
-                        'menggunakan ESP32 dan sensor DHT22 di Wokwi. '
-                        'Kirim data ke ThingSpeak, lalu periksa hasilnya '
-                        'melalui dashboard dan grafik.',
-                        style: TextStyle(height: 1.6),
-                      ),
-                      SizedBox(height: 16),
-                      Text(
-                        'Petunjuk',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      Text(
-                        'Centang kriteria setelah kamu memeriksa bahwa '
-                        'kriteria tersebut sudah terpenuhi. Checklist ini '
-                        'merupakan pemeriksaan mandiri, bukan penilaian otomatis.',
-                        style: TextStyle(height: 1.6),
+                        l10n.finalProjectInstructionsBody,
+                        style: const TextStyle(height: 1.6),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 24),
 
-                _buildSectionHeading('Checklist Tugas Akhir'),
+                _buildSectionHeading(l10n.finalProjectChecklist),
                 _buildContentCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -251,12 +256,12 @@ class _PreviewPageState extends State<PreviewPage> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
-                            'Progres pengerjaan',
-                            style: TextStyle(fontWeight: FontWeight.w600),
+                          Text(
+                            l10n.finalProjectProgress,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                           Text(
-                            '$completed dari $total',
+                            l10n.finalProjectProgressCount(completed, total),
                             style: const TextStyle(
                               color: _primary,
                               fontWeight: FontWeight.bold,
@@ -278,6 +283,10 @@ class _PreviewPageState extends State<PreviewPage> {
                 const SizedBox(height: 12),
 
                 ...List.generate(finalProjectCriteria.length, (index) {
+                  final criterion = isEnglish
+                      ? finalProjectCriteriaEn[index]
+                      : finalProjectCriteria[index];
+
                   return Card(
                     color: Colors.white,
                     elevation: 0,
@@ -302,7 +311,7 @@ class _PreviewPageState extends State<PreviewPage> {
                         vertical: 4,
                       ),
                       title: Text(
-                        '${index + 1}. ${finalProjectCriteria[index]}',
+                        '${index + 1}. $criterion',
                         style: const TextStyle(height: 1.5),
                       ),
                     ),
@@ -312,11 +321,9 @@ class _PreviewPageState extends State<PreviewPage> {
                 const SizedBox(height: 20),
                 if (widget.showSimulationButton)
                   _buildSimulationButton(
-                    title: 'Siap menguji proyek?',
-                    description:
-                        'Buka simulasi Pertemuan 4 untuk mengerjakan '
-                        'proyek akhir dan menguji sistem monitoring.',
-                    buttonLabel: 'Buka Simulasi Pertemuan 4',
+                    title: l10n.finalProjectReadyToTest,
+                    description: l10n.finalProjectSimulationDescription,
+                    buttonLabel: l10n.previewOpenSimulation(4),
                   ),
               ],
             ),

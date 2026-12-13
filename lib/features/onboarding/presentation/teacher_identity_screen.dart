@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../models/teacher_profile.dart';
 import '../../../services/profile_storage.dart';
 import '../../../app/teacher_navigation.dart';
@@ -18,7 +19,6 @@ class _TeacherIdentityScreenState extends State<TeacherIdentityScreen> {
 
   final _nameController = TextEditingController();
   final _nipController = TextEditingController();
-  final _classController = TextEditingController();
   final _schoolController = TextEditingController();
 
   bool _isSaving = false;
@@ -27,14 +27,13 @@ class _TeacherIdentityScreenState extends State<TeacherIdentityScreen> {
   void dispose() {
     _nameController.dispose();
     _nipController.dispose();
-    _classController.dispose();
     _schoolController.dispose();
     super.dispose();
   }
 
   String? _validateRequired(String? value, String label) {
     if (value == null || value.trim().isEmpty) {
-      return '$label wajib diisi';
+      return AppLocalizations.of(context)!.fieldRequired(label);
     }
 
     return null;
@@ -68,11 +67,10 @@ class _TeacherIdentityScreenState extends State<TeacherIdentityScreen> {
     } catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Profil belum berhasil disimpan. Silakan coba lagi.'),
-        ),
-      );
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.profileSaveFailed)));
     } finally {
       if (mounted) {
         setState(() {
@@ -84,8 +82,10 @@ class _TeacherIdentityScreenState extends State<TeacherIdentityScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Identitas Guru')),
+      appBar: AppBar(title: Text(l10n.teacherIdentityTitle)),
       body: SafeArea(
         child: Form(
           key: _formKey,
@@ -93,45 +93,43 @@ class _TeacherIdentityScreenState extends State<TeacherIdentityScreen> {
             padding: const EdgeInsets.all(24),
             children: [
               Text(
-                'Lengkapi profilmu',
+                l10n.completeYourProfile,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Isi identitasmu untuk menyimpan progress '
-                'di perangkat ini.',
-                style: TextStyle(color: AppColors.textSecondary, height: 1.5),
+              Text(
+                l10n.teacherIdentityDescription,
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  height: 1.5,
+                ),
               ),
               const SizedBox(height: 28),
-
               _buildField(
                 controller: _nameController,
-                label: 'Nama lengkap',
-                hint: 'Masukkan nama lengkap',
+                label: l10n.fullName,
+                hint: l10n.enterFullName,
                 icon: Icons.person_outline_rounded,
               ),
               const SizedBox(height: 18),
-
               _buildField(
                 controller: _nipController,
-                label: 'NIP / nomor identitas',
-                hint: 'Masukkan NIP',
+                label: l10n.nipIdentity,
+                hint: l10n.enterNip,
                 icon: Icons.badge_outlined,
                 digitsOnly: true,
               ),
               const SizedBox(height: 18),
-
               _buildField(
                 controller: _schoolController,
-                label: 'Nama sekolah',
-                hint: 'Masukkan nama sekolah',
+                label: l10n.schoolName,
+                hint: l10n.enterSchoolName,
                 icon: Icons.school_outlined,
               ),
               const SizedBox(height: 28),
-
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
@@ -147,7 +145,7 @@ class _TeacherIdentityScreenState extends State<TeacherIdentityScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text('Simpan dan lanjutkan'),
+                        : Text(l10n.profileSaveContinue),
                   ),
                 ),
               ),

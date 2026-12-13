@@ -1,352 +1,495 @@
 const List<Map<String, dynamic>> meeting4PostTestQuestions = [
   {
     'id': 1,
-    'question':
-        'Dashboard monitoring menampilkan suhu saat ini sebesar 30 °C dan grafik perubahan suhu selama satu jam terakhir. Informasi yang dapat diperoleh dari grafik adalah ...',
+    'question': 'Dashboard monitoring menampilkan suhu saat ini sebesar 30 °C dan grafik perubahan suhu selama satu jam terakhir. Informasi yang dapat diperoleh dari grafik adalah ...',
+    'questionEn': 'The monitoring dashboard displays a current temperature of 30 °C and a graph of temperature changes over the past hour. What information can be obtained from the graph?',
     'options': [
       'Jenis mikrokontroler yang digunakan tanpa informasi tambahan',
       'Perubahan suhu sepanjang periode yang ditampilkan',
       'Kepastian bahwa sensor tidak pernah mengalami kesalahan',
       'Jumlah pin yang digunakan pada ESP32',
     ],
+    'optionsEn': [
+      'The type of microcontroller used without additional information',
+      'Temperature changes throughout the displayed period',
+      'Certainty that the sensor has never experienced an error',
+      'The number of pins used on the ESP32',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Grafik tersebut menunjukkan perubahan suhu sepanjang periode yang ditampilkan, sehingga pengguna dapat mengamati pola kenaikan dan penurunan suhu dari waktu ke waktu. Informasi ini membantu pengguna memahami kondisi ruangan, bukan hanya mengetahui suhu pada saat tertentu.',
+    'explanation': 'Grafik tersebut menunjukkan perubahan suhu sepanjang periode yang ditampilkan, sehingga pengguna dapat mengamati pola kenaikan dan penurunan suhu dari waktu ke waktu. Informasi ini membantu pengguna memahami kondisi ruangan, bukan hanya mengetahui suhu pada saat tertentu.',
+    'explanationEn': 'The graph shows temperature changes throughout the displayed period, allowing users to observe patterns of temperature increases and decreases over time. This information helps users understand room conditions rather than only knowing the temperature at a specific moment.',
   },
   {
     'id': 2,
-    'question':
-        'Data dari sensor telah diterima layanan cloud, tetapi dashboard tidak menampilkan nilai terbaru. Bagian yang paling tepat diperiksa berikutnya adalah ...',
+    'question': 'Data dari sensor telah diterima layanan cloud, tetapi dashboard tidak menampilkan nilai terbaru. Bagian yang paling tepat diperiksa berikutnya adalah ...',
+    'questionEn': 'The sensor data has been received by the cloud service, but the dashboard does not display the latest values. Which part should be checked next?',
     'options': [
       'Sambungan LED yang tidak digunakan dashboard',
       'Warna casing ESP32',
       'Proses pengambilan data dari layanan cloud, pemetaan data, dan pembaruan tampilan dashboard',
       'Jenis sensor lain yang tidak terpasang',
     ],
+    'optionsEn': [
+      'The LED connection, which is not used by the dashboard',
+      'The color of the ESP32 casing',
+      'The process of retrieving data from the cloud service, mapping the data, and updating the dashboard display',
+      'Another type of sensor that is not installed',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Pemeriksaan perlu difokuskan pada proses pengambilan data dari layanan cloud, pemetaan data, dan pembaruan tampilan dashboard. Data yang sudah diterima cloud masih perlu diambil dan diolah dengan benar agar nilai terbaru dapat ditampilkan kepada pengguna.',
+    'explanation': 'Pemeriksaan perlu difokuskan pada proses pengambilan data dari layanan cloud, pemetaan data, dan pembaruan tampilan dashboard. Data yang sudah diterima cloud masih perlu diambil dan diolah dengan benar agar nilai terbaru dapat ditampilkan kepada pengguna.',
+    'explanationEn': 'The inspection should focus on retrieving data from the cloud service, mapping the data, and updating the dashboard display. Data received by the cloud still needs to be retrieved and processed correctly so that the latest values can be displayed to users.',
   },
   {
     'id': 3,
-    'question':
-        'Pada dashboard, nilai suhu terus sama meskipun nilai sensor diubah dalam simulasi. Salah satu pemeriksaan yang paling relevan adalah ...',
+    'question': 'Pada dashboard, nilai suhu terus sama meskipun nilai sensor diubah dalam simulasi. Salah satu pemeriksaan yang paling relevan adalah ...',
+    'questionEn': 'On the dashboard, the temperature value remains unchanged even though the sensor value is modified in the simulation. Which of the following is the most relevant check?',
     'options': [
       'Memastikan dashboard menerima dan memperbarui data terbaru, bukan hanya menggunakan nilai statis',
       'Mengganti judul dashboard',
       'Mengubah warna grafik tanpa memeriksa sumber data',
       'Menghapus label kelembapan',
     ],
+    'optionsEn': [
+      'Ensure that the dashboard receives and updates the latest data instead of only using static values',
+      'Change the dashboard title',
+      'Change the graph color without checking the data source',
+      'Remove the humidity label',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Pemeriksaan perlu memastikan bahwa dashboard menerima dan memperbarui data terbaru, bukan hanya menampilkan nilai statis. Jika nilai tidak berubah meskipun sensor menunjukkan hasil berbeda, dashboard mungkin belum terhubung dengan sumber data terbaru atau belum melakukan pembaruan tampilan.',
+    'explanation': 'Pemeriksaan perlu memastikan bahwa dashboard menerima dan memperbarui data terbaru, bukan hanya menampilkan nilai statis. Jika nilai tidak berubah meskipun sensor menunjukkan hasil berbeda, dashboard mungkin belum terhubung dengan sumber data terbaru atau belum melakukan pembaruan tampilan.',
+    'explanationEn': 'The inspection should ensure that the dashboard receives and updates the latest data instead of only displaying static values. If the value does not change even though the sensor shows a different result, the dashboard may not be connected to the latest data source or may not be refreshing its display.',
   },
   {
     'id': 4,
-    'question':
-        'Sebuah dashboard menggunakan data contoh untuk menunjukkan bentuk grafik, sedangkan integrasi cloud belum tersedia. Pernyataan yang paling tepat adalah ...',
+    'question': 'Sebuah dashboard menggunakan data contoh untuk menunjukkan bentuk grafik, sedangkan integrasi cloud belum tersedia. Pernyataan yang paling tepat adalah ...',
+    'questionEn': 'A dashboard uses sample data to demonstrate the appearance of a graph, while cloud integration is not yet available. Which statement is the most accurate?',
     'options': [
       'Dashboard sudah terbukti menerima data sensor secara real-time',
       'Seluruh sistem IoT sudah berhasil terhubung ke internet',
       'Data contoh dapat dianggap sebagai hasil pengukuran langsung',
       'Dashboard dapat digunakan untuk mempelajari visualisasi, tetapi belum membuktikan integrasi data secara langsung',
     ],
+    'optionsEn': [
+      'The dashboard has been proven to receive sensor data in real time',
+      'The entire IoT system has successfully connected to the internet',
+      'Sample data can be considered actual measurement results',
+      'The dashboard can be used to learn data visualization, but it does not yet prove direct data integration',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Dashboard tersebut dapat digunakan untuk mempelajari cara menyajikan data dalam bentuk grafik, tetapi belum membuktikan bahwa integrasi data berlangsung secara langsung. Data contoh hanya menggambarkan bentuk visualisasi, bukan hasil pengiriman data nyata dari sensor melalui layanan cloud.',
+    'explanation': 'Dashboard tersebut dapat digunakan untuk mempelajari cara menyajikan data dalam bentuk grafik, tetapi belum membuktikan bahwa integrasi data berlangsung secara langsung. Data contoh hanya menggambarkan bentuk visualisasi, bukan hasil pengiriman data nyata dari sensor melalui layanan cloud.',
+    'explanationEn': 'The dashboard can be used to learn how to present data in graph form, but it does not prove that direct data integration is taking place. Sample data only demonstrates the visualization, not actual data transmission from the sensor through a cloud service.',
   },
   {
     'id': 5,
-    'question':
-        'Peserta didik ingin menunjukkan bahwa sistem monitoring bekerja sesuai rancangan. Bukti pengujian yang paling kuat adalah ...',
+    'question': 'Peserta didik ingin menunjukkan bahwa sistem monitoring bekerja sesuai rancangan. Bukti pengujian yang paling kuat adalah ...',
+    'questionEn': 'A student wants to demonstrate that the monitoring system works according to its design. Which testing evidence is the strongest?',
     'options': [
       'Tampilan halaman awal aplikasi saja',
       'Hasil simulasi sensor, data yang diterima layanan tujuan, dan dashboard yang sesuai dengan data tersebut',
       'Daftar komponen tanpa hasil pengujian',
       'Kode program tanpa menjalankan simulasi',
     ],
+    'optionsEn': [
+      'Only the applications home page display',
+      'Sensor simulation results, data received by the destination service, and a dashboard that matches that data',
+      'A list of components without test results',
+      'Program code without running the simulation',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Bukti pengujian mencakup hasil simulasi sensor, data yang diterima layanan tujuan, dan dashboard yang sesuai dengan data tersebut. Bukti dari setiap tahap dapat menunjukkan bahwa proses pembacaan, pengiriman, penerimaan, dan penyajian data berjalan sesuai rancangan.',
+    'explanation': 'Bukti pengujian mencakup hasil simulasi sensor, data yang diterima layanan tujuan, dan dashboard yang sesuai dengan data tersebut. Bukti dari setiap tahap dapat menunjukkan bahwa proses pembacaan, pengiriman, penerimaan, dan penyajian data berjalan sesuai rancangan.',
+    'explanationEn': 'Testing evidence includes sensor simulation results, data received by the destination service, and a dashboard that matches that data. Evidence from each stage can demonstrate that data reading, transmission, reception, and presentation work according to the design.',
   },
   {
     'id': 6,
-    'question':
-        'Jika nilai kelembapan pada sensor berubah, tetapi grafik dashboard hanya menampilkan suhu, perbaikan yang paling sesuai adalah ...',
+    'question': 'Jika nilai kelembapan pada sensor berubah, tetapi grafik dashboard hanya menampilkan suhu, perbaikan yang paling sesuai adalah ...',
+    'questionEn': 'If the humidity value on the sensor changes, but the dashboard graph only displays temperature, what is the most appropriate improvement?',
     'options': [
       'Menghapus sensor kelembapan dari rangkaian',
       'Mengganti seluruh sistem dengan LED',
       'Memastikan data kelembapan dikirim, diterima, dan ditambahkan sebagai variabel atau seri pada dashboard',
       'Mengubah nama perangkat tanpa mengubah konfigurasi data',
     ],
+    'optionsEn': [
+      'Remove the humidity sensor from the circuit',
+      'Replace the entire system with an LED',
+      'Ensure that humidity data is transmitted, received, and added as a variable or series on the dashboard',
+      'Change the device name without changing the data configuration',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Perbaikan yang paling sesuai adalah memastikan data kelembapan dikirim, diterima, dan ditambahkan sebagai variabel atau seri pada dashboard. Data kelembapan perlu melewati proses pengiriman dan pengolahan, kemudian ditampilkan pada dashboard agar perubahan nilainya dapat diamati.',
+    'explanation': 'Perbaikan yang paling sesuai adalah memastikan data kelembapan dikirim, diterima, dan ditambahkan sebagai variabel atau seri pada dashboard. Data kelembapan perlu melewati proses pengiriman dan pengolahan, kemudian ditampilkan pada dashboard agar perubahan nilainya dapat diamati.',
+    'explanationEn': 'The most appropriate improvement is to ensure that humidity data is transmitted, received, and added as a variable or series on the dashboard. Humidity data must go through the transmission and processing stages before being displayed on the dashboard so that changes in its values can be observed.',
   },
   {
     'id': 7,
     'question':
         'Mengapa informasi waktu pengukuran berguna pada dashboard monitoring?',
+    'questionEn':
+        'Why is measurement time information useful on a monitoring dashboard?',
     'options': [
       'Untuk membantu mengetahui kapan data dicatat dan menafsirkan perubahan dari waktu ke waktu',
       'Untuk menggantikan nilai suhu yang diukur',
       'Untuk menentukan pin sensor yang harus digunakan',
       'Untuk membuat koneksi cloud tidak diperlukan',
     ],
+    'optionsEn': [
+      'To help identify when data was recorded and interpret changes over time',
+      'To replace the measured temperature value',
+      'To determine which sensor pin should be used',
+      'To make a cloud connection unnecessary',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Informasi waktu pengukuran membantu pengguna mengetahui kapan data dicatat dan menghubungkannya dengan perubahan kondisi ruangan. Dengan mencocokkan nilai sensor dan waktu pencatatannya, pengguna dapat mengamati pola perubahan suhu maupun kelembapan selama periode tertentu.',
+    'explanation': 'Informasi waktu pengukuran membantu pengguna mengetahui kapan data dicatat dan menghubungkannya dengan perubahan kondisi ruangan. Dengan mencocokkan nilai sensor dan waktu pencatatannya, pengguna dapat mengamati pola perubahan suhu maupun kelembapan selama periode tertentu.',
+    'explanationEn': 'Measurement time information helps users identify when data was recorded and relate it to changes in room conditions. By matching sensor values with their recording times, users can observe patterns of temperature and humidity changes over a specific period.',
   },
   {
     'id': 8,
-    'question':
-        'Dalam pengujian sistem, angka pada dashboard berbeda dari nilai yang terlihat pada Serial Monitor. Langkah yang paling tepat adalah ...',
+    'question': 'Dalam pengujian sistem, angka pada dashboard berbeda dari nilai yang terlihat pada Serial Monitor. Langkah yang paling tepat adalah ...',
+    'questionEn': 'During system testing, the values on the dashboard differ from those displayed in the Serial Monitor. What is the most appropriate step?',
     'options': [
       'Langsung menyimpulkan bahwa dashboard tidak diperlukan',
       'Mengubah seluruh nilai sensor secara manual',
       'Menghapus grafik dan menghentikan pengujian',
       'Menelusuri kesesuaian data pada proses pengiriman, penerimaan, pemetaan, dan pembaruan dashboard',
     ],
+    'optionsEn': [
+      'Immediately conclude that the dashboard is unnecessary',
+      'Manually change all sensor values',
+      'Delete the graph and stop testing',
+      'Trace data consistency throughout transmission, reception, mapping, and dashboard updates',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Pemeriksaan perlu dilakukan dengan menelusuri kesesuaian data pada proses pengiriman, penerimaan, pemetaan, hingga pembaruan dashboard. Perbedaan nilai dapat terjadi ketika data yang dikirim tidak sesuai, data yang diterima belum diperbarui, atau dashboard menampilkan informasi yang berbeda dari hasil pembacaan sensor.',
+    'explanation': 'Pemeriksaan perlu dilakukan dengan menelusuri kesesuaian data pada proses pengiriman, penerimaan, pemetaan, hingga pembaruan dashboard. Perbedaan nilai dapat terjadi ketika data yang dikirim tidak sesuai, data yang diterima belum diperbarui, atau dashboard menampilkan informasi yang berbeda dari hasil pembacaan sensor.',
+    'explanationEn': 'The inspection should trace data consistency through transmission, reception, mapping, and dashboard updates. Differences may occur when transmitted data is incorrect, received data has not been updated, or the dashboard displays information that differs from the sensor readings.',
   },
   {
     'id': 9,
-    'question':
-        'Manakah urutan alur sistem monitoring suhu dan kelembapan yang paling tepat?',
+    'question': 'Manakah urutan alur sistem monitoring suhu dan kelembapan yang paling tepat?',
+    'questionEn': 'Which is the most appropriate data flow sequence for a temperature and humidity monitoring system?',
     'options': [
       'Dashboard → cloud → sensor → ESP32',
       'ESP32 → dashboard → sensor → cloud',
       'Sensor DHT22 → ESP32 → jaringan dan layanan data → dashboard',
       'Cloud → dashboard → sensor → ESP32',
     ],
+    'optionsEn': [
+      'Dashboard → cloud → sensor → ESP32',
+      'ESP32 → dashboard → sensor → cloud',
+      'DHT22 sensor → ESP32 → network and data service → dashboard',
+      'Cloud → dashboard → sensor → ESP32',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Urutan alur sistem monitoring adalah sensor DHT22 → ESP32 → jaringan dan layanan data → dashboard. DHT22 membaca kondisi lingkungan, ESP32 memproses hasil pengukuran, jaringan meneruskan data ke layanan tujuan, lalu dashboard menyajikan informasi tersebut agar dapat dipantau pengguna.',
+    'explanation': 'Urutan alur sistem monitoring adalah sensor DHT22 → ESP32 → jaringan dan layanan data → dashboard. DHT22 membaca kondisi lingkungan, ESP32 memproses hasil pengukuran, jaringan meneruskan data ke layanan tujuan, lalu dashboard menyajikan informasi tersebut agar dapat dipantau pengguna.',
+    'explanationEn': 'The monitoring system flow is DHT22 sensor → ESP32 → network and data service → dashboard. The DHT22 reads environmental conditions, the ESP32 processes the measurements, the network forwards the data to the destination service, and the dashboard presents the information for users to monitor.',
   },
   {
     'id': 10,
-    'question':
-        'Peserta didik telah membuat ESP32 membaca DHT22 dan mengirim data ke cloud. Agar proyek akhirnya lebih lengkap, tindakan berikut yang paling tepat adalah ...',
+    'question': 'Peserta didik telah membuat ESP32 membaca DHT22 dan mengirim data ke cloud. Agar proyek akhirnya lebih lengkap, tindakan berikut yang paling tepat adalah ...',
+    'questionEn': 'A student has programmed the ESP32 to read the DHT22 and send data to the cloud. To make the final project more complete, what is the most appropriate next step?',
     'options': [
       'Menghentikan pengujian setelah data sensor berhasil dibaca',
       'Membuat dashboard, menguji kesesuaian data yang ditampilkan, dan menjelaskan alur kerja sistem secara keseluruhan',
       'Mengganti semua komponen meskipun sudah berfungsi',
       'Menampilkan gambar rangkaian tanpa data monitoring',
     ],
+    'optionsEn': [
+      'Stop testing after the sensor data has been successfully read',
+      'Create a dashboard, test the accuracy of the displayed data, and explain the overall system workflow',
+      'Replace all components even though they are working',
+      'Display a circuit image without monitoring data',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Tahap selanjutnya adalah membuat dashboard, menguji kesesuaian data yang ditampilkan, dan menjelaskan alur kerja sistem secara keseluruhan. Dengan demikian, proyek tidak hanya menghasilkan pembacaan dan pengiriman data, tetapi juga menyajikan informasi yang mudah dipahami serta menunjukkan hubungan antara sensor, mikrokontroler, layanan cloud, dan dashboard.',
+    'explanation': 'Tahap selanjutnya adalah membuat dashboard, menguji kesesuaian data yang ditampilkan, dan menjelaskan alur kerja sistem secara keseluruhan. Dengan demikian, proyek tidak hanya menghasilkan pembacaan dan pengiriman data, tetapi juga menyajikan informasi yang mudah dipahami serta menunjukkan hubungan antara sensor, mikrokontroler, layanan cloud, dan dashboard.',
+    'explanationEn': 'The next step is to create a dashboard, test the accuracy of the displayed data, and explain the overall system workflow. This ensures that the project not only reads and transmits data but also presents understandable information and demonstrates the relationship between the sensor, microcontroller, cloud service, and dashboard.',
   },
   {
     'id': 11,
-    'question':
-        'Pada dashboard monitoring, pengguna ingin langsung melihat nilai suhu terbaru saat ini (misalnya 28 °C) sekaligus mengamati kecenderungan perubahan suhu dari waktu ke waktu. Kombinasi bentuk penyajian data yang paling sesuai adalah ...',
+    'question': 'Pada dashboard monitoring, pengguna ingin langsung melihat nilai suhu terbaru saat ini (misalnya 28 °C) sekaligus mengamati kecenderungan perubahan suhu dari waktu ke waktu. Kombinasi bentuk penyajian data yang paling sesuai adalah ...',
+    'questionEn': 'On a monitoring dashboard, users want to see the latest temperature value (for example, 28 °C) while also observing temperature trends over time. Which combination of data presentation formats is the most suitable?',
     'options': [
       'Angka dan grafik garis',
       'Indikator saja tanpa nilai atau grafik',
       'Gambar rangkaian dan daftar pin ESP32',
       'Teks kode program setup() dan loop()',
     ],
+    'optionsEn': [
+      'Numbers and a line graph',
+      'An indicator without values or graphs',
+      'A circuit image and a list of ESP32 pins',
+      'The setup() and loop() program code',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Angka cocok digunakan untuk menampilkan nilai terbaru saat ini (misalnya suhu 28 °C), sedangkan grafik garis membantu pengguna memahami kecenderungan perubahan data dari waktu ke waktu.',
+    'explanation': 'Angka cocok digunakan untuk menampilkan nilai terbaru saat ini (misalnya suhu 28 °C), sedangkan grafik garis membantu pengguna memahami kecenderungan perubahan data dari waktu ke waktu.',
+    'explanationEn': 'Numbers are suitable for displaying the latest value (for example, a temperature of 28 °C), while a line graph helps users understand data trends over time.',
   },
   {
     'id': 12,
-    'question':
-        'Bentuk penyajian data pada dashboard yang paling tepat digunakan ketika pengguna ingin melihat daftar sejumlah data pengukuran beserta waktu pembacaannya secara rinci adalah ...',
-    'options': [
-      'Indikator warna',
-      'Tabel',
-      'Ikon sensor',
-      'Judul halaman',
-    ],
+    'question': 'Bentuk penyajian data pada dashboard yang paling tepat digunakan ketika pengguna ingin melihat daftar sejumlah data pengukuran beserta waktu pembacaannya secara rinci adalah ...',
+    'questionEn': 'Which data presentation format is most suitable when users want to view a detailed list of measurement data along with their recording times?',
+    'options': ['Indikator warna', 'Tabel', 'Ikon sensor', 'Judul halaman'],
+    'optionsEn': ['Color indicator', 'Table', 'Sensor icon', 'Page title'],
     'correctAnswer': 1,
-    'explanation':
-        'Tabel digunakan pada dashboard untuk menampilkan sejumlah data hasil pengukuran beserta waktu pembacaannya secara terstruktur.',
+    'explanation': 'Tabel digunakan pada dashboard untuk menampilkan sejumlah data hasil pengukuran beserta waktu pembacaannya secara terstruktur.',
+    'explanationEn': 'Tables are used on dashboards to display multiple measurement results along with their recording times in a structured format.',
   },
   {
     'id': 13,
     'question':
         'Fungsi komponen indikator pada dashboard monitoring IoT adalah ...',
+    'questionEn': 'What is the function of an indicator component on an IoT monitoring dashboard?',
     'options': [
       'Mengukur suhu ruangan secara langsung tanpa sensor',
       'Menyimpan riwayat data ke dalam memori ESP32',
       'Memberikan gambaran kondisi berdasarkan batas yang telah ditentukan',
       'Menggantikan protokol komunikasi MQTT dan HTTP',
     ],
+    'optionsEn': [
+      'Measure room temperature directly without a sensor',
+      'Store data history in the ESP32 memory',
+      'Provide an overview of conditions based on predetermined thresholds',
+      'Replace MQTT and HTTP communication protocols',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Indikator pada dashboard berfungsi memberikan gambaran kondisi (misalnya normal atau melebihi ambang batas) berdasarkan batas nilai yang telah ditentukan.',
+    'explanation': 'Indikator pada dashboard berfungsi memberikan gambaran kondisi (misalnya normal atau melebihi ambang batas) berdasarkan batas nilai yang telah ditentukan.',
+    'explanationEn': 'An indicator on a dashboard provides an overview of conditions (for example, normal or above the threshold) based on predetermined value limits.',
   },
   {
     'id': 14,
-    'question':
-        'Grafik suhu pada dashboard menunjukkan peningkatan dari 26 °C menjadi 29 °C selama rentang waktu tertentu. Kesimpulan yang paling tepat berdasarkan data tersebut adalah ...',
+    'question': 'Grafik suhu pada dashboard menunjukkan peningkatan dari 26 °C menjadi 29 °C selama rentang waktu tertentu. Kesimpulan yang paling tepat berdasarkan data tersebut adalah ...',
+    'questionEn': 'The temperature graph on the dashboard shows an increase from 26 °C to 29 °C over a certain period. What is the most appropriate conclusion based on this data?',
     'options': [
       'Suhu pasti naik karena pendingin ruangan rusak',
       'Sensor DHT22 mengalami kerusakan permanen',
       'Kelembapan udara pasti ikut naik menjadi 100%',
       'Suhu ruangan meningkat pada rentang waktu tersebut, tetapi penyebab pastinya tidak dapat disimpulkan hanya dari grafik tanpa informasi tambahan',
     ],
+    'optionsEn': [
+      'The temperature definitely increased because the air conditioner is broken',
+      'The DHT22 sensor has suffered permanent damage',
+      'Air humidity must have also increased to 100%',
+      'Room temperature increased during that period, but the exact cause cannot be determined from the graph alone without additional information',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Dari grafik yang naik dari 26 °C menjadi 29 °C, pengguna dapat menyimpulkan bahwa suhu meningkat pada rentang waktu yang ditampilkan. Namun, penyebab peningkatan suhu tidak dapat dipastikan hanya berdasarkan grafik tanpa informasi tambahan.',
+    'explanation': 'Dari grafik yang naik dari 26 °C menjadi 29 °C, pengguna dapat menyimpulkan bahwa suhu meningkat pada rentang waktu yang ditampilkan. Namun, penyebab peningkatan suhu tidak dapat dipastikan hanya berdasarkan grafik tanpa informasi tambahan.',
+    'explanationEn': 'From the graph showing an increase from 26 °C to 29 °C, users can conclude that the temperature increased during the displayed period. However, the cause of the temperature increase cannot be determined from the graph alone without additional information.',
   },
   {
     'id': 15,
-    'question':
-        'Dalam arsitektur sistem monitoring IoT, pernyataan yang paling tepat mengenai peran dashboard dibandingkan sensor dan mikrokontroler adalah ...',
+    'question': 'Dalam arsitektur sistem monitoring IoT, pernyataan yang paling tepat mengenai peran dashboard dibandingkan sensor dan mikrokontroler adalah ...',
+    'questionEn': 'In an IoT monitoring system architecture, which statement most accurately describes the role of the dashboard compared to the sensor and microcontroller?',
     'options': [
       'Dashboard merupakan bagian penyajian informasi dari sistem monitoring, bukan alat pengukur atau mikrokontroler',
       'Dashboard bertugas membaca kondisi fisik ruangan menggantikan sensor DHT22',
       'Dashboard berfungsi mengendalikan pin input/output pada ESP32 secara fisik',
       'Dashboard menggantikan peran jaringan komunikasi dan cloud',
     ],
+    'optionsEn': [
+      'The dashboard is the information presentation component of the monitoring system, not a measuring device or microcontroller',
+      'The dashboard reads physical room conditions instead of the DHT22 sensor',
+      'The dashboard physically controls the input/output pins on the ESP32',
+      'The dashboard replaces the communication network and cloud',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Sensor membaca kondisi fisik, ESP32 membaca dan memproses data, jaringan mengirimkannya, dan cloud mengelolanya, sedangkan dashboard merupakan bagian penyajian informasi agar data mudah diamati pengguna.',
+    'explanation': 'Sensor membaca kondisi fisik, ESP32 membaca dan memproses data, jaringan mengirimkannya, dan cloud mengelolanya, sedangkan dashboard merupakan bagian penyajian informasi agar data mudah diamati pengguna.',
+    'explanationEn': 'The sensor reads physical conditions, the ESP32 reads and processes the data, the network transmits it, and the cloud manages it. The dashboard presents the information so that users can easily monitor the data.',
   },
   {
     'id': 16,
-    'question':
-        'Bagaimana hubungan kerja antara layanan cloud dan dashboard dalam sistem monitoring IoT?',
+    'question': 'Bagaimana hubungan kerja antara layanan cloud dan dashboard dalam sistem monitoring IoT?',
+    'questionEn': 'How do the cloud service and dashboard work together in an IoT monitoring system?',
     'options': [
       'Dashboard mengirimkan daya listrik ke layanan cloud melalui Wi-Fi',
       'Cloud atau layanan penerima mengelola data dari perangkat, lalu dashboard mengambil dan menampilkan data tersebut kepada pengguna',
       'Dashboard memproses sinyal analog sensor sebelum dikirim ke cloud',
       'Cloud hanya berfungsi setelah dashboard dimatikan',
     ],
+    'optionsEn': [
+      'The dashboard sends electrical power to the cloud service through Wi-Fi',
+      'The cloud or receiving service manages data from the device, then the dashboard retrieves and displays that data to users',
+      'The dashboard processes analog sensor signals before they are sent to the cloud',
+      'The cloud only works after the dashboard is turned off',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Dalam alur sistem monitoring, layanan cloud menerima dan mengelola data yang dikirim ESP32, kemudian dashboard mengambil data dari layanan tersebut untuk disajikan kepada pengguna.',
+    'explanation': 'Dalam alur sistem monitoring, layanan cloud menerima dan mengelola data yang dikirim ESP32, kemudian dashboard mengambil data dari layanan tersebut untuk disajikan kepada pengguna.',
+    'explanationEn': 'In the monitoring system workflow, the cloud service receives and manages data sent by the ESP32. The dashboard then retrieves the data from that service and presents it to users.',
   },
   {
     'id': 17,
-    'question':
-        'Dalam tahapan pemeriksaan sistem monitoring, sensor DHT22 sudah menghasilkan data, ESP32 berhasil membacanya, dan layanan cloud sudah menerima data yang benar. Namun dashboard tidak menampilkan data sama sekali. Hal yang paling tepat diperiksa selanjutnya adalah ...',
+    'question': 'Dalam tahapan pemeriksaan sistem monitoring, sensor DHT22 sudah menghasilkan data, ESP32 berhasil membacanya, dan layanan cloud sudah menerima data yang benar. Namun dashboard tidak menampilkan data sama sekali. Hal yang paling tepat diperiksa selanjutnya adalah ...',
+    'questionEn': 'During monitoring system troubleshooting, the DHT22 sensor has produced data, the ESP32 has successfully read it, and the cloud service has received the correct data. However, the dashboard does not display any data. What should be checked next?',
     'options': [
       'Apakah kabel sensor DHT22 terpasang pada pin yang benar',
       'Apakah ESP32 menggunakan pin Wi-Fi yang sesuai',
       'Apakah dashboard sudah menggunakan sumber data yang tepat',
       'Apakah lampu LED pada Wokwi berkedip setiap satu detik',
     ],
+    'optionsEn': [
+      'Whether the DHT22 sensor cable is connected to the correct pin',
+      'Whether the ESP32 uses the appropriate Wi-Fi pin',
+      'Whether the dashboard is using the correct data source',
+      'Whether the LED in Wokwi blinks every second',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Karena pembacaan sensor, pengiriman, dan penerimaan di cloud sudah berjalan, pemeriksaan berikutnya pada tahapan sistem monitoring adalah memastikan apakah dashboard sudah terhubung ke sumber data yang tepat.',
+    'explanation': 'Karena pembacaan sensor, pengiriman, dan penerimaan di cloud sudah berjalan, pemeriksaan berikutnya pada tahapan sistem monitoring adalah memastikan apakah dashboard sudah terhubung ke sumber data yang tepat.',
+    'explanationEn': 'Since sensor reading, transmission, and cloud reception are already working, the next step in monitoring system troubleshooting is to ensure that the dashboard is connected to the correct data source.',
   },
   {
     'id': 18,
-    'question':
-        'Ketika dashboard menampilkan nilai yang tidak sesuai dengan data terbaru yang sudah masuk di layanan cloud, langkah evaluasi yang paling tepat adalah ...',
+    'question': 'Ketika dashboard menampilkan nilai yang tidak sesuai dengan data terbaru yang sudah masuk di layanan cloud, langkah evaluasi yang paling tepat adalah ...',
+    'questionEn': 'When the dashboard displays values that do not match the latest data received by the cloud service, what is the most appropriate evaluation step?',
     'options': [
       'Mengganti mikrokontroler ESP32 dengan ATmega328P',
       'Menghapus seluruh riwayat data di cloud',
       'Mengubah posisi sensor di dalam ruangan',
       'Memeriksa sumber data dashboard serta kesesuaian nilai yang ditampilkan dengan data yang diterima layanan',
     ],
+    'optionsEn': [
+      'Replace the ESP32 microcontroller with an ATmega328P',
+      'Delete all data history in the cloud',
+      'Change the sensor position in the room',
+      'Check the dashboard data source and verify that the displayed values match the data received by the service',
+    ],
     'correctAnswer': 3,
-    'explanation':
-        'Tahapan pemeriksaan sistem monitoring mencakup pemeriksaan sumber data yang digunakan dashboard dan pengamatan apakah nilai yang ditampilkan sudah sesuai dengan data yang diterima layanan.',
+    'explanation': 'Tahapan pemeriksaan sistem monitoring mencakup pemeriksaan sumber data yang digunakan dashboard dan pengamatan apakah nilai yang ditampilkan sudah sesuai dengan data yang diterima layanan.',
+    'explanationEn': 'Monitoring system troubleshooting includes checking the data source used by the dashboard and verifying whether the displayed values match the data received by the service.',
   },
   {
     'id': 19,
-    'question':
-        'Sebuah dashboard ruang kelas dilengkapi indikator batas suhu nyaman maksimal 28 °C. Saat data masuk menunjukkan suhu 31 °C, fungsi indikator tersebut adalah ...',
+    'question': 'Sebuah dashboard ruang kelas dilengkapi indikator batas suhu nyaman maksimal 28 °C. Saat data masuk menunjukkan suhu 31 °C, fungsi indikator tersebut adalah ...',
+    'questionEn': 'A classroom dashboard is equipped with an indicator for a maximum comfortable temperature limit of 28 °C. When incoming data shows a temperature of 31 °C, what is the function of the indicator?',
     'options': [
       'Menampilkan status bahwa kondisi suhu telah melewati batas yang ditentukan sehingga mudah dikenali pengguna',
       'Menurunkan suhu ruangan secara otomatis tanpa aktuator atau perangkat pendingin',
       'Menghentikan pengiriman data dari ESP32 ke cloud secara permanen',
       'Mengubah angka 31 °C menjadi 28 °C pada tabel riwayat',
     ],
+    'optionsEn': [
+      'Display a status indicating that the temperature has exceeded the specified limit so users can easily recognize it',
+      'Automatically lower the room temperature without an actuator or cooling device',
+      'Permanently stop data transmission from the ESP32 to the cloud',
+      'Change the value of 31 °C to 28 °C in the history table',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Indikator berfungsi memberikan gambaran kondisi berdasarkan batas yang telah ditentukan, sehingga pengguna dapat dengan cepat mengenali saat nilai melampaui ambang batas yang ditetapkan.',
+    'explanation': 'Indikator berfungsi memberikan gambaran kondisi berdasarkan batas yang telah ditentukan, sehingga pengguna dapat dengan cepat mengenali saat nilai melampaui ambang batas yang ditetapkan.',
+    'explanationEn': 'The indicator provides an overview of conditions based on predetermined limits, allowing users to quickly recognize when a value exceeds the specified threshold.',
   },
   {
     'id': 20,
-    'question':
-        'Mengapa pemeriksaan sistem monitoring harus dilakukan secara berurutan mulai dari sensor hingga tampilan dashboard?',
+    'question': 'Mengapa pemeriksaan sistem monitoring harus dilakukan secara berurutan mulai dari sensor hingga tampilan dashboard?',
+    'questionEn': 'Why should a monitoring system be inspected sequentially, starting from the sensor and ending with the dashboard display?',
     'options': [
       'Agar pengguna dapat langsung mengganti seluruh komponen tanpa mencari penyebab',
       'Untuk membedakan apakah masalah terjadi pada pembacaan sensor, pengiriman data, penyimpanan/penerimaan layanan, atau penyajian informasi di dashboard',
       'Karena dashboard hanya bisa dibuka jika kode program dihapus',
       'Agar data contoh dapat langsung dianggap sebagai data nyata dari sensor',
     ],
+    'optionsEn': [
+      'So users can immediately replace all components without identifying the cause',
+      'To determine whether the problem occurs in sensor reading, data transmission, service storage/reception, or information presentation on the dashboard',
+      'Because the dashboard can only be opened if the program code is deleted',
+      'So sample data can immediately be considered actual sensor data',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pemeriksaan berurutan membantu membedakan sumber masalah secara tepat di setiap tahap, apakah berada pada pembacaan sensor, pemrosesan ESP32, pengiriman data, penerimaan/penyimpanan di cloud, atau penyajian informasi pada dashboard.',
+    'explanation': 'Pemeriksaan berurutan membantu membedakan sumber masalah secara tepat di setiap tahap, apakah berada pada pembacaan sensor, pemrosesan ESP32, pengiriman data, penerimaan/penyimpanan di cloud, atau penyajian informasi pada dashboard.',
+    'explanationEn': 'Sequential inspection helps identify the exact source of a problem at each stage, whether it occurs during sensor reading, ESP32 processing, data transmission, cloud reception/storage, or information presentation on the dashboard.',
   },
   {
     'id': 21,
-    'question':
-        'Seorang guru mengamati grafik suhu ruang kelas naik dari 27 °C ke 31 °C pada pukul 13.00–14.00, lalu menyimpulkan bahwa AC ruangan pasti dimatikan pada jam tersebut. Evaluasi yang paling tepat terhadap kesimpulan tersebut adalah ...',
+    'question': 'Seorang guru mengamati grafik suhu ruang kelas naik dari 27 °C ke 31 °C pada pukul 13.00–14.00, lalu menyimpulkan bahwa AC ruangan pasti dimatikan pada jam tersebut. Evaluasi yang paling tepat terhadap kesimpulan tersebut adalah ...',
+    'questionEn': 'A teacher observes that the classroom temperature graph rises from 27 °C to 31 °C between 13:00 and 14:00, then concludes that the air conditioner must have been turned off during that period. What is the most appropriate evaluation of this conclusion?',
     'options': [
       'Kesimpulan sudah pasti benar karena grafik suhu hanya naik jika AC dimatikan',
       'Kesimpulan belum dapat dipastikan karena penyebab kenaikan butuh informasi tambahan',
       'Kesimpulan keliru karena grafik garis tidak dapat menunjukkan kenaikan suhu',
       'Kesimpulan benar selama dashboard juga menampilkan angka kelembapan udara',
     ],
+    'optionsEn': [
+      'The conclusion is definitely correct because temperature graphs only rise when the air conditioner is turned off',
+      'The conclusion cannot be confirmed because the cause of the increase requires additional information',
+      'The conclusion is incorrect because a line graph cannot show a temperature increase',
+      'The conclusion is correct as long as the dashboard also displays humidity values',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Grafik hanya menunjukkan adanya perubahan nilai suhu pada rentang waktu tertentu. Penyebab kenaikan suhu (misalnya AC dimatikan, pintu terbuka, atau cuaca luar panas) tidak dapat dipastikan hanya dari grafik tanpa informasi tambahan.',
+    'explanation': 'Grafik hanya menunjukkan adanya perubahan nilai suhu pada rentang waktu tertentu. Penyebab kenaikan suhu (misalnya AC dimatikan, pintu terbuka, atau cuaca luar panas) tidak dapat dipastikan hanya dari grafik tanpa informasi tambahan.',
+    'explanationEn': 'The graph only shows a change in temperature values over a specific period. The cause of the temperature increase (for example, the air conditioner being turned off, an open door, or hot outdoor weather) cannot be determined from the graph alone without additional information.',
   },
   {
     'id': 22,
-    'question':
-        'Sebuah dashboard monitoring hanya menampilkan angka suhu terkini tanpa riwayat waktu dan grafik. Keterbatasan utama dari desain dashboard seperti ini adalah ...',
+    'question': 'Sebuah dashboard monitoring hanya menampilkan angka suhu terkini tanpa riwayat waktu dan grafik. Keterbatasan utama dari desain dashboard seperti ini adalah ...',
+    'questionEn': 'A monitoring dashboard only displays the current temperature value without time history or graphs. What is the main limitation of this dashboard design?',
     'options': [
       'Pengguna kesulitan melihat kecenderungan perubahan suhu dari waktu ke waktu',
       'Sensor DHT22 tidak dapat mengirimkan nilai suhu terbaru ke ESP32',
       'Layanan cloud otomatis berhenti menerima data baru dari jaringan Wi-Fi',
       'Mikrokontroler ESP32 tidak bisa menjalankan instruksi pada fungsi loop()',
     ],
+    'optionsEn': [
+      'Users have difficulty observing temperature trends over time',
+      'The DHT22 sensor cannot send the latest temperature value to the ESP32',
+      'The cloud service automatically stops receiving new data from the Wi-Fi network',
+      'The ESP32 microcontroller cannot execute instructions in the loop() function',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Penyajian angka cocok untuk melihat nilai saat ini, sedangkan grafik garis dan tabel dibutuhkan agar pengguna dapat melihat riwayat dan memahami kecenderungan perubahan data dari waktu ke waktu.',
+    'explanation': 'Penyajian angka cocok untuk melihat nilai saat ini, sedangkan grafik garis dan tabel dibutuhkan agar pengguna dapat melihat riwayat dan memahami kecenderungan perubahan data dari waktu ke waktu.',
+    'explanationEn': 'Displaying numbers is suitable for viewing current values, while line graphs and tables are needed so users can view history and understand data trends over time.',
   },
   {
     'id': 23,
-    'question':
-        'Dalam proyek akhir monitoring ruangan, sebuah tim ingin memastikan tampilan dashboard benar-benar mencerminkan kondisi fisik yang dibaca sensor. Pengujian yang paling tepat dilakukan adalah ...',
+    'question': 'Dalam proyek akhir monitoring ruangan, sebuah tim ingin memastikan tampilan dashboard benar-benar mencerminkan kondisi fisik yang dibaca sensor. Pengujian yang paling tepat dilakukan adalah ...',
+    'questionEn': 'In a final room monitoring project, a team wants to ensure that the dashboard display accurately reflects the physical conditions read by the sensor. Which test is the most appropriate?',
     'options': [
       'Mengisi dashboard dengan angka perkiraan lalu mencocokkan warnanya',
       'Mengubah kondisi suhu di sekitar sensor lalu mengamati perubahan di dashboard',
       'Memeriksa kode program tanpa menjalankan koneksi jaringan ke layanan cloud',
       'Mengganti grafik garis menjadi tabel statis agar angkanya tidak berubah',
     ],
+    'optionsEn': [
+      'Fill the dashboard with estimated numbers and then match their colors',
+      'Change the temperature conditions around the sensor and observe the changes on the dashboard',
+      'Inspect the program code without running the network connection to the cloud service',
+      'Replace the line graph with a static table so that the values do not change',
+    ],
     'correctAnswer': 1,
-    'explanation':
-        'Pengujian sistem monitoring yang tepat dilakukan dengan mengubah kondisi pada sensor (atau nilai simulasi) lalu memverifikasi bahwa perubahan tersebut mengalir melalui ESP32, jaringan, dan cloud hingga tampil sesuai di dashboard.',
+    'explanation': 'Pengujian sistem monitoring yang tepat dilakukan dengan mengubah kondisi pada sensor (atau nilai simulasi) lalu memverifikasi bahwa perubahan tersebut mengalir melalui ESP32, jaringan, dan cloud hingga tampil sesuai di dashboard.',
+    'explanationEn': 'An appropriate monitoring system test involves changing the conditions around the sensor (or simulated values) and verifying that the changes pass through the ESP32, network, and cloud before appearing correctly on the dashboard.',
   },
   {
     'id': 24,
-    'question':
-        'Saat memeriksa sistem monitoring yang bermasalah, seorang siswa menemukan bahwa sensor DHT22 dan pembacaan ESP32 bekerja baik di Serial Monitor, tetapi layanan penerima cloud tidak mendapatkan data. Masalah pada sistem tersebut paling tepat dikategorikan sebagai masalah ...',
+    'question': 'Saat memeriksa sistem monitoring yang bermasalah, seorang siswa menemukan bahwa sensor DHT22 dan pembacaan ESP32 bekerja baik di Serial Monitor, tetapi layanan penerima cloud tidak mendapatkan data. Masalah pada sistem tersebut paling tepat dikategorikan sebagai masalah ...',
+    'questionEn': 'While troubleshooting a monitoring system, a student finds that the DHT22 sensor and ESP32 readings work correctly in the Serial Monitor, but the cloud receiving service does not receive any data. How should this system problem be classified?',
     'options': [
       'Penyajian informasi pada antarmuka dashboard',
       'Pembacaan kondisi fisik oleh komponen sensor',
       'Koneksi jaringan atau proses pengiriman data',
       'Pemilihan bentuk grafik garis pada tampilan web',
     ],
+    'optionsEn': [
+      'Information presentation on the dashboard interface',
+      'Physical condition reading by the sensor component',
+      'Network connection or data transmission process',
+      'Selection of a line graph format on the web display',
+    ],
     'correctAnswer': 2,
-    'explanation':
-        'Karena sensor dan pembacaan ESP32 sudah berjalan baik tetapi data belum sampai ke layanan penerima cloud, gangguan berada pada tahap koneksi jaringan atau proses pengiriman data menggunakan protokol yang sesuai.',
+    'explanation': 'Karena sensor dan pembacaan ESP32 sudah berjalan baik tetapi data belum sampai ke layanan penerima cloud, gangguan berada pada tahap koneksi jaringan atau proses pengiriman data menggunakan protokol yang sesuai.',
+    'explanationEn': 'Since the sensor and ESP32 readings are working correctly but the data has not reached the cloud receiving service, the problem occurs during the network connection or data transmission process using the appropriate protocol.',
   },
   {
     'id': 25,
-    'question':
-        'Mengapa penting membedakan peran dashboard dari peran mikrokontroler ESP32 dalam merancang sistem monitoring IoT?',
+    'question': 'Mengapa penting membedakan peran dashboard dari peran mikrokontroler ESP32 dalam merancang sistem monitoring IoT?',
+    'questionEn': 'Why is it important to distinguish the role of the dashboard from the role of the ESP32 microcontroller when designing an IoT monitoring system?',
     'options': [
       'Agar dashboard hanya berfokus menyajikan data tanpa dibebani tugas membaca sensor',
       'Agar ESP32 dapat menampilkan grafik garis langsung tanpa memerlukan layanan cloud',
       'Agar sensor DHT22 dapat terhubung langsung ke dashboard tanpa mikrokontroler',
       'Agar sistem monitoring tidak memerlukan protokol komunikasi saat mengirim data',
     ],
+    'optionsEn': [
+      'So the dashboard can focus only on presenting data without being responsible for reading sensors',
+      'So the ESP32 can display line graphs directly without requiring a cloud service',
+      'So the DHT22 sensor can connect directly to the dashboard without a microcontroller',
+      'So the monitoring system does not require a communication protocol when transmitting data',
+    ],
     'correctAnswer': 0,
-    'explanation':
-        'Dalam arsitektur sistem IoT, setiap komponen memiliki peran spesifik: sensor membaca lingkungan, ESP32 memproses dan mengirim data, cloud mengelola data, dan dashboard bertugas menyajikan informasi agar mudah diamati pengguna.',
+    'explanation': 'Dalam arsitektur sistem IoT, setiap komponen memiliki peran spesifik: sensor membaca lingkungan, ESP32 memproses dan mengirim data, cloud mengelola data, dan dashboard bertugas menyajikan informasi agar mudah diamati pengguna.',
+    'explanationEn': 'In an IoT system architecture, each component has a specific role: the sensor reads environmental conditions, the ESP32 processes and transmits data, the cloud manages the data, and the dashboard presents the information so users can easily monitor it.',
   },
 ];

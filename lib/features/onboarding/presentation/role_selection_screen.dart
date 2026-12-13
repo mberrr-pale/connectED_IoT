@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../l10n/app_localizations.dart';
 import 'student_identity_screen.dart';
 import 'teacher_identity_screen.dart';
 import '../../../widgets/app_page_header.dart';
@@ -10,39 +11,38 @@ class RoleSelectionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(8, 4, 8, 24),
           children: [
-            const AppPageHeader(
-              title: 'Pilih Peran',
-              subtitle: 'Masuk sebagai Guru atau Siswa',
-              icon: Icons.memory_rounded
+            AppPageHeader(
+              title: l10n.roleSelectionTitle,
+              subtitle: l10n.roleSelectionSubtitle,
+              icon: Icons.memory_rounded,
             ),
             Text(
-              'Selamat datang!',
+              l10n.welcomeTitle,
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: AppColors.textPrimary,
               ),
             ),
-
             const SizedBox(height: 12),
-
-            const Text(
-              'Pilih peranmu untuk melanjutkan ke ConnectED IoT.',
-              style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
+            Text(
+              l10n.roleSelectionDescription,
+              style: const TextStyle(
+                fontSize: 16,
+                color: AppColors.textSecondary,
+              ),
             ),
-
             const SizedBox(height: 32),
-
             _RoleCard(
               icon: Icons.school_rounded,
-              title: 'Siswa',
-              description:
-                  'Pelajari materi, kerjakan tes, dan pantau '
-                  'progres belajarmu.',
+              title: l10n.studentRole,
+              description: l10n.studentRoleDescription,
               color: AppColors.primary,
               backgroundColor: AppColors.primaryLight,
               onTap: () {
@@ -54,15 +54,11 @@ class RoleSelectionScreen extends StatelessWidget {
                 );
               },
             ),
-
             const SizedBox(height: 16),
-
             _RoleCard(
               icon: Icons.person_outline_rounded,
-              title: 'Guru',
-              description:
-                  'Akses materi pembelajaran dan informasi '
-                  'rekap hasil siswa.',
+              title: l10n.teacherRole,
+              description: l10n.teacherRoleDescription,
               color: AppColors.violet,
               backgroundColor: AppColors.violetLight,
               onTap: () {
@@ -117,9 +113,7 @@ class _RoleCard extends StatelessWidget {
                 ),
                 child: Icon(icon, color: color, size: 32),
               ),
-
               const SizedBox(width: 16),
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,9 +126,7 @@ class _RoleCard extends StatelessWidget {
                         color: AppColors.textPrimary,
                       ),
                     ),
-
                     const SizedBox(height: 6),
-
                     Text(
                       description,
                       style: const TextStyle(
@@ -145,9 +137,7 @@ class _RoleCard extends StatelessWidget {
                   ],
                 ),
               ),
-
               const SizedBox(width: 8),
-
               const Icon(
                 Icons.chevron_right_rounded,
                 color: AppColors.textMuted,
